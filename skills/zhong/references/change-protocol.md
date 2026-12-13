@@ -1,30 +1,33 @@
 # Change Protocol
 
-<!-- change-protocol-version: 3 -->
-
-Use existing project records for decisions that need durable evidence.
+<!-- change-protocol-version: 4 -->
 
 ## Changes to commitments
 
-- **Requirement or acceptance change.** Cite the current requirement and proposed change. Identify affected criteria, contracts, code, and tests. Seek a ruling if the change exceeds existing authorization. Update the authoritative record with the applicable decision.
-- **Scope expansion.** Check effects on acceptance and verification. Seek a ruling when added work exceeds existing authorization.
+Cite the current commitment and proposed change. Check effects on scope, acceptance criteria, contracts, code, and tests. Seek a ruling for changes beyond authorization. Update the authoritative record with the decision.
 
-If acceptance depends on editable material with no stable revision, save the approved excerpt and authorization in the task record. Link them to the tested revision and results.
+If acceptance depends on unversioned material, save the approved excerpt and authorization with the tested revision and results.
 
 ## Handoff
 
-Use the same authorized requirement revision across people, agents, and tools. Give the next owner the goal, state, evidence, and open decisions in an existing project record. Identify who can verify or accept the result when relevant.
+Share the goal, authorized requirement revision, candidate, evidence, and open decisions in the existing task record. Name verification or acceptance owners when relevant.
+
+On resumption, reconcile the summary with current instructions, working changes, and run status. Continue from the last confirmed result.
 
 ## Findings and retries
 
-Check findings against the baseline and current criteria. Resolve blockers and unacceptable regressions before acceptance. Track unrelated defects or debt separately when follow-up is warranted. Keep unconfirmed findings as hypotheses and follow project release rules for serious safety or data-loss risks.
+Reproduce deviations when practical. Existing evidence can support an authorized repair candidate. Compare baseline and candidate for regressions. Resolve blockers and unacceptable regressions before acceptance. Separate unrelated issues and follow release rules for safety or data-loss risks.
 
-Retry a failed action only when new evidence or a materially different approach justifies it. Stop or defer when no justified step fits the available capability, authorization, or resources. Report the work done, what remains open, and what would enable resumption if known.
+After a timeout or interruption, check what took effect. If uncertain, defer retries that could cause harm or waste scarce resources.
+
+Retry only with new evidence or a materially different approach. Pursue justified alternatives within scope and budget. When blocked, preserve recoverable work and report what would enable resumption.
 
 ## Verification and acceptance
 
-Reuse deterministic checks for the constraints they cover. Report scope and behavior results separately. Keep experimental checks advisory until the project authorizes them as gates.
+Match claims to observations. Cite relevant log lines or recording timestamps. Sampled frames may show a transition without establishing its timing.
 
-Choose checks within project limits. Before costly verification, identify the candidate revision and the evidence needed. Early device investigation may resolve questions that cheaper checks leave open.
+Reuse results while relevant inputs, criteria, and environment match. Recheck uncertain coverage and honor mandatory fresh runs. Keep experimental checks advisory until authorized as gates.
 
-Recheck earlier evidence when the revision, criteria, or relevant environment changes. Acceptance requires applicable evidence and the project's required checks. Work may end with a candidate or an unresolved result. Keep unmet or unverified criteria open.
+Before costly checks, identify the candidate and evidence needed. Early device investigation can resolve questions cheaper checks leave open.
+
+Report scope and behavior separately, including failures and unverified criteria. Acceptance requires applicable evidence for authorized criteria and all required project checks.

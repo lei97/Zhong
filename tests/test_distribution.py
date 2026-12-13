@@ -1,10 +1,13 @@
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
 from zipfile import ZipFile
+
+import yaml
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,6 +23,37 @@ class DistributionTests(unittest.TestCase):
             text=True,
         )
 
+    def assert_installable_skill(self, bundle):
+        skill = "skills/zhong"
+        entry = bundle.read(f"{skill}/SKILL.md").decode()
+        prefix, header, body = entry.split("---\n", 2)
+        self.assertEqual(prefix, "")
+        metadata = yaml.safe_load(header)
+        self.assertEqual(metadata["name"], "zhong")
+        self.assertTrue(metadata["description"].strip())
+
+        # All routes must resolve when only the Skill directory is copied.
+        links = re.findall(r"\]\((references/[^)]+)\)", body)
+        self.assertEqual(
+            {f"{skill}/{link}" for link in links},
+            {path for path in bundle.namelist() if path.startswith(f"{skill}/references/")},
+        )
+        protocol = bundle.read(f"{skill}/references/change-protocol.md")
+        markers = [
+            line for line in protocol.splitlines()
+            if line.startswith(b"<!-- change-protocol-version: ")
+        ]
+        self.assertEqual(len(markers), 1)
+        self.assertIn(markers[0], bundle.read(f"{skill}/references/records.md"))
+        for portable, canonical in (
+            ("governance-summary.md", "principles.md"),
+            ("change-protocol.md", "change-protocol.md"),
+        ):
+            self.assertEqual(
+                bundle.read(f"{skill}/references/{portable}"),
+                (ROOT / "specifications" / canonical).read_bytes(),
+            )
+
     def test_light_contains_installable_skill_and_references(self):
         with tempfile.TemporaryDirectory() as directory:
             destination = Path(directory) / "light.zip"
@@ -27,33 +61,13 @@ class DistributionTests(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
 
             with ZipFile(destination) as bundle:
-                skill = "skills/zhong"
-                expected = {"LICENSE", "docs/install.md", f"{skill}/SKILL.md"}
-                expected.update(
-                    f"{skill}/references/{name}.md"
-                    for name in (
-                        "standard", "creative", "learning", "reverse", "repair",
-                        "governance-summary", "change-protocol",
-                    )
-                )
-                self.assertEqual(set(bundle.namelist()), expected)
-                entrypoint = bundle.read(f"{skill}/SKILL.md")
-                self.assertIn(b"\nname: zhong\n", entrypoint)
-                protocol = bundle.read(f"{skill}/references/change-protocol.md")
-                markers = [
-                    line for line in protocol.splitlines()
-                    if line.startswith(b"<!-- change-protocol-version: ")
-                ]
-                self.assertEqual(len(markers), 1)
-                self.assertIn(markers[0], entrypoint)
-                for portable, canonical in (
-                    ("governance-summary.md", "principles.md"),
-                    ("change-protocol.md", "change-protocol.md"),
-                ):
-                    self.assertEqual(
-                        bundle.read(f"{skill}/references/{portable}"),
-                        (ROOT / "specifications" / canonical).read_bytes(),
-                    )
+                self.assert_installable_skill(bundle)
+                self.assertEqual(set(bundle.namelist()), {
+                    "LICENSE", "docs/install.md", "skills/zhong/SKILL.md",
+                    "skills/zhong/references/governance-summary.md",
+                    "skills/zhong/references/change-protocol.md",
+                    "skills/zhong/references/records.md",
+                })
 
     def test_full_validates_external_project(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -64,7 +78,10 @@ class DistributionTests(unittest.TestCase):
 
             governance = workspace / "governance bundle"
             with ZipFile(destination) as bundle:
-                self.assertIn("specifications/change-protocol.md", bundle.namelist())
+                self.assert_installable_skill(bundle)
+                for name in ("principles", "change-protocol", "source-of-truth", "yaml-profile"):
+                    path = f"specifications/{name}.md"
+                    self.assertEqual(bundle.read(path), (ROOT / path).read_bytes())
                 self.assertIn("requirements.txt", bundle.namelist())
                 schema = "schemas/knowledge.schema.json"
                 self.assertEqual(bundle.read(schema), (ROOT / schema).read_bytes())

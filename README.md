@@ -1,6 +1,8 @@
-# Zhong · 中 v0.2.1
+# Zhong · 中 v0.2.2
 
-Zhong studies knowledge, contracts, evidence, cost, and efficiency in engineering. Its experimental Skill applies authorized requirements, controls changes, and accepts engineering outcomes on evidence. Routine work uses existing project records. Requirement changes, repair findings, and costly verification have targeted guidance. [Principles](specifications/principles.md) · [Change protocol](specifications/change-protocol.md)
+Zhong studies knowledge, contracts, evidence, cost, and efficiency in engineering. Its experimental Skill checks changes and delivery claims against the project's authorized requirements and evidence. It uses existing project records. [Principles](specifications/principles.md) · [Change protocol](specifications/change-protocol.md)
+
+For example, ask `$zhong` to resume a release review after a device run timed out. It checks whether the run took effect, which results apply to the current build, and which criteria still need evidence.
 
 ## Install and verify
 

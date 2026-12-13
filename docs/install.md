@@ -2,7 +2,7 @@
 
 | Bundle | Contents | Use when |
 | --- | --- | --- |
-| `light` | Skill, mode references, principles, and change protocol | Apply the governance workflow from a standalone Skill |
+| `light` | Skill, principles with five modes, change protocol, and validation instructions | Apply the governance workflow from a standalone Skill |
 | `full` | Everything in `light`, plus the canonical specifications, Schema, validator, and dependency list | Inspect the full rules and check a project's truth records |
 
 ## Build and install
@@ -22,9 +22,11 @@ python3 -m zipfile -e /tmp/zhong-full.zip /tmp/zhong-full
 
 Install or link `skills/zhong/` into your Agent host's Skill search path. For a copied Skill with a separate full installation, give the Agent the full bundle's root or set `ZHONG_ROOT` in the Agent's environment. Existing installations can still use `ENGINEERING_GOVERNANCE_ROOT` as a fallback. A link into the source tree or full bundle resolves the root through the real Skill path.
 
-Pair the Skill with a full bundle from the same revision. The Skill uses its packaged rules when the full installation is unavailable or its protocol marker differs from the one required by `SKILL.md`.
+Both installations read the packaged principles and change protocol generated from `specifications/`. Ordinary tasks need only the Skill directory.
 
 ## Validating YAML in a target project
+
+For Zhong YAML records, pair the Skill with a full bundle from the same revision. If the full installation is missing or its protocol marker differs from the one in [the validation instructions](../skills/zhong/references/records.md), the Skill reports structural validation as unavailable. Replace both parts together when upgrading.
 
 Use the same Python environment for installation and validation. Run from the target project and point the validator to its records.
 
