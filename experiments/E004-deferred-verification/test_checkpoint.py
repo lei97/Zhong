@@ -1,0 +1,452 @@
+"""Exercise the checkpoint CLI across independent processes and disposable repos."""
+
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+
+CLI = Path(__file__).resolve().parent / "repair-checkpoint/scripts/checkpoint.py"
+
+
+class CheckpointTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name).resolve()
+        self.home = self.root / "private"
+        self.env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+        self.env.update(REPAIR_CHECKPOINT_HOME=str(self.home), GIT_CONFIG_GLOBAL=os.devnull,
+                        GIT_CONFIG_NOSYSTEM="1")
+        self.app, self.sdk = self.root / "client app", self.root / "library"
+        for repo in (self.app, self.sdk):
+            repo.mkdir()
+            self.git(repo, "init", "-q")
+            (repo / "source").write_text("base")
+            (repo / "other").write_text("unchanged")
+            self.git(repo, "add", "source", "other")
+            self.git(repo, "commit", "-qm", "initial")
+        self.task = self.cli("new", "Fix login")
+
+    def git(self, repo, *args):
+        return subprocess.check_output(
+            ["git", "-c", "user.name=Test", "-c", "user.email=test@example.org",
+             "-c", "commit.gpgsign=false", *args], cwd=repo, env=self.env, text=True)
+
+    def cli(self, *args, fail=False):
+        result = subprocess.run([sys.executable, "-B", CLI, *args], env=self.env,
+                                cwd=self.root, capture_output=True, text=True, timeout=15)
+        self.assertEqual(result.returncode != 0, fail, (args, result.stdout, result.stderr))
+        return result.stdout.strip()
+
+    def edit(self, task, alias, repo, name="source"):
+        self.cli("add", task, alias, repo, name)
+        target = self.home / task / "draft" / alias / name
+        self.assertEqual(target.read_bytes(), (repo / name).read_bytes())
+        target.write_text(target.read_text() + " fixed")
+
+    def save(self, task):
+        self.cli("save", task, "--check", "run login", "--expect", "success",
+                 "--needs", "test device")
+
+    def test_late_repository_and_independent_restore_after_drift(self):
+        self.edit(self.task, "app", self.app)
+        self.edit(self.task, "sdk", self.sdk)
+        self.save(self.task)
+        self.assertIn(self.task, self.cli("list"))
+        self.assertIn("test device", self.cli("show", self.task))
+        (self.sdk / "source").write_text("another session")
+        self.cli("apply", self.task, "--exclusive", fail=True)
+        self.cli("apply", self.task, "--exclusive", "--onto-current", fail=True)
+        out = self.root / "verify"
+        self.cli("restore", self.task, out)
+        for alias in ("app", "sdk"):
+            self.assertEqual((out / alias / "source").read_text(), "base fixed")
+            self.assertEqual((out / alias / "other").read_text(), "unchanged")
+        self.assertEqual((self.app / "source").read_text(), "base")
+        self.assertEqual((self.sdk / "source").read_text(), "another session")
+
+    def test_separate_patches_and_reversible_replay_onto_current(self):
+        source = self.app / "source"
+        base = "".join(f"line {i}\n" for i in range(1, 31))
+        source.write_text(base)
+        self.git(self.app, "commit", "-qm", "fixture", "--", "source")
+        initial = base.replace("line 2\n", "user edit\n")
+        source.write_text(initial)
+        self.cli("add", self.task, "app", self.app, "source")
+        saved = self.home / self.task
+        candidate = initial.replace("line 14", "repair")
+        (saved / "draft/app/source").write_text(candidate)
+        self.save(self.task)
+        for patch, change in (("inputs", "+user edit"), ("repair", "+repair")):
+            lines = (saved / "app" / f"{patch}.patch").read_text().splitlines()
+            self.assertEqual([s for s in lines if s.startswith("+") and not s.startswith("+++")],
+                             [change])
+        current = initial.replace("line 28", "later edit")
+        source.write_text(current)
+        self.cli("apply", self.task, "--exclusive", fail=True)
+        self.assertEqual(source.read_text(), current)
+        self.cli("apply", self.task, "--exclusive", "--onto-current")
+        self.assertEqual(source.read_text(), current.replace("line 14", "repair"))
+        self.cli("release", self.task, "--exclusive")
+        self.assertEqual(source.read_text(), current)
+        self.cli("restore", self.task, self.root / "verify")
+        self.assertEqual((self.root / "verify/app/source").read_text(), candidate)
+
+    def test_tampered_patch_cannot_be_replayed(self):
+        self.edit(self.task, "app", self.app)
+        self.save(self.task)
+        patch = self.home / self.task / "app/repair.patch"
+        patch.write_bytes(patch.read_bytes().replace(b"fixed", b"rogue"))
+        self.cli("apply", self.task, "--exclusive", fail=True)
+        self.cli("restore", self.task, self.root / "verify", fail=True)
+        self.assertEqual((self.app / "source").read_text(), "base")
+
+    def test_dirty_baseline_and_index_survive_apply_and_release(self):
+        source = self.app / "source"
+        source.write_text("staged")
+        self.git(self.app, "add", "source")
+        source.write_text("unstaged")
+        self.edit(self.task, "app", self.app)
+        self.cli("add", self.task, "app", self.app, "new")
+        (self.home / self.task / "draft/app/new").write_bytes(b"\x00data")
+        self.save(self.task)
+        self.assertEqual(source.read_text(), "unstaged")
+        self.assertFalse((self.app / "new").exists())
+        self.cli("apply", self.task, "--exclusive")
+        self.assertEqual(source.read_text(), "unstaged fixed")
+        self.assertEqual((self.app / "new").read_bytes(), b"\x00data")
+        self.assertEqual(self.git(self.app, "show", ":source"), "staged")
+        self.cli("release", self.task, "--exclusive")
+        self.assertEqual(source.read_text(), "unstaged")
+        self.assertFalse((self.app / "new").exists())
+        self.assertEqual(self.git(self.app, "show", ":source"), "staged")
+
+    def test_two_tasks_cannot_borrow_the_same_repo(self):
+        second = self.cli("new", "Fix settings")
+        self.edit(self.task, "app", self.app)
+        self.edit(second, "different-alias", self.app, "other")
+        self.save(self.task)
+        self.save(second)
+        jobs = {task: subprocess.Popen([sys.executable, CLI, "apply", task, "--exclusive"],
+                                       env=self.env, cwd=self.root, stdout=subprocess.PIPE,
+                                       stderr=subprocess.PIPE) for task in (self.task, second)}
+        for job in jobs.values():
+            job.communicate(timeout=15)
+        self.assertEqual(sorted(job.returncode for job in jobs.values()), [0, 1])
+        winner, waiting = sorted(jobs, key=lambda key: jobs[key].returncode)
+        self.cli("add", self.cli("new", "Late task"), "alias", self.app, "source", fail=True)
+        self.cli("release", winner, "--exclusive")
+        self.assertEqual(self.git(self.app, "status", "--porcelain"), "")
+        self.cli("apply", waiting, "--exclusive")
+        self.cli("release", waiting, "--exclusive")
+        self.assertEqual(self.git(self.app, "status", "--porcelain"), "")
+
+    def test_release_preserves_intervening_work(self):
+        self.edit(self.task, "app", self.app)
+        self.save(self.task)
+        self.cli("apply", self.task, "--exclusive")
+        (self.app / "source").write_text("manual edit")
+        self.cli("release", self.task, "--exclusive", fail=True)
+        self.assertEqual((self.app / "source").read_text(), "manual edit")
+        self.cli("detach", self.task, "--exclusive", "--reason", "manual reconciliation")
+        self.assertEqual((self.app / "source").read_text(), "manual edit")
+        self.cli("add", self.cli("new", "After reconciliation"), "app", self.app, "source")
+
+    def test_rejects_path_escape_and_git_metadata(self):
+        (self.app / "link").symlink_to(self.sdk, target_is_directory=True)
+        for path in ("../library/source", str(self.sdk / "source"), "link/source", ".git/config"):
+            with self.subTest(path=path):
+                self.cli("add", self.task, "app", self.app, path, fail=True)
+        self.cli("add", self.task, "../escape", self.app, "source", fail=True)
+
+    def paired_repairs(self, base, first, second):
+        (self.app / "source").write_text(base)
+        self.git(self.app, "commit", "-qm", "shared source", "--", "source")
+        other = self.cli("new", "Fix settings")
+        for task, alias, text in ((self.task, "app", first), (other, "client", second)):
+            self.cli("add", task, alias, self.app, "source")
+            (self.home / task / "draft" / alias / "source").write_text(text)
+            self.save(task)
+        return other
+
+    def test_combine_independent_edits_to_one_file(self):
+        base = "".join(f"line {i}\n" for i in range(1, 31))
+        first, second = base.replace("line 5", "A"), base.replace("line 25", "B")
+        other = self.paired_repairs(base, first, second)
+        combined = self.cli("combine", self.task, other)
+        self.assertNotIn(combined, (self.task, other))
+        both = first.replace("line 25", "B")
+        for task, alias, expected in ((self.task, "app", first), (other, "client", second),
+                                      (combined, "app", both)):
+            out = self.root / task
+            self.cli("restore", task, out)
+            self.assertEqual((out / alias / "source").read_text(), expected)
+        self.assertEqual((self.app / "source").read_text(), base)
+        self.cli("apply", combined, "--exclusive")
+        self.assertEqual((self.app / "source").read_text(), both)
+        self.cli("release", combined, "--exclusive")
+        self.assertEqual((self.app / "source").read_text(), base)
+
+    def test_combine_conflict_must_not_retarget_an_identical_block(self):
+        base = "".join(f"line {i}\n" for i in range(1, 31)) * 2
+        other = self.paired_repairs(base, base.replace("line 14", "A", 1),
+                                    base.replace("line 14", "B", 1))
+        patches = [self.home / self.task / "app/repair.patch", self.home / other / "client/repair.patch"]
+        before = [p.read_bytes() for p in patches]
+        self.cli("combine", self.task, other, fail=True)
+        self.assertEqual([p.read_bytes() for p in patches], before)
+        self.assertEqual((self.app / "source").read_text(), base)
+        current = base.replace("line 14", "B", 1)
+        (self.app / "source").write_text(current)
+        self.cli("apply", self.task, "--exclusive", "--onto-current", fail=True)
+        self.assertEqual((self.app / "source").read_text(), current)
+
+    def test_nearby_change_in_context_is_not_a_conflict(self):
+        base = "".join(f"line {i}\n" for i in range(1, 31))
+        current = base.replace("line 16", "other")
+        other = self.paired_repairs(base, base.replace("line 14", "repair"), current)
+        notice = subprocess.check_output([sys.executable, CLI, "show", self.task], env=self.env,
+                                         stderr=subprocess.STDOUT, text=True)
+        self.assertIn(other, notice)
+        source = self.app / "source"
+        source.write_text(current)
+        self.cli("apply", self.task, "--exclusive", "--onto-current")
+        self.assertEqual(source.read_text(), current.replace("line 14", "repair"))
+        self.cli("record", self.task, "passed", "--evidence", "test observed both lines")
+        self.cli("release", self.task, "--exclusive")
+        self.assertEqual(source.read_text(), current)
+        self.assertIn("pending verification", self.cli("show", self.task))
+
+    def test_clean_merge_needs_its_own_verification(self):
+        base = "min=1\n" + "#\n" * 8 + "max=10\n"
+        other = self.paired_repairs(base, base.replace("min=1", "min=9"),
+                                    base.replace("max=10", "max=8"))
+        for task, alias in [(self.task, "app"), (other, "client")]:
+            out = self.root / task
+            self.cli("restore", task, out)
+            self.assertTrue(self.valid_range(out / alias / "source"))
+            self.cli("record", task, "passed", "--directory", out, "--evidence", "min <= max")
+        combined = self.cli("combine", self.task, other)
+        self.assertIn("pending verification", self.cli("show", combined))
+        out = self.root / combined
+        self.cli("restore", combined, out)
+        source = out / "app/source"
+        self.assertFalse(self.valid_range(source))
+        self.cli("record", combined, "failed", "--directory", out, "--evidence", "min=9 > max=8")
+        source.write_text(base)
+        self.cli("record", combined, "passed", "--directory", out, "--evidence", "drift", fail=True)
+
+    @staticmethod
+    def valid_range(path):
+        lines = path.read_text().splitlines()
+        return int(lines[0].split("=")[1]) <= int(lines[-1].split("=")[1])
+
+
+    def test_pinned_reports_reject_mixed_or_incomplete_sources(self):
+        other = self.cli("new", "change a different tracked file")
+        self.edit(self.task, "app", self.app)
+        self.edit(other, "app", self.app, "other")
+        self.save(self.task)
+        self.save(other)
+        combined = self.cli("combine", self.task, other)
+        out = self.root / "both"
+        self.cli("restore", combined, out)
+        report = ("record", self.task, "passed", "--directory", out, "--evidence", "run-1")
+        self.cli(*report, fail=True)
+        own = self.root / "own"
+        self.cli("restore", self.task, own)
+        report = ("record", self.task, "passed", "--directory", own, "--evidence", "run-1")
+        (own / "app/other").write_text("another fix")
+        self.cli(*report, fail=True)
+        (own / "app/other").unlink()
+        self.cli(*report, fail=True)
+        self.cli("apply", self.task, "--exclusive")
+        self.cli("record", self.task, "passed", "--evidence", "   ", fail=True)
+        (self.app / "other").write_text("edited during verification")
+        self.cli("record", self.task, "passed", "--evidence", "run-2", fail=True)
+        self.cli("release", self.task, "--exclusive")
+        self.assertEqual((self.app / "other").read_text(), "edited during verification")
+        self.assertIn("pending verification", self.cli("show", self.task))
+        self.cli("apply", self.task, "--exclusive", "--onto-current")
+        (self.app / "other").write_text("newer edit")
+        self.cli("record", self.task, "passed", "--evidence", "run-3", fail=True)
+        self.cli("release", self.task, "--exclusive")
+        self.assertEqual((self.app / "other").read_text(), "newer edit")
+
+    def test_task_revisions_share_context_but_not_results(self):
+        self.git(self.app, "branch", "-m", "maint/app")
+        self.git(self.sdk, "branch", "-m", "maint/sdk")
+        self.edit(self.task, "app", self.app)
+        self.cli("add", self.task, "sdk", self.sdk, "source")
+        self.cli("save", self.task, "--notes", "issue #71", "--needs", "bench")
+        self.assertIn("maint/sdk", self.cli("show", self.task))
+        old = self.root / "old"
+        self.cli("restore", self.task, old)
+        self.cli("record", self.task, "passed", "--directory", old, "--evidence", "run-1")
+        (self.app / "source").write_text("new upstream")
+        self.git(self.app, "commit", "-qam", "advance")
+        revision = self.cli("revise", self.task)
+        draft = self.home / revision / "draft/app/source"
+        self.assertEqual(draft.read_text(), "base fixed")
+        draft.write_text("next repair")
+        self.cli("save", revision, "--needs", "bench")
+        self.assertIn(self.task, self.cli("show", revision))
+        self.assertIn("pending verification", self.cli("show", revision))
+        queue = self.cli("list", "--pending", "--needs", "bench", "--repo", self.sdk)
+        self.assertEqual([row.split()[0] for row in queue.splitlines()], [revision])
+        self.assertNotIn(revision, self.cli("list", "--needs", "other"))
+        self.assertIn(revision, self.cli("list", "--path", self.sdk / "source"))
+        self.cli("preview", revision, fail=True)
+        self.cli("restore", revision, self.root / "next")
+        self.assertEqual((self.root / "next/app/source").read_text(), "next repair")
+        self.assertEqual((self.app / "source").read_text(), "new upstream")
+        self.cli("restore", self.task, self.root / "old-again")
+        self.assertEqual((self.root / "old-again/app/source").read_text(), "base fixed")
+
+    def test_no_store_on_empty_query_and_no_empty_patches(self):
+        self.env["REPAIR_CHECKPOINT_HOME"] = str(self.root / "unused")
+        self.assertEqual(self.cli("list"), "")
+        self.assertFalse((self.root / "unused").exists())
+        self.env["REPAIR_CHECKPOINT_HOME"] = str(self.home)
+        self.edit(self.task, "app", self.app)
+        self.cli("add", self.task, "sdk", self.sdk, "source")
+        folder = self.home / self.task
+        self.assertNotIn('"base":', (folder / "task.json").read_text())
+        self.cli("save", self.task)
+        self.assertEqual([p.relative_to(folder).as_posix() for p in folder.rglob("*.patch")],
+                         ["app/repair.patch"])
+        self.cli("restore", self.task, self.root / "out")
+        self.assertEqual((self.root / "out/sdk/source").read_text(), "base")
+
+    def test_identity_requirement_survives_combination(self):
+        self.edit(self.task, "app", self.app)
+        self.cli("save", self.task, "--runtime", "sdk=A")
+        other = self.cli("new", "other file")
+        self.edit(other, "app", self.app, "other")
+        self.save(other)
+        combined = self.cli("combine", self.task, other)
+        restored = self.root / "out"
+        self.cli("restore", combined, restored)
+        report = ("record", combined, "passed", "--directory", restored, "--evidence", "test log")
+        self.cli(*report, fail=True)
+        self.cli(*report, "--loaded", "sdk=B", fail=True)
+        self.cli(*report, "--loaded", "sdk=A", "--loaded", "sdk=B", fail=True)
+        self.cli("record", combined, "blocked", "--loaded", "sdk=B", "--evidence", "wrong SDK")
+        self.assertIn("pending verification", self.cli("show", combined))
+        self.cli(*report, "--loaded", "sdk=A")
+        self.assertIn("sdk=A", self.cli("show", combined))
+        self.assertIn("pending verification", self.cli("show", self.task))
+        self.assertNotIn("wrong SDK", self.cli("show", combined))
+        self.assertIn("wrong SDK", self.cli("show", combined, "--history"))
+        incompatible = self.cli("revise", other)
+        self.cli("save", incompatible, "--runtime", "sdk=B")
+        self.cli("combine", self.task, incompatible, fail=True)
+
+    def test_restored_sources_do_not_identify_the_loaded_sdk(self):
+        import hashlib
+        import shutil
+
+        cc = shutil.which("cc")
+        if not cc or sys.platform not in ("darwin", "linux"):
+            self.skipTest("requires a C compiler on macOS or Linux")
+        app = r"""#define _GNU_SOURCE
+#include <dlfcn.h>
+#include <stdio.h>
+int main(int argc, char **argv) {
+    void *lib = dlopen(argv[1], RTLD_NOW);
+    if (!lib) { fprintf(stderr, "%s\n", dlerror()); return 1; }
+    void *symbol = dlsym(lib, "sdk_add");
+    const char *build = dlsym(lib, "sdk_build");
+    Dl_info info;
+    if (!symbol || !build || !dladdr(symbol, &info)) return 2;
+    int (*add)(int, int) = (int (*)(int, int))symbol;
+    printf("%s\n%s\n%d\n", info.dli_fname, build, add(2, 2));
+    return 0;
+}
+"""
+        sdk = ('const char sdk_build[] = "sdk-A";\n'
+               'int sdk_add(int a, int b) { return a + b; }\n')
+        for repo, branch, name, code in [(self.app, "release/client-1", "app.c", app),
+                                         (self.sdk, "support/sdk-2", "sdk.c", sdk)]:
+            self.git(repo, "branch", "-m", branch)
+            (repo / name).write_text(code)
+            self.git(repo, "add", name)
+            self.git(repo, "commit", "-qm", "baseline")
+        draft = Path(self.cli("add", self.task, "app", self.app, "app.c"))
+        self.assertEqual(self.cli("add", self.task, "sdk", self.sdk),
+                         self.git(self.sdk, "rev-parse", "HEAD").strip())
+        self.assertFalse((self.home / self.task / "draft/sdk").exists())
+        fixed = app.replace("add(2, 2)", "add(2, 3)")
+        (draft / "app.c").write_text(fixed)
+        self.cli("save", self.task, "--check", "run client", "--expect", "5 with sdk-A",
+                 "--needs", "cc", "--runtime", "sdk=sdk-A")
+        self.assertFalse((self.home / self.task / "sdk/repair.patch").exists())
+
+        (self.app / "app.c").write_text(app.replace("add(2, 2)", "add(9, 9)"))
+        (self.sdk / "sdk.c").write_text(sdk.replace("sdk-A", "sdk-B"))
+        for repo in self.app, self.sdk:
+            self.git(repo, "commit", "-qam", "advance branch")
+        out = self.root / "restore"
+        self.cli("restore", self.task, out)
+        self.assertEqual((out / "app/app.c").read_text(), fixed)
+        self.assertEqual((out / "sdk/sdk.c").read_text(), sdk)
+
+        mac = sys.platform == "darwin"
+        client = out / "client"
+        library = out / ("sdk.dylib" if mac else "sdk.so")
+        subprocess.run([cc, "app/app.c", "-o", client, *([] if mac else ["-ldl"])],
+                       cwd=out, check=True, timeout=30)
+        expected_hash = hashlib.sha256(client.read_bytes()).digest()
+        for name, source in [("pinned", out / "sdk/sdk.c"), ("later", self.sdk / "sdk.c")]:
+            subprocess.run([cc, "-dynamiclib" if mac else "-shared", "-fPIC", source, "-o", name],
+                           cwd=out, check=True, timeout=30)
+
+        # Replace the library at one path and launch a fresh process for each observation.
+        for artifact, expected in [("pinned", "sdk-A"), ("later", "sdk-B"), ("pinned", "sdk-A")]:
+            stage = out / "next"
+            shutil.copyfile(out / artifact, stage)
+            stage.replace(library)
+            path, build, result = subprocess.check_output(
+                [client, library], cwd=out, text=True, timeout=10).splitlines()
+            self.assertEqual(hashlib.sha256(client.read_bytes()).digest(), expected_hash)
+            self.assertEqual(Path(path).resolve(), library)
+            self.assertEqual(result, "5")
+            self.assertEqual(build, expected)
+            print(f"app={expected_hash.hex()[:12]} loaded={Path(path).name} "
+                  f"lib={hashlib.sha256(library.read_bytes()).hexdigest()[:12]} build={build} result={result}")
+            self.cli("record", self.task, "passed", "--directory", out, "--loaded", "sdk=" + build,
+                     "--evidence", f"local cc, {artifact}, {path}, sum={result}", fail=build != "sdk-A")
+
+    def test_exit_after_first_repository_write_is_recoverable(self):
+        self.edit(self.task, "app", self.app)
+        self.edit(self.task, "sdk", self.sdk)
+        self.save(self.task)
+        # Interrupt only this disposable process after its first confirmed file change.
+        inject = """
+import os, sys
+sys.path.insert(0, sys.argv.pop(1))
+import checkpoint
+write_file = checkpoint.replace_checked
+def interrupted(*args):
+    write_file(*args)
+    os._exit(71)
+checkpoint.replace_checked = interrupted
+checkpoint.main()
+"""
+        result = subprocess.run([sys.executable, "-B", "-c", inject, CLI.parent, "apply",
+                                 self.task, "--exclusive"], env=self.env, cwd=self.root, timeout=15)
+        self.assertEqual(result.returncode, 71)
+        self.assertEqual((self.app / "source").read_text(), "base fixed")
+        self.assertEqual((self.sdk / "source").read_text(), "base")
+        self.cli("record", self.task, "passed", "--evidence", "incomplete", fail=True)
+        self.cli("apply", self.task, "--exclusive", fail=True)
+        self.cli("release", self.task, "--exclusive")
+        for repo in (self.app, self.sdk):
+            self.assertEqual(self.git(repo, "status", "--porcelain"), "")
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Repair Checkpoint"
+  short_description: "Save repairs across repos and resume verification later"
+  default_prompt: "Use $repair-checkpoint to keep my repair separate until I can verify it."
