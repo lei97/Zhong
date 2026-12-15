@@ -5,6 +5,12 @@
 - Trace consequential claims to original sources. Separate human confirmation, observation, and inference. Record human authorization before assigning `accepted`.
 - Scale effort to risk and recovery cost. Reuse applicable evidence and retain consequential decisions or results that are hard to recover.
 
+## File outputs
+
+Deliver requested files. Create others only as needed. Reuse or update records serving the same purpose. Follow project layout and naming. Create files at the project root only by explicit request or project convention.
+
+Isolate temporary files. Before finishing, review files this task created or changed, including tool output. Keep evidence and history traceable. Remove only unneeded temporary files known to belong to this task.
+
 ## Requirement interpretation
 
 When interpretation matters, cite the requirement and original evidence. Restate preconditions, allowed and prohibited behavior, and observable completion for the author to check. Leave unspecified behavior open.
