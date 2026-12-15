@@ -3,10 +3,36 @@ from io import BytesIO
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
-from build_summary import PORTABLE_RULES, SKILL
+from build_summary import PORTABLE_RULES, REFERENCES, SKILL
 
 
 ROOT = Path(__file__).resolve().parents[1]
+
+# A checkout may contain draft specifications or references from an older Skill.
+LIGHT_FILES = {
+    Path("LICENSE"),
+    Path("docs/install.md"),
+    SKILL / "SKILL.md",
+    REFERENCES / "records.md",
+    *PORTABLE_RULES,
+}
+FULL_FILES = LIGHT_FILES | {
+    *PORTABLE_RULES.values(),
+    Path("specifications/modes.md"),
+    Path("specifications/source-of-truth.md"),
+    Path("specifications/terminology.md"),
+    Path("specifications/yaml-profile.md"),
+    Path("requirements.txt"),
+    Path("schemas/knowledge.schema.json"),
+    Path("scripts/validate_truth.py"),
+}
+
+
+def required_file(source):
+    path = ROOT / source
+    if not path.is_file():
+        raise OSError(f"Expected a file at {path}")
+    return path
 
 
 def main():
@@ -15,28 +41,17 @@ def main():
     parser.add_argument("output", type=Path, help="path to a new ZIP file")
     args = parser.parse_args()
 
-    files = [Path("LICENSE"), Path("docs/install.md"), SKILL / "SKILL.md"]
-    references = ROOT / SKILL / "references"
-    files.extend(path.relative_to(ROOT) for path in sorted(references.glob("*.md")))
-    if args.variant == "full":
-        specifications = ROOT / "specifications"
-        files.extend(path.relative_to(ROOT) for path in sorted(specifications.glob("*.md")))
-        files.extend([
-            Path("requirements.txt"),
-            Path("schemas/knowledge.schema.json"),
-            Path("scripts/validate_truth.py"),
-        ])
-
+    files = FULL_FILES if args.variant == "full" else LIGHT_FILES
     archive = BytesIO()
     try:
-        rule_bytes = {source: (ROOT / source).read_bytes() for source in PORTABLE_RULES.values()}
+        rule_bytes = {source: required_file(source).read_bytes() for source in PORTABLE_RULES.values()}
         with ZipFile(archive, "w", ZIP_DEFLATED) as bundle:
-            for path in sorted(set(files) | PORTABLE_RULES.keys()):
+            for path in sorted(files):
                 source = PORTABLE_RULES.get(path, path)
                 if source in rule_bytes:
                     bundle.writestr(path.as_posix(), rule_bytes[source])
                 else:
-                    bundle.write(ROOT / source, arcname=path.as_posix())
+                    bundle.write(required_file(source), arcname=path.as_posix())
 
         output = args.output.open("xb")
         try:

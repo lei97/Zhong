@@ -11,17 +11,43 @@ import yaml
 
 
 ROOT = Path(__file__).resolve().parents[1]
-BUILDER = ROOT / "scripts/build_distribution.py"
+PORTABLE_SOURCES = {
+    "skills/zhong/references/governance-summary.md": "specifications/principles.md",
+    "skills/zhong/references/change-protocol.md": "specifications/change-protocol.md",
+}
+LIGHT = {
+    "LICENSE", "docs/install.md", "skills/zhong/SKILL.md",
+    "skills/zhong/references/records.md", *PORTABLE_SOURCES,
+}
+FULL = LIGHT | {
+    "specifications/principles.md", "specifications/change-protocol.md",
+    "specifications/modes.md", "specifications/terminology.md",
+    "specifications/source-of-truth.md", "specifications/yaml-profile.md",
+    "requirements.txt", "schemas/knowledge.schema.json", "scripts/validate_truth.py",
+}
+
+
+def copy_build_inputs(root):
+    for name in FULL | {"scripts/build_distribution.py", "scripts/build_summary.py"}:
+        target = root / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / name, target)
 
 
 class DistributionTests(unittest.TestCase):
-    def build(self, variant, destination):
+    def build(self, variant, destination, root=ROOT):
         return subprocess.run(
-            [sys.executable, str(BUILDER), variant, str(destination)],
+            [sys.executable, str(root / "scripts/build_distribution.py"), variant, str(destination)],
             cwd=destination.parent,
             capture_output=True,
             text=True,
         )
+
+    def assert_contents(self, bundle, expected, root=ROOT):
+        self.assertCountEqual(bundle.namelist(), expected)
+        for name in expected:
+            source = root / PORTABLE_SOURCES.get(name, name)
+            self.assertEqual(bundle.read(name), source.read_bytes(), name)
 
     def assert_installable_skill(self, bundle):
         skill = "skills/zhong"
@@ -45,14 +71,6 @@ class DistributionTests(unittest.TestCase):
         ]
         self.assertEqual(len(markers), 1)
         self.assertIn(markers[0], bundle.read(f"{skill}/references/records.md"))
-        for portable, canonical in (
-            ("governance-summary.md", "principles.md"),
-            ("change-protocol.md", "change-protocol.md"),
-        ):
-            self.assertEqual(
-                bundle.read(f"{skill}/references/{portable}"),
-                (ROOT / "specifications" / canonical).read_bytes(),
-            )
 
     def test_light_contains_installable_skill_and_references(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -61,13 +79,8 @@ class DistributionTests(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
 
             with ZipFile(destination) as bundle:
+                self.assert_contents(bundle, LIGHT)
                 self.assert_installable_skill(bundle)
-                self.assertEqual(set(bundle.namelist()), {
-                    "LICENSE", "docs/install.md", "skills/zhong/SKILL.md",
-                    "skills/zhong/references/governance-summary.md",
-                    "skills/zhong/references/change-protocol.md",
-                    "skills/zhong/references/records.md",
-                })
 
     def test_full_validates_external_project(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -78,13 +91,8 @@ class DistributionTests(unittest.TestCase):
 
             governance = workspace / "governance bundle"
             with ZipFile(destination) as bundle:
+                self.assert_contents(bundle, FULL)
                 self.assert_installable_skill(bundle)
-                for name in ("principles", "change-protocol", "source-of-truth", "yaml-profile"):
-                    path = f"specifications/{name}.md"
-                    self.assertEqual(bundle.read(path), (ROOT / path).read_bytes())
-                self.assertIn("requirements.txt", bundle.namelist())
-                schema = "schemas/knowledge.schema.json"
-                self.assertEqual(bundle.read(schema), (ROOT / schema).read_bytes())
                 bundle.extractall(governance)
 
             project = workspace / "external project"
@@ -97,6 +105,42 @@ class DistributionTests(unittest.TestCase):
             )
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertIn("PASS: 5 YAML records; 0 errors", result.stdout)
+
+    def test_build_ignores_notes_and_obsolete_skill_references(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / "source"
+            copy_build_inputs(root)
+            (root / "specifications/work-note.md").write_text("Unrelated draft")
+            (root / "skills/zhong/references/repair.md").write_text("Obsolete reference")
+            for name in PORTABLE_SOURCES:
+                (root / name).write_text("Stale copy")
+
+            for variant, expected in (("light", LIGHT), ("full", FULL)):
+                with self.subTest(variant=variant):
+                    destination = Path(directory) / f"{variant}.zip"
+                    result = self.build(variant, destination, root)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    with ZipFile(destination) as bundle:
+                        self.assert_contents(bundle, expected, root)
+
+    def test_required_inputs_must_be_files(self):
+        for variant, name, replacement in (
+            ("light", "skills/zhong/references/records.md", "missing"),
+            ("full", "specifications/terminology.md", "missing"),
+            ("light", "specifications/principles.md", "missing"),
+            ("full", "docs/install.md", "directory"),
+        ):
+            with self.subTest(variant=variant, name=name), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory) / "source"
+                copy_build_inputs(root)
+                (root / name).unlink()
+                if replacement == "directory":
+                    (root / name).mkdir()
+                destination = Path(directory) / f"{variant}.zip"
+                result = self.build(variant, destination, root)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(Path(name).name, result.stderr)
+                self.assertFalse(destination.exists())
 
     def test_portable_rules_are_current(self):
         result = subprocess.run(
