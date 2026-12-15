@@ -4,9 +4,15 @@ Zhong studies knowledge, contracts, evidence, cost, and efficiency in engineerin
 
 For example, ask `$zhong` to resume a release review after a device run timed out. It checks whether the run took effect, which results apply to the current build, and which criteria still need evidence.
 
-## Install and verify
+## Install the Skill
 
-The light bundle carries the Skill and its essential governance rules. The full bundle adds the complete specifications and structural YAML validator. Each project owns its requirements and evidence. [Installation guide](docs/install.md)
+Copy or link the entire [`skills/zhong/`](skills/zhong/) directory into your agent host's Skill search path. Keep `SKILL.md` and `references/` together. **No Python packages are required.**
+
+For a portable installation, use the light ZIP. The full ZIP also includes the specifications and an optional YAML validator. [Installation guide](docs/install.md)
+
+## Optional repository checks
+
+Only install PyYAML and jsonschema if you want to validate Zhong YAML records or run the full test suite. From the repository root, use the same Python environment for these commands.
 
 ```sh
 python -m pip install -r requirements.txt

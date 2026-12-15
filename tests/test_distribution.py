@@ -7,9 +7,6 @@ import tempfile
 import unittest
 from zipfile import ZipFile
 
-import yaml
-
-
 ROOT = Path(__file__).resolve().parents[1]
 PORTABLE_SOURCES = {
     "skills/zhong/references/governance-summary.md": "specifications/principles.md",
@@ -36,8 +33,9 @@ def copy_build_inputs(root):
 
 class DistributionTests(unittest.TestCase):
     def build(self, variant, destination, root=ROOT):
+        # Packaging must work before the validator dependencies are installed.
         return subprocess.run(
-            [sys.executable, str(root / "scripts/build_distribution.py"), variant, str(destination)],
+            [sys.executable, "-S", str(root / "scripts/build_distribution.py"), variant, str(destination)],
             cwd=destination.parent,
             capture_output=True,
             text=True,
@@ -49,15 +47,21 @@ class DistributionTests(unittest.TestCase):
             source = root / PORTABLE_SOURCES.get(name, name)
             self.assertEqual(bundle.read(name), source.read_bytes(), name)
 
-    def assert_installable_skill(self, bundle):
-        skill = "skills/zhong"
-        entry = bundle.read(f"{skill}/SKILL.md").decode()
-        prefix, header, body = entry.split("---\n", 2)
+    def test_skill_frontmatter(self):
+        import yaml
+
+        # Both archives are checked byte for byte against this entry.
+        entry = (ROOT / "skills/zhong/SKILL.md").read_text(encoding="utf-8")
+        prefix, header, _ = entry.split("---\n", 2)
         self.assertEqual(prefix, "")
         metadata = yaml.safe_load(header)
         self.assertEqual(metadata["name"], "zhong")
         self.assertTrue(metadata["description"].strip())
 
+    def assert_skill_routes(self, bundle):
+        skill = "skills/zhong"
+        entry = bundle.read(f"{skill}/SKILL.md").decode()
+        _, _, body = entry.split("---\n", 2)
         # All routes must resolve when only the Skill directory is copied.
         links = re.findall(r"\]\((references/[^)]+)\)", body)
         self.assertEqual(
@@ -80,7 +84,7 @@ class DistributionTests(unittest.TestCase):
 
             with ZipFile(destination) as bundle:
                 self.assert_contents(bundle, LIGHT)
-                self.assert_installable_skill(bundle)
+                self.assert_skill_routes(bundle)
 
     def test_full_validates_external_project(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -92,7 +96,7 @@ class DistributionTests(unittest.TestCase):
             governance = workspace / "governance bundle"
             with ZipFile(destination) as bundle:
                 self.assert_contents(bundle, FULL)
-                self.assert_installable_skill(bundle)
+                self.assert_skill_routes(bundle)
                 bundle.extractall(governance)
 
             project = workspace / "external project"
