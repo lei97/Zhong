@@ -343,7 +343,12 @@ class CheckpointTests(unittest.TestCase):
         self.cli(*report, "--loaded", "sdk=A", "--loaded", "sdk=B", fail=True)
         self.cli("record", combined, "blocked", "--loaded", "sdk=B", "--evidence", "wrong SDK")
         self.assertIn("pending verification", self.cli("show", combined))
-        self.cli(*report, "--loaded", "sdk=A")
+        # Expected and loaded IDs alone say nothing about what was built.
+        self.cli(*report, "--loaded", "sdk=A", fail=True)
+        self.cli(*report, "--built-from", self.task, "--built", "sdk=A", "--loaded", "sdk=A", fail=True)
+        built = (*report, "--built-from", combined, "--built", "sdk=A")
+        self.cli(*built, "--loaded", "sdk=B", fail=True)
+        self.cli(*built, "--loaded", "sdk=A")
         self.assertIn("sdk=A", self.cli("show", combined))
         self.assertIn("pending verification", self.cli("show", self.task))
         self.assertNotIn("wrong SDK", self.cli("show", combined))
@@ -351,6 +356,96 @@ class CheckpointTests(unittest.TestCase):
         incompatible = self.cli("revise", other)
         self.cli("save", incompatible, "--runtime", "sdk=B")
         self.cli("combine", self.task, incompatible, fail=True)
+
+    def test_parallel_branch_draft_uses_git_objects_without_switching_or_borrowing(self):
+        self.git(self.app, "branch", "release/1")
+        (self.app / "source").write_text("main")
+        (self.app / "other").write_text("main only")
+        self.git(self.app, "commit", "-qam", "advance")
+        active = self.git(self.app, "rev-parse", "HEAD")
+        self.edit(self.task, "app", self.app)
+        self.save(self.task)
+        self.cli("apply", self.task, "--exclusive")
+        other = self.cli("new", "maintain release")
+        draft = Path(self.cli("add", other, "app", self.app, "source", "--ref", "release/1"))
+        self.assertEqual((draft / "source").read_text(), "base")
+        (draft / "source").write_text("release repair")
+        self.git(self.app, "branch", "-f", "release/1", "HEAD")
+        self.cli("add", other, "app", self.app, "other")
+        self.assertEqual((draft / "other").read_text(), "unchanged")
+        self.save(other)
+        self.assertIn("release/1", self.cli("show", other))
+        out = self.root / "release"
+        self.cli("restore", other, out)
+        self.assertEqual((out / "app/source").read_text(), "release repair")
+        self.assertEqual((out / "app/other").read_text(), "unchanged")
+        self.cli("record", other, "passed", "--directory", out, "--evidence", "release only")
+        self.assertEqual((self.app / "source").read_text(), "main fixed")
+        self.assertEqual(self.git(self.app, "rev-parse", "HEAD"), active)
+        self.cli("release", self.task, "--exclusive")
+        self.cli("apply", other, "--exclusive", "--onto-current", fail=True)
+        self.assertEqual((self.app / "source").read_text(), "main")
+        self.cli("combine", self.task, other, fail=True)
+
+    def test_batch_registration_preserves_inputs_without_per_file_git_processes(self):
+        import json
+
+        names = [f"part {i}.bin" for i in range(24)]
+        for i, name in enumerate(names):
+            (self.app / name).write_bytes(bytes([0, 10, i, 255]))
+        self.git(self.app, "add", "--", *names)
+        self.git(self.app, "commit", "-qm", "inputs")
+        (self.app / names[0]).write_bytes(b"user\x00input")
+        trace = self.root / "git-events"
+        self.env["GIT_TRACE2_EVENT"] = trace.as_posix()
+        draft = Path(self.cli("add", self.task, "app", self.app, *reversed(names), names[0], "new"))
+        (draft / names[-1]).write_bytes(b"fixed\x00last")
+        (draft / "new").write_bytes(b"new")
+        self.save(self.task)
+        del self.env["GIT_TRACE2_EVENT"]
+        out = self.root / "isolated"
+        self.cli("restore", self.task, out)
+        for i, name in enumerate(names):
+            expected = {0: b"user\x00input", 23: b"fixed\x00last"}.get(i, bytes([0, 10, i, 255]))
+            self.assertEqual((out / "app" / name).read_bytes(), expected)
+        self.assertEqual((out / "app/new").read_bytes(), b"new")
+        self.assertFalse((self.app / "new").exists())
+        commands = [json.loads(line) for line in trace.read_text(encoding="utf-8").splitlines()]
+        starts = sum(event["event"] == "start" for event in commands)
+        self.assertGreater(starts, 0)
+        self.assertLess(starts, len(names))
+
+    def test_build_identity_known_only_after_assembly(self):
+        self.edit(self.task, "app", self.app)
+        self.cli("save", self.task, "--runtime", "client")
+        (self.app / "other").write_text("separate change")
+        lines = self.cli("apply", self.task, "--exclusive", "--onto-current").splitlines()
+        source = next(s.removeprefix("source ") for s in lines if s.startswith("source "))
+        self.assertNotEqual(source, self.task)
+        self.assertIn(source, self.cli("show", self.task))
+        report = ("record", self.task, "passed", "--evidence", "device run 17")
+        self.cli(*report, fail=True)
+        self.cli(*report, "--built-from", self.task, "--built", "client=17", "--loaded", "client=17", fail=True)
+        built = (*report, "--built-from", source, "--built", "client=17")
+        self.cli(*built, fail=True)
+        self.cli(*built, "--loaded", "client=16", fail=True)
+        self.cli(*built, "--loaded", "client=17")
+        self.cli("release", self.task, "--exclusive")
+        self.assertIn("pending verification", self.cli("show", self.task))
+        self.assertEqual((self.app / "other").read_text(), "separate change")
+
+    def test_legacy_loaded_id_is_history_not_evidence_of_the_build(self):
+        import json
+
+        self.edit(self.task, "app", self.app)
+        self.cli("save", self.task, "--runtime", "sdk=A")
+        path = self.home / self.task / "task.json"
+        task = json.loads(path.read_bytes())
+        task["results"].append(dict(outcome="passed", target="pinned", loaded=["sdk=A"], evidence="old run"))
+        path.write_text(json.dumps(task), encoding="utf-8")
+        self.assertIn(self.task, self.cli("list", "--pending"))
+        self.assertIn("pending verification", self.cli("show", self.task))
+        self.assertIn("old run", self.cli("show", self.task, "--history"))
 
     def test_restored_sources_do_not_identify_the_loaded_sdk(self):
         import hashlib
@@ -388,7 +483,7 @@ int main(int argc, char **argv) {
     const char *path = info.dli_fname;
 #endif
     int (*add)(int, int) = (int (*)(int, int))symbol;
-    printf("%s\n%s\n%d\n", path, build, add(2, 2));
+    printf("%s\n%s\n%d\n%s\n", path, build, add(2, 2), CLIENT_BUILD);
     return 0;
 }
 """
@@ -407,7 +502,7 @@ int main(int argc, char **argv) {
         fixed = app.replace("add(2, 2)", "add(2, 3)")
         (draft / "app.c").write_text(fixed)
         self.cli("save", self.task, "--check", "run client", "--expect", "5 with sdk-A",
-                 "--needs", "cc", "--runtime", "sdk=sdk-A")
+                 "--needs", "cc", "--runtime", "sdk=sdk-A", "--runtime", "client")
         self.assertFalse((self.home / self.task / "sdk/repair.patch").exists())
 
         (self.app / "app.c").write_text(app.replace("add(2, 2)", "add(9, 9)"))
@@ -422,7 +517,9 @@ int main(int argc, char **argv) {
         mac = sys.platform == "darwin"
         client = out / ("client.exe" if windows else "client")
         library = out / ("sdk.dll" if windows else "sdk.dylib" if mac else "sdk.so")
-        subprocess.run([cc, "app/app.c", "-o", client, *(["-ldl"] if sys.platform == "linux" else [])],
+        client_id = "client-" + self.task
+        subprocess.run([cc, "app/app.c", f'-DCLIENT_BUILD="{client_id}"', "-o", client,
+                        *(["-ldl"] if sys.platform == "linux" else [])],
                        cwd=out, check=True, timeout=30)
         expected_hash = hashlib.sha256(client.read_bytes()).digest()
         link_flags = ["-Wl,--export-all-symbols"] if windows else ["-fPIC"]
@@ -436,15 +533,18 @@ int main(int argc, char **argv) {
             stage = out / "next"
             shutil.copyfile(out / (artifact + library.suffix), stage)
             stage.replace(library)
-            path, build, result = subprocess.check_output(
+            path, build, result, loaded_client = subprocess.check_output(
                 [client, library], cwd=out, encoding="utf-8", timeout=10).splitlines()
             self.assertEqual(hashlib.sha256(client.read_bytes()).digest(), expected_hash)
             self.assertEqual(Path(path).resolve(), library)
             self.assertEqual(result, "5")
             self.assertEqual(build, expected)
+            self.assertEqual(loaded_client, client_id)
             print(f"app={expected_hash.hex()[:12]} loaded={Path(path).name} "
                   f"lib={hashlib.sha256(library.read_bytes()).hexdigest()[:12]} build={build} result={result}")
-            self.cli("record", self.task, "passed", "--directory", out, "--loaded", "sdk=" + build,
+            self.cli("record", self.task, "passed", "--directory", out, "--built-from", self.task,
+                     "--built", "sdk=sdk-A", "--built", "client=" + client_id,
+                     "--loaded", "client=" + loaded_client, "--loaded", "sdk=" + build,
                      "--evidence", f"local cc, {artifact}, {path}, sum={result}", fail=build != "sdk-A")
 
     def test_exit_after_first_repository_write_is_recoverable(self):

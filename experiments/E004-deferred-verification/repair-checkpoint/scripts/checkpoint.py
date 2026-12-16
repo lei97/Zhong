@@ -192,12 +192,26 @@ def branch(root):
     return os.fsdecode(git(root, "rev-parse", "--abbrev-ref", "HEAD").rstrip(b"\n"))
 
 
-def index_entry(root, name):
-    entry = git(root, "ls-files", "--stage", "-z", "--", name)
-    if entry:
-        require(entry.count(b"\0") == 1 and entry.startswith((b"100644 ", b"100755 "))
-                and entry.partition(b"\t")[0].endswith(b" 0"), f"Unsupported index entry: {name}")
-    return hashlib.sha256(entry).hexdigest()
+def selected_entries(root, names, *args):
+    # Keep literal path arguments bounded. Git returns entries in tree order.
+    paths = list(names)
+    for i in range(0, len(paths), 64):
+        batch = paths[i:i+64]
+        for entry in git(root, *args, "--", *batch).split(b"\0"):
+            if entry:
+                meta, _, raw = entry.partition(b"\t")
+                name = os.fsdecode(raw)
+                require(name in batch, f"Unexpected Git entry: {name}")
+                yield name, meta, entry
+
+
+def index_entries(root, names):
+    entries = dict.fromkeys(names, digest(b""))
+    for name, meta, entry in selected_entries(root, names, "ls-files", "--stage", "-z"):
+        require(meta.startswith((b"100644 ", b"100755 ")) and meta.endswith(b" 0"),
+                f"Unsupported index entry: {name}")
+        entries[name] = digest(entry + b"\0")
+    return entries
 
 
 HELD = {"applying", "active", "releasing"}
@@ -232,15 +246,19 @@ def fingerprint(image):
     return [image[0], digest(base64.b64decode(image[1]))]
 
 
-def committed(repo, name):
-    root = repo["root"]
-    obj = git(root, "ls-tree", "-z", repo["head"], "--", name)
-    if not obj:
-        return None
-    mode, kind, oid = obj.partition(b"\t")[0].split()
-    require(mode in (b"100644", b"100755"), f"Unsupported Git entry: {name}")
-    content = git(root, "cat-file", "blob", oid)
-    return [git_mode(mode), base64.b64encode(content).decode("ascii")]
+def committed(repo, names):
+    images = dict.fromkeys(names)
+    blobs = []
+    for name, meta, _ in selected_entries(repo["root"], names, "ls-tree", "-z", repo["head"]):
+        mode, kind, oid = meta.split()
+        require(mode in (b"100644", b"100755") and kind == b"blob", f"Unsupported Git entry: {name}")
+        blobs.append((name, git_mode(mode), oid))
+    if blobs:
+        for name, mode, stream, size in blob_stream(repo, blobs):
+            data = stream.read(size)
+            require(len(data) == size, f"Short read: {name}")
+            images[name] = [mode, base64.b64encode(data).decode("ascii")]
+    return images
 
 
 def populate(target, images):
@@ -297,10 +315,10 @@ def patches(task, alias):
         yield data
 
 
-def images(task, alias):
+def images(task, alias, original=None):
     repo = task["repos"][alias]
     inputs, repair = patches(task, alias)
-    base = {n: committed(repo, n) for n in repo["files"]}
+    base = committed(repo, repo["files"]) if original is None else original
     base = replay(base, inputs, {n: f["before"] for n, f in repo["files"].items()})
     edited = replay(base, repair, {n: f["after"] for n, f in repo["files"].items()})
     for name, item in repo["files"].items():
@@ -309,7 +327,7 @@ def images(task, alias):
     return base, edited
 
 
-def draft_file(folder, repo, name, before, edited, entry):
+def draft_file(folder, repo, name, before, edited, entry, original):
     target = safe_path(folder, name)
     require(not target.exists(), f"Draft file already exists: {target}")
     if edited is not None:
@@ -317,7 +335,6 @@ def draft_file(folder, repo, name, before, edited, entry):
     else:
         target.parent.mkdir(parents=True, exist_ok=True)
     item = {"index": entry}
-    original = committed(repo, name)
     if before and original and before[1] == original[1] and before[0] != original[0]:
         item["base_mode"] = before[0]
     elif before != original:
@@ -329,33 +346,51 @@ def add(task, args):
     require(task["phase"] == "draft", "Saved repairs are frozen")
     root = Path(args.repo).resolve()
     require(top(root) == root and not HOME.is_relative_to(root), "Use a repository root outside the store")
-    available(task, root)
     alias = args.alias
     require(re.fullmatch(r"[a-z0-9][a-z0-9_-]*", alias) and alias != "draft"
             and valid_component(alias), "Invalid alias")
     repos = task["repos"]
     require(all(other == alias or Path(data["root"]) != root for other, data in repos.items()),
             "Reuse the existing repository alias")
-    revision = head(root)
+    existing = repos.get(alias, {})
+    from_ref = existing.get("from_ref", False)
+    if args.ref is not None:
+        require(args.ref and (not existing or (from_ref and existing["branch"] == args.ref)),
+                "A repository's input source is fixed on first registration")
+        from_ref = True
+    if from_ref:
+        revision = existing.get("head") or git(
+            root, "rev-parse", "--verify", "--end-of-options", args.ref + "^{commit}").decode().strip()
+    else:
+        available(task, root)
+        revision = head(root)
     if alias not in repos:
-        repos[alias] = {"root": str(root), "head": revision, "branch": branch(root), "files": {}}
+        repos[alias] = {"root": str(root), "head": revision, "branch": args.ref or branch(root), "files": {}}
+        if from_ref:
+            repos[alias]["from_ref"] = True
         if not args.paths:
             persist(task)
     repo = repos[alias]
     require(Path(repo["root"]) == root and repo["head"] == revision, "Repository or revision changed")
     draft = HOME / task["id"] / "draft" / alias
+    paths = {}
+    checked = {root}
     for name in args.paths:
         if os.name == "nt":
             name = name.replace("\\", "/").removeprefix("./")
-        path = safe_path(root, name)
-        if os.name == "nt":
+        path = safe_path(draft if from_ref else root, name)
+        if not from_ref and os.name == "nt":
             name = path.resolve().relative_to(root).as_posix()
-        require(top(path.parent) == root, f"Use the owning repository: {path}")
-        if name in repo["files"]:
-            continue
-        before = read_file(path)
-        entry = index_entry(root, name)
-        draft_file(draft, repo, name, before, before, entry)
+        if not from_ref and path.parent not in checked:
+            require(top(path.parent) == root, f"Use the owning repository: {path}")
+            checked.add(path.parent)
+        if name not in repo["files"]:
+            paths[name] = path
+    entries = {} if from_ref else index_entries(root, paths)
+    originals = committed(repo, paths)
+    for name, path in paths.items():
+        before = originals[name] if from_ref else read_file(path)
+        draft_file(draft, repo, name, before, before, entries.get(name), originals[name])
         persist(task)
     print(draft if args.paths else revision)
     related(task)
@@ -379,14 +414,14 @@ def freeze(folder, alias, repo, origin, base, edited):
 
 def save(task, args):
     require(task["phase"] == "draft", "Saved repairs are frozen")
-    identities(args.runtime)
+    identities(args.runtime, allow_unpinned=True)
     folder = HOME / task["id"]
     draft = folder / "draft"
     scratch = {}
     changed = False
     for alias, repo in task["repos"].items():
         files = repo["files"]
-        origin = {name: committed(repo, name) for name in files}
+        origin = committed(repo, files)
         base = {name: item.pop("base", origin[name]) for name, item in files.items()}
         edited = {}
         for name, item in files.items():
@@ -415,8 +450,14 @@ def save(task, args):
 
 
 def last_pinned(task):
-    return next((r for r in reversed(task.get("results", []))
-                 if r.get("target") not in (None, "current")), None)
+    for run in reversed(task.get("results", [])):
+        if run.get("target") in (None, "current"):
+            continue
+        # Earlier runtime reports predate source-to-build evidence. Keep their history.
+        if (task.get("runtime") or run.get("loaded")) and run.get("built_from") != task["id"]:
+            return None
+        return run
+    return None
 
 
 def matches(task, args):
@@ -444,14 +485,14 @@ def values(task, key):
     return value if isinstance(value, list) else [value]
 
 
-def identities(tags):
+def identities(tags, *, allow_unpinned=False):
     result = {}
     for tag in tags:
-        key, _, value = tag.partition("=")
-        require(key and value and key.strip() == key and value.strip() == value,
-                f"Expected name=build-ID: {tag!r}")
-        require(key not in result or result[key] == value, f"Conflicting build IDs for {key}")
-        result[key] = value
+        key, sep, value = tag.partition("=")
+        require(key and key.strip() == key and value.strip() == value
+                and (value or (allow_unpinned and not sep)), f"Invalid component identity: {tag!r}")
+        require(not value or not result.get(key) or result[key] == value, f"Conflicting build IDs for {key}")
+        result[key] = value or result.get(key)
     return result
 
 
@@ -468,6 +509,8 @@ def describe(task, verbose=False, history=False):
             status += ", last check blocked"
     print(task["id"], status, task["title"], *task.get("parents", []))
     if verbose:
+        if task["phase"] == "active" and task["mode"] == "current":
+            print("source", current_source(task))
         related(task)
         for alias, repo in task["repos"].items():
             print(alias, repo["root"], repo.get("branch", "?"), repo["head"])
@@ -493,29 +536,33 @@ def tree_files(repo):
             yield os.fsdecode(name), git_mode(mode), oid
 
 
-def export_sources(repo, target):
-    """Read the pinned tree, even if the original checkout has since moved."""
-    root = Path(repo["root"])
-    target.mkdir()
-    with subprocess.Popen([*GIT, "-C", root, "cat-file", "--batch"],
+def blob_stream(repo, entries):
+    """Each consumer reads exactly the declared size before requesting the next blob."""
+    with subprocess.Popen([*GIT, "-C", repo["root"], "cat-file", "--batch"],
                           stdin=subprocess.PIPE, stdout=subprocess.PIPE) as cat:
-        for name, mode, oid in tree_files(repo):
-            path = safe_path(target, name)
-            path.parent.mkdir(parents=True, exist_ok=True)
+        for name, mode, oid in entries:
             cat.stdin.write(oid + b"\n")
             cat.stdin.flush()
             header = cat.stdout.readline().split()
             require(header[:2] == [oid, b"blob"], f"Missing blob: {name}")
-            remaining = int(header[2])
-            with path.open("xb") as f:
-                while remaining:
-                    chunk = cat.stdout.read(min(remaining, 1024 * 1024))
-                    require(chunk, f"Short read: {name}")
-                    remaining -= f.write(chunk)
-                set_mode(f, mode)
+            yield name, mode, cat.stdout, int(header[2])
             require(cat.stdout.read(1) == b"\n", f"Invalid blob: {name}")
         cat.stdin.close()
         require(cat.wait() == 0, "Git export failed")
+
+
+def export_sources(repo, target):
+    """Read the pinned tree, even if the original checkout has since moved."""
+    target.mkdir()
+    for name, mode, stream, remaining in blob_stream(repo, tree_files(repo)):
+        path = safe_path(target, name)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("xb") as f:
+            while remaining:
+                chunk = stream.read(min(remaining, 1024 * 1024))
+                require(chunk, f"Short read: {name}")
+                remaining -= f.write(chunk)
+            set_mode(f, mode)
 
 
 def export_id(target):
@@ -602,13 +649,14 @@ def revise(source):
     require(source["phase"] == "saved", "Only saved candidates can be revised")
     task = new_task(source["title"], [source["id"]])
     for alias, repo in source["repos"].items():
-        base, edited = images(source, alias)
-        clone = {k: repo[k] for k in ("root", "head", "branch") if k in repo}
+        originals = committed(repo, repo["files"])
+        base, edited = images(source, alias, originals)
+        clone = {k: repo[k] for k in ("root", "head", "branch", "from_ref") if k in repo}
         clone["files"] = {}
         task["repos"][alias] = clone
         for name, item in repo["files"].items():
             draft_file(HOME / task["id"] / "draft" / alias, clone, name,
-                       base[name], edited[name], item["index"])
+                       base[name], edited[name], item["index"], originals[name])
     for field in ("needs", "runtime"):
         if field in source:
             task[field] = source[field]
@@ -628,6 +676,8 @@ def combine(ids):
                                              "branch": repo.get("branch"), "files": {}})
             require(Path(part["root"]) == Path(repo["root"]) and part["head"] == repo["head"],
                     f"Different revisions or ambiguous repository alias: {key}")
+            if repo.get("from_ref"):
+                part["from_ref"] = True
             base, edited = images(task, alias)
             for name, item in repo["files"].items():
                 previous = part["files"].get(name)
@@ -637,12 +687,12 @@ def combine(ids):
                     edited[name] = merge(f"{key}/{name}", base[name], previous["edited"], edited[name])
                 part["files"][name] = dict(item, base=base[name], edited=edited[name],
                                            after=fingerprint(edited[name]))
-    identities(v for source in sources for v in values(source, "runtime"))
+    identities((v for source in sources for v in values(source, "runtime")), allow_unpinned=True)
     task = new_task("Combined repair", ids)
     for alias, repo in combined.items():
         base = {name: item.pop("base") for name, item in repo["files"].items()}
         edited = {name: item.pop("edited") for name, item in repo["files"].items()}
-        origin = {name: committed(repo, name) for name in base}
+        origin = committed(repo, base)
         freeze(HOME / task["id"], alias, repo, origin, base, edited)
     task.update(phase="saved", repos=combined, results=[])
     for field in ("needs", "runtime"):
@@ -662,7 +712,7 @@ def checkout(repo):
 def inspect_file(root, name):
     path = safe_path(root, name)
     require(top(path.parent) == root, f"Owning repository changed: {path}")
-    return read_file(path), index_entry(root, name)
+    return read_file(path), index_entries(root, [name])[name]
 
 
 def check_other_edits(root, files):
@@ -679,6 +729,7 @@ def preflight(task, onto_current):
     require(task["phase"] == "saved", "Save the repair or release the active task first")
     plan, journal = [], {}
     for alias, repo in task["repos"].items():
+        require(not repo.get("from_ref"), "Use restore for candidates based on --ref")
         root = checkout(repo)
         available(task, root)
         revision = head(root)
@@ -769,6 +820,14 @@ def original(task, args):
             task["journal"][alias]["diff"] = checkout_digest(repo["root"])
     task["phase"] = "saved" if releasing else "active"
     persist(task)
+    if task.get("mode") == "current":
+        print("source", current_source(task))
+
+
+def current_source(task):
+    # A build of the moving checkout cannot attest to the pinned repair.
+    inputs = {k: [v["head"], v["diff"], v["expected"]] for k, v in task["journal"].items()}
+    return task["id"] + "+" + digest(json.dumps(inputs, sort_keys=True).encode())[:16]
 
 
 def record(task, args):
@@ -777,15 +836,25 @@ def record(task, args):
     where = Path(args.directory).resolve() if args.directory else None
     run = {"outcome": args.outcome, "evidence": args.evidence}
     observed = identities(args.loaded)
+    built = identities(args.built)
+    if args.built_from:
+        run["built_from"] = args.built_from
+    if built and built != observed:
+        run["built"] = args.built
     if args.loaded:
         run["loaded"] = args.loaded
     if args.outcome != "blocked":
-        for name, required in identities(values(task, "runtime")).items():
-            require(observed.get(name) == required,
-                    f"Expected {name}={required}, got {observed.get(name)}. Record blocked instead.")
         require(where or task["phase"] == "active", "Identify the restored directory or active checkout")
         if where:
             require(export_id(where) in task.get("exports", []), "Use this candidate's own restored directory")
+        required = identities(values(task, "runtime"), allow_unpinned=True)
+        if required or built or observed or args.built_from:
+            source = task["id"] if where or task["mode"] == "pinned" else current_source(task)
+            require(args.built_from == source, f"Build must trace to source {source}. Record blocked if unknown.")
+            require(built and built == observed, "Built and loaded IDs must match. Record blocked instead.")
+            for name, pin in required.items():
+                require(name in built and (not pin or built[name] == pin),
+                        f"Missing or unexpected build for {name}. Record blocked instead.")
         for alias, repo in task["repos"].items():
             if where:
                 root = safe_path(where, alias)
@@ -829,10 +898,12 @@ def arguments():
             sub.add_argument("alias")
             sub.add_argument("repo")
             sub.add_argument("paths", nargs="*", help="Omit to pin only this repository's commit")
+            sub.add_argument("--ref", help="Read a local Git revision instead of the checkout. Restore only.")
         elif name == "save":
             for option in ("--check", "--expect", "--needs", "--notes"):
                 sub.add_argument(option)
-            sub.add_argument("--runtime", action="append", default=[])
+            sub.add_argument("--runtime", action="append", default=[], metavar="NAME[=ID]",
+                             help="Require build and loaded IDs for this component, optionally pin the ID")
         elif name == "restore":
             sub.add_argument("destination")
         elif name in ("apply", "release", "detach"):
@@ -840,7 +911,11 @@ def arguments():
                              help="I have exclusive access to these original paths")
         elif name == "record":
             sub.add_argument("--directory")
-            sub.add_argument("--loaded", action="append", default=[])
+            sub.add_argument("--built-from", help="Source ID from the build record (candidate ID or current source)")
+            sub.add_argument("--built", action="append", default=[], metavar="NAME=ID",
+                             help="Component identity from the build output")
+            sub.add_argument("--loaded", action="append", default=[], metavar="NAME=ID",
+                             help="Component identity observed in the running process")
             sub.add_argument("outcome", choices=("passed", "failed", "blocked"))
             sub.add_argument("--evidence", required=True)
         if name in ("apply", "preview"):

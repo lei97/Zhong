@@ -1,29 +1,26 @@
 ---
 name: repair-checkpoint
-description: Isolate overlapping repairs before the first shared edit, or resume uncommitted patches across repositories when verification must wait. Handles 并行修复、保存现场、恢复现场、现在可以验证了.
+description: Use when overlapping repairs need isolated patches or a specific candidate needs deferred verification (并行修复、独立补丁、延迟验证).
 ---
 
-# Repair checkpoint · E004 experiment
+# Repair checkpoint
 
-Use the existing issue, commits and run logs when they suffice. Skip this helper for ordinary exclusive edits. Keep authorization, decisions, open questions and acceptance in the project's records. Link them by issue or candidate ID.
+Use existing commits and runs when sufficient. For conversation handoff alone, leave the next step in the thread and stop. Never reconstruct ownership from a mixed diff.
 
-Run [checkpoint.py](scripts/checkpoint.py) with Python 3.10+ and Git on Windows, macOS or Linux. Sessions on the same machine share a private store outside repositories. Set `REPAIR_CHECKPOINT_HOME` or use the default (`%LOCALAPPDATA%\repair-checkpoint` on Windows, `~/.local/state/repair-checkpoint` on POSIX). Exclude secrets. Registration captures file contents. No background watcher runs.
+Use the [CLI](scripts/checkpoint.py) via Python 3.10+ and Git. Sessions share a private store outside repositories (`REPAIR_CHECKPOINT_HOME` overrides the default). Keep secrets out.
 
-## Before editing or switching tasks
+## Isolate one repair
 
-1. Inspect local changes and ownership. Use `list --path FILE` or `list --repo ROOT` for relevant work. Shared paths suggest possible interactions. Never assign mixed edits from a whole working diff.
-2. Use `new "issue or symptom"` for an independent fix, or `revise ID` to continue a saved candidate in a new draft at its original revisions. Follow parent IDs for context.
-3. As scope grows, use `add ID alias ROOT [relative/files ...]`. Omitting files pins only the committed dependency. Register relevant local inputs explicitly. Edit only your own `STORE/ID/draft/alias/` copies.
-4. Before deferring verification, use `save ID`. Add only useful `--needs`, `--check`, `--expect`, `--notes` or repeated `--runtime name=build-ID` options. Review each nonempty `repair.patch`. Keep pre-existing `inputs.patch` private. Report the ID and outstanding checks. Interrupted drafts can be resumed.
+- Before shared edits check ownership (`list --path FILE` if needed). `new "issue"` returns an ID. `revise ID` forks a saved candidate without its results.
+- `add ID alias ROOT [files...]` returns the draft directory for those relative paths. Edit only draft files. Group paths per repository. Omit files to pin a committed dependency. For a different branch or busy checkout append `--ref maint/1` on first registration to read Git objects only. No checkout or worktree.
+- `save ID` freezes the edits. Review each nonempty `alias/repair.patch` under the printed directory. Keep `inputs.patch` private. Add only needed `--check`, `--expect`, `--needs` or `--notes`. For built components repeat `--runtime NAME` or pin `--runtime NAME=ID`.
 
-## When verification is possible
+## Verify one candidate
 
-Use `list --pending --needs LABEL` and `show ID`. Request `--history` only for earlier reports. Reconcile current instructions, versions, dependencies and evidence. Use `combine ID1 ID2 ...` only for a justified interaction check. A combination has its own results.
+Use `show ID` or find it with `list --pending`. Use `combine ID1 ID2 ...` only for an interaction test with its own result.
 
-Prefer `restore ID DESTINATION` with a new directory outside repositories and the store. For path-bound tools, use `preview ID` and obtain authorized exclusive access for the entire run before `apply ID --exclusive`. Add `--onto-current` to both commands to test today's combination separately.
+`restore ID DEST` assembles pinned sources in a fresh directory outside repositories and the store. Run the check there with isolated outputs. Trace the build to this candidate. Read component IDs independently from build outputs and the running process.
 
-Run the project check. Confirm the actual loaded components when stale artifacts could affect attribution. Use `record ID passed|failed|blocked --evidence "run reference, environment and observation"` with `--directory DIR` for exports and `--loaded name=build-ID` for observed identities. Missing or mismatched required identities leave verification blocked. A caller report alone cannot establish acceptance.
+Use `record ID passed|failed|blocked --directory DEST --evidence "run and observation"`. For compiled runs include `--built-from SOURCE` from the build record (pinned source = candidate ID) and pairs such as `--built sdk=A --loaded sdk=A`. Missing or mismatched evidence means blocked. Never copy expected IDs into observations.
 
-Return borrowed paths with `release ID --exclusive`. On interruption or drift, inspect actual files and `show ID` first. Preserve intervening work. After authorized manual reconciliation, `detach ID --exclusive --reason "..."` only clears the hold.
-
-Use regular files, existing directories and locally available commits. Cross-repository writes are journaled but non-atomic. External writers can race checks. Replacing files can lose custom ACLs and extended attributes.
+Only for path-bound checks with exclusive access, use `preview ID`, `apply ID --exclusive`, record without `--directory`, then `release ID --exclusive`. For a separate current-tree test add `--onto-current` to preview and apply. Use the printed source tag. On interruption inspect `show ID` and preserve intervening edits. Cross-repository writes can stop midway. Ref-based candidates require restore.
