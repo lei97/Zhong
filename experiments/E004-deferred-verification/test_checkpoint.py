@@ -346,6 +346,7 @@ class CheckpointTests(unittest.TestCase):
         # Expected and loaded IDs alone say nothing about what was built.
         self.cli(*report, "--loaded", "sdk=A", fail=True)
         self.cli(*report, "--built-from", self.task, "--built", "sdk=A", "--loaded", "sdk=A", fail=True)
+        self.cli(*report, "--built-from", combined, "--built", "sdk=B", "--loaded", "sdk=B", fail=True)
         built = (*report, "--built-from", combined, "--built", "sdk=A")
         self.cli(*built, "--loaded", "sdk=B", fail=True)
         self.cli(*built, "--loaded", "sdk=A")
@@ -528,6 +529,18 @@ int main(int argc, char **argv) {
             subprocess.run([cc, "-dynamiclib" if mac else "-shared", *link_flags, source, "-o", artifact],
                            cwd=out, check=True, timeout=30)
 
+        # Read the exported ID from the build output before deployment. A separate
+        # process releases its library handle before the Windows fixture is cleaned up.
+        probe = """import ctypes, sys
+library = ctypes.CDLL(sys.argv[1])
+tag = (ctypes.c_char * 6).in_dll(library, "sdk_build")
+print(tag.value.decode("ascii"))
+"""
+        built_sdk = subprocess.check_output(
+            [sys.executable, "-B", "-c", probe, out / ("pinned" + library.suffix)],
+            cwd=out, text=True, timeout=10).strip()
+        self.assertEqual(built_sdk, "sdk-A")
+
         # Replace the library at one path and launch a fresh process for each observation.
         for artifact, expected in [("pinned", "sdk-A"), ("later", "sdk-B"), ("pinned", "sdk-A")]:
             stage = out / "next"
@@ -540,10 +553,10 @@ int main(int argc, char **argv) {
             self.assertEqual(result, "5")
             self.assertEqual(build, expected)
             self.assertEqual(loaded_client, client_id)
-            print(f"app={expected_hash.hex()[:12]} loaded={Path(path).name} "
+            print(f"app={expected_hash.hex()[:12]} built={built_sdk} loaded={Path(path).name} "
                   f"lib={hashlib.sha256(library.read_bytes()).hexdigest()[:12]} build={build} result={result}")
             self.cli("record", self.task, "passed", "--directory", out, "--built-from", self.task,
-                     "--built", "sdk=sdk-A", "--built", "client=" + client_id,
+                     "--built", "sdk=" + built_sdk, "--built", "client=" + client_id,
                      "--loaded", "client=" + loaded_client, "--loaded", "sdk=" + build,
                      "--evidence", f"local cc, {artifact}, {path}, sum={result}", fail=build != "sdk-A")
 
