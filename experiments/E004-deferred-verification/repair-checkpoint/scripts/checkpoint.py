@@ -274,6 +274,8 @@ def replay(images, patch, expected):
             populate(target, images)
             apply_patch(target, patch)
             images = {name: read_file(safe_path(target, name)) for name in images}
+    else:
+        images = images.copy()
     # Git only tracks the executable bit. Restore the saved permissions
     # independently of the umask that git apply used in the scratch directory.
     if os.name == "posix":
@@ -300,7 +302,7 @@ def images(task, alias):
     inputs, repair = patches(task, alias)
     base = {n: committed(repo, n) for n in repo["files"]}
     base = replay(base, inputs, {n: f["before"] for n, f in repo["files"].items()})
-    edited = replay(base.copy(), repair, {n: f["after"] for n, f in repo["files"].items()})
+    edited = replay(base, repair, {n: f["after"] for n, f in repo["files"].items()})
     for name, item in repo["files"].items():
         require(fingerprint(base[name]) == item["before"] and fingerprint(edited[name]) == item["after"],
                 f"Replayed files disagree with the saved input: {name}")
@@ -344,7 +346,7 @@ def add(task, args):
     draft = HOME / task["id"] / "draft" / alias
     for name in args.paths:
         if os.name == "nt":
-            name = name.replace("\\", "/")
+            name = name.replace("\\", "/").removeprefix("./")
         path = safe_path(root, name)
         if os.name == "nt":
             name = path.resolve().relative_to(root).as_posix()
@@ -365,7 +367,7 @@ def freeze(folder, alias, repo, origin, base, edited):
         if left == right:
             continue
         data = patch_between(left, right)
-        require(replay(left.copy(), data, right) == right,
+        require(replay(left, data, right) == right,
                 "Patch cannot reproduce draft. Check permissions and filters.")
         if not data:
             continue
@@ -431,7 +433,8 @@ def matches(task, args):
         root = Path(repo["root"])
         if args.repo and args.repo != root:
             continue
-        if not args.path or any(root / name == args.path for name in repo["files"]):
+        if not args.path or (args.path.is_relative_to(root)
+                             and args.path.relative_to(root).as_posix() in repo["files"]):
             return True
     return False
 
@@ -537,9 +540,13 @@ def restore(task, destination):
         expected = {name: item["after"] for name, item in repo["files"].items()}
         if os.name == "posix":
             for name, signature in expected.items():
-                file = safe_path(dest, name)
-                if signature is not None and file.is_file():
-                    file.chmod(signature[0])
+                if signature is None:
+                    continue
+                path = safe_path(dest, name)
+                info = path.lstat()
+                require(stat.S_ISREG(info.st_mode) and info.st_nlink == 1, f"Expected a regular file: {path}")
+                if file_mode(info) != signature[0]:
+                    path.chmod(signature[0])
         check_files(dest, expected)
     return target
 
@@ -690,7 +697,7 @@ def preflight(task, onto_current):
             result = {n: merge(n, base[n], candidate[n], current[n]) for n in files}
         else:
             _, repair = patches(task, alias)
-            result = replay(current.copy(), repair, {n: f["after"] for n, f in files.items()})
+            result = replay(current, repair, {n: f["after"] for n, f in files.items()})
         borrowed = {}
         for name, image in result.items():
             if not onto_current:

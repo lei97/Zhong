@@ -24,15 +24,15 @@
 
 ### 三处反向检查
 
-1. **文件相同能否直接判冲突？** [第 5 行与第 25 行的两个修复](test_checkpoint.py#L175)能分别恢复，也能三方合并。另一组在两段重复代码的第一段改同一行，组合被拒绝。共享路径只是线索，不能证明修改相互冲突或值得共同验证。
-2. **合并成功能否复用两份通过结果？** [上下限反例](test_checkpoint.py#L223)从 `1 ≤ 10` 出发，A 把下限提高到 9，B 把上限降到 8。二者单独通过，组合后的 `9 > 8` 违反约束。发现错误的是业务断言。组合有独立 ID 和空的结果历史。
+1. **文件相同能否直接判冲突？** [第 5 行与第 25 行的两个修复](test_checkpoint.py#L182)能分别恢复，也能三方合并。另一组在两段重复代码的第一段改同一行，组合被拒绝。共享路径只是线索，不能证明修改相互冲突或值得共同验证。
+2. **合并成功能否复用两份通过结果？** [上下限反例](test_checkpoint.py#L230)从 `1 ≤ 10` 出发，A 把下限提高到 9，B 把上限降到 8。二者单独通过，组合后的 `9 > 8` 违反约束。发现错误的是业务断言。组合有独立 ID 和空的结果历史。
 3. **原生 Git 能否全部替代？** 对干净且已提交的代码，原任务加提交引用就够。对于要逐字恢复的仓库，另做了四文件对照。`git archive` 只导出三份，忽略了带 `export-ignore` 的文件，并把 `export-subst` 文件中的 `$Format:%H$` 展开成提交号。用 `git show` 核对，原型保留了另外三份文件的原始字节，只改变指定修复文件。因此继续用 Git 的 `ls-tree`、`cat-file`、`diff`、`apply` 和 `merge-file`，保留必要的组合、归属和恢复检查。
 
 ## 2. 恢复源码和恢复运行对象有多大差别
 
 **已有报告。** 用户描述过 App 二进制、库路径和业务结果都相同，实际却加载了上一次验证的 SDK。本轮在仓库与可用附件中没有找到配套样例。以下是独立构造的本地对照，未复跑原工程。
 
-**本次实测。** [双仓动态加载用例](test_checkpoint.py#L348)在 `release/client-1` 修复 App，给未改的 `support/sdk-2` 只登记提交。两条分支分别继续提交后，按原提交重建源码。用 Apple clang 21.0.0 编译一次 App 和两个 SDK。每轮把指定库放到同一位置，启动新进程，通过 `dladdr` 检查实际加载路径，从已加载库读取 `sdk_build`，并调用加法函数。下表为一次复跑的 SHA-256 前 12 位。
+**本次实测。** [双仓动态加载用例](test_checkpoint.py#L355)在 `release/client-1` 修复 App，给未改的 `support/sdk-2` 只登记提交。两条分支分别继续提交后，按原提交重建源码。用 Apple clang 21.0.0 编译一次 App 和两个 SDK。每轮把指定库放到同一位置，启动新进程，通过 `dladdr` 检查实际加载路径，从已加载库读取 `sdk_build`，并调用加法函数。下表为一次复跑的 SHA-256 前 12 位。
 
 | 轮次 | App | 加载路径 | 磁盘库 | 进程读到的 ID | 加法结果 | 向要求 sdk-A 的候选登记通过 |
 |---|---|---|---|---|---:|---|
@@ -48,9 +48,28 @@
 
 ### 快速上手
 
-E004 是独立实验。只启用了 `$zhong` 的用户也需要单独指定它。首次试用可直接把 [SKILL.md](repair-checkpoint/SKILL.md) 的绝对路径发给 Agent，让它按该文件操作。脚本需要 Python 3.10+、Git 和 POSIX 环境，无额外 Python 依赖。
+E004 是独立实验。只启用了 `$zhong` 的用户也需要单独指定它。首次试用可直接把 [SKILL.md](repair-checkpoint/SKILL.md) 的绝对路径发给 Agent，让它按该文件操作。脚本需要 Python 3.10+ 和 Git，无额外 Python 依赖。
 
-如果想在多个 Codex 项目中用 `$repair-checkpoint`，可在 Zhong 仓库根目录执行一次以下命令。链接会跟随这个仓库的版本变化。若同名入口已存在，先核对它指向的位置。
+如果想在多个 Codex 项目中用 `$repair-checkpoint`，在 Zhong 仓库根目录按平台选择一种安装方法。
+
+**Windows PowerShell** 使用原生 Python 和 Git for Windows。下面的命令复制完整 Skill，无需 WSL 或符号链接权限。先用 `--help` 确认脚本能启动。若使用 Python 启动器，可以把 `python` 换成 `py -3`。
+
+```powershell
+$source = '.\experiments\E004-deferred-verification\repair-checkpoint'
+python -B "$source\scripts\checkpoint.py" --help
+if ($LASTEXITCODE -ne 0) { throw '请检查 Python 版本和脚本路径' }
+$codexDir = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME '.codex' }
+$skills = Join-Path $codexDir 'skills'
+New-Item -ItemType Directory -Force -Path $skills -ErrorAction Stop | Out-Null
+$dest = Join-Path $skills 'repair-checkpoint'
+if (Get-Item -LiteralPath $dest -Force -ErrorAction SilentlyContinue) { throw "请先核对已有安装 $dest" }
+Copy-Item -LiteralPath $source -Destination $dest -Recurse -ErrorAction Stop
+python -B "$dest\scripts\checkpoint.py" list
+```
+
+已有复制安装不会随仓库更新。升级前核对本地修改，保留原副本，再复制新版。默认存储位于 `%LOCALAPPDATA%\repair-checkpoint`，与安装目录分开。建议让脚本在本机 NTFS 上新建私有目录。遇到权限拒绝时，检查目录所有者和访问控制列表，避免把共享目录改成私有目录。登记文件可写成 `src\module.py` 或 `src/module.py`。
+
+**macOS 和 Linux** 可使用符号链接跟随仓库更新。若同名入口已存在，先核对它指向的位置。
 
 ```sh
 skill_dir="${CODEX_HOME:-$HOME/.codex}/skills"
@@ -70,7 +89,7 @@ fi
 
 ### 命令速查
 
-仅当既有记录不足以恢复未提交工作时使用 [实验入口](repair-checkpoint/SKILL.md)。以下均为 [checkpoint.py](repair-checkpoint/scripts/checkpoint.py) 的子命令。各会话共用仓库外的私有目录，默认 `~/.local/state/repair-checkpoint`，可统一设置 `REPAIR_CHECKPOINT_HOME`。补丁可能含本地配置和上下文，避免登记秘密。
+仅当既有记录不足以恢复未提交工作时使用 [实验入口](repair-checkpoint/SKILL.md)。以下均为 [checkpoint.py](repair-checkpoint/scripts/checkpoint.py) 的子命令。同一台机器的会话共用仓库外的私有目录。Windows 默认使用 `%LOCALAPPDATA%\repair-checkpoint`，macOS 和 Linux 使用 `~/.local/state/repair-checkpoint`。可统一设置 `REPAIR_CHECKPOINT_HOME`。补丁可能含本地配置和上下文，避免登记秘密。
 
 | 时机 | 操作与判断 |
 |---|---|
@@ -79,7 +98,7 @@ fi
 | 中断或等待 | 未冻结的草稿可由后续会话按 ID 继续。已有任务承担说明时可直接 `save ID`。按需加 `--needs bench-1`、`--check`、`--expect`、`--notes` 或 `--runtime sdk=sdk-A`，把候选 ID 放回原任务。 |
 | 继续修改或联合测试 | `revise ID` 按原版本生成新草稿。`combine A B` 在输入相容时生成独立组合。两者保留父 ID，不继承通过结果。先看父任务依据和依赖，设备相同只说明可能争用资源。 |
 | 可以验证 | `list --pending --needs bench-1` 按条件标签筛选。结合 `--repo` 查同一库，结合 `--path` 查同一文件。待查项包括未通过的固定候选及最近失败或受阻的已保存任务。草稿和借用中的任务用普通 `list` 查。 |
-| 独立还原 | 首选 `restore ID /新目录`。按别名恢复已记录提交，再依次重放存在的差异。分支前进不改变原候选，原提交对象仍须可读。 |
+| 独立还原 | 首选 `restore ID DESTINATION`，指定仓库和存储外尚不存在的目录。按别名恢复已记录提交，再依次重放存在的差异。分支前进不改变原候选，原提交对象仍须可读。 |
 | 路径受 IDE 或设备限制 | `preview ID` 预检全部仓库。确认有授权并能全程独占后用 `apply ID --exclusive`。如要验证今天的组合，两个命令都加 `--onto-current`，另记结果。 |
 | 记录与归还 | 实际运行项目检查。用 `record ID passed --directory DIR --loaded sdk=sdk-A --evidence "环境、观察与日志位置"` 登记。原路径省略目录。按观测选择 `passed`、`failed` 或 `blocked`。原路径先记录再 `release ID --exclusive`。遇到变化先保护双方改动，人工处理后才考虑用 `detach` 解除占用。 |
 
@@ -118,20 +137,20 @@ fi
 | [05 · 两进程争用同一仓库](test_checkpoint.py#L127) | 两次并发申请只有一次成功。占用期间第三个任务无法登记该仓库，归还后另一任务可继续。 |
 | [06 · 验证中出现手动编辑](test_checkpoint.py#L147) | 自动归还被拒绝。解除占用后手动编辑仍在。 |
 | [07 · 路径越界](test_checkpoint.py#L158) | 拒绝父目录穿越、绝对文件路径、符号链接、Git 元数据路径和越界别名。 |
-| [08 · 同文件独立修复](test_checkpoint.py#L175) | A 改第 5 行，B 改第 25 行。A、B、A+B 都能分别还原，组合可在原路径应用并归还。 |
-| [09 · 重复代码块中的同一行冲突](test_checkpoint.py#L193) | 两个会话都改第一段的第 14 行。组合失败，两份补丁不变。在当前文件上也拒绝把修复错套至第二段。 |
-| [10 · 修改相邻上下文](test_checkpoint.py#L207) | 第 14 行和第 16 行的修改可以共存。当前组合记录通过后，保存时的候选仍待验证。 |
-| [11 · 文本可合并，行为有冲突](test_checkpoint.py#L223) | A 和 B 单独通过，组合出现 `9 > 8`。结果未被继承，文件变化后重新登记通过被拒绝。 |
-| [12 · 验证归属](test_checkpoint.py#L248) | 拒绝借用组合目录、在原导出目录改写或删除其他受控文件、空白证据，以及原路径下额外的受控变动。 |
-| [13 · 版本与查找](test_checkpoint.py#L279) | 两仓分别登记分支。上游继续提交后可从旧版继续修复。按仓库、文件和设备找回新候选，父版本的通过结果不转移。 |
-| [14 · 未使用的能力](test_checkpoint.py#L309) | 空存储查询不建目录。干净输入未重复写入草稿记录。两仓只有一次修改时仅产生一个非空修复补丁。 |
-| [15 · 组件身份](test_checkpoint.py#L324) | 组合保留运行条件。缺失、错误、相互矛盾的组件标识均不能登记通过。受阻记录可按需追溯。 |
-| [16 · 动态加载](test_checkpoint.py#L348) | 原始分支演进后按提交还原。A、B、A 三轮加法都返回 5，只有两次读到要求的 SDK。 |
-| [17 · 跨仓中断](test_checkpoint.py#L423) | 在第一个仓库写完时让子进程退出。观察到部分写入。新进程拒绝登记通过和重复应用，归还后两仓均干净。 |
+| [08 · 同文件独立修复](test_checkpoint.py#L182) | A 改第 5 行，B 改第 25 行。A、B、A+B 都能分别还原，组合可在原路径应用并归还。 |
+| [09 · 重复代码块中的同一行冲突](test_checkpoint.py#L200) | 两个会话都改第一段的第 14 行。组合失败，两份补丁不变。在当前文件上也拒绝把修复错套至第二段。 |
+| [10 · 修改相邻上下文](test_checkpoint.py#L214) | 第 14 行和第 16 行的修改可以共存。当前组合记录通过后，保存时的候选仍待验证。 |
+| [11 · 文本可合并，行为有冲突](test_checkpoint.py#L230) | A 和 B 单独通过，组合出现 `9 > 8`。结果未被继承，文件变化后重新登记通过被拒绝。 |
+| [12 · 验证归属](test_checkpoint.py#L255) | 拒绝借用组合目录、在原导出目录改写或删除其他受控文件、空白证据，以及原路径下额外的受控变动。 |
+| [13 · 版本与查找](test_checkpoint.py#L286) | 两仓分别登记分支。上游继续提交后可从旧版继续修复。按仓库、文件和设备找回新候选，父版本的通过结果不转移。 |
+| [14 · 未使用的能力](test_checkpoint.py#L316) | 空存储查询不建目录。干净输入未重复写入草稿记录。两仓只有一次修改时仅产生一个非空修复补丁。 |
+| [15 · 组件身份](test_checkpoint.py#L331) | 组合保留运行条件。缺失、错误、相互矛盾的组件标识均不能登记通过。受阻记录可按需追溯。 |
+| [16 · 动态加载](test_checkpoint.py#L355) | 原始分支演进后按提交还原。A、B、A 三轮加法都返回 5，只有两次读到要求的 SDK。 |
+| [17 · 跨仓中断](test_checkpoint.py#L450) | 在第一个仓库写完时让子进程退出。观察到部分写入。新进程拒绝登记通过和重复应用，归还后两仓均干净。 |
 
 **反例和纠错。** 初版运行第 12 项时在第一个拒绝断言失败，实际接受了组合目录。修正后通过。第 13 项开发中曾因输出新增父 ID，测试把父引用误当成队列中的另一个任务，现按每行首列核对。第 11 项业务失败和第 16 项身份不符是刻意构造的反例。上一轮另有临时 App 与库各五组加法断言通过的报告，原始日志已清理，未把它算进本轮复跑数。
 
-从仓库根目录运行。原型使用 POSIX、Python 3.10+ 和 Git。第 16 项需要 macOS 或 Linux 上的 C 编译器，环境不满足时会跳过，跳过不能作为动态加载证据。第二组检查还需仓库依赖。本轮使用 `.venv/bin/python`。
+以上为[原始实验版本](https://github.com/lei97/Zhong/commit/aba22f6db4974c121c2fb71021976b421684d139)的记录。当前跨平台测试从仓库根目录运行，Windows 可将 `python3` 换成 `python`。第 16 项需要 Windows 上的 MinGW GCC 或 macOS、Linux 上的 C 编译器。缺少编译器会跳过该项，跳过不能作为动态加载证据。第二组检查还需仓库依赖。原实验使用 `.venv/bin/python`。
 
 ```sh
 python3 -B experiments/E004-deferred-verification/test_checkpoint.py -v
@@ -155,6 +174,8 @@ python3 -B scripts/validate_truth.py examples/valid
 ## 6. 阶段决策
 
 **保留**首改前隔离、按需保存差异、增量加入仓库、父候选引用、按条件查找、两种恢复方式和与实际对象绑定的结果记录。**不继续建设**统一问题库、后台捕获、自动合入、验证调度或全量环境快照。已有 issue、Git、CI、制品库与日志各自保留原始事实。
+
+[跨平台检查](../../.github/workflows/repair-checkpoint.yml)在 Windows 和 Linux 上分别运行。Windows 使用系统文件锁和目录访问控制列表，POSIX 使用文件锁和权限位。临时补丁按实际字节生成，保留 CRLF，不改动项目 Git 设置。Windows 下不会把 Git 可执行位映射为 NTFS 权限，借用原路径时替换文件可能丢失自定义 ACL。依赖特殊权限的工程优先在独立目录还原。
 
 本地目录指纹用于避免串用导出，不能防止伪造。旧版已导出的目录未登记指纹，需要用保存的候选重新导出后再报告。未登记的新文件、缓存和外部依赖仍可影响行为。原路径借用只协调共享存储的会话，外部写入仍可能竞争。多仓写入没有原子性，进程退出对照没有覆盖断电和磁盘故障。原型依赖本地 Git 对象与普通文件，未覆盖删除、子模块、符号链接、检出过滤器或扩展属性保真。
 

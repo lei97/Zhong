@@ -7,7 +7,7 @@ description: Isolate overlapping repairs before the first shared edit, or resume
 
 Use the existing issue, commits and run logs when they suffice. Skip this helper for ordinary exclusive edits. Keep authorization, decisions, open questions and acceptance in the project's records. Link them by issue or candidate ID.
 
-Run [checkpoint.py](scripts/checkpoint.py) with Python 3.10+, Git and POSIX. Sessions share a private store outside repositories (`REPAIR_CHECKPOINT_HOME`, default `~/.local/state/repair-checkpoint`). Exclude secrets. Registration captures file contents. No background watcher runs.
+Run [checkpoint.py](scripts/checkpoint.py) with Python 3.10+ and Git on Windows, macOS or Linux. Sessions on the same machine share a private store outside repositories. Set `REPAIR_CHECKPOINT_HOME` or use the default (`%LOCALAPPDATA%\repair-checkpoint` on Windows, `~/.local/state/repair-checkpoint` on POSIX). Exclude secrets. Registration captures file contents. No background watcher runs.
 
 ## Before editing or switching tasks
 
@@ -20,10 +20,10 @@ Run [checkpoint.py](scripts/checkpoint.py) with Python 3.10+, Git and POSIX. Ses
 
 Use `list --pending --needs LABEL` and `show ID`. Request `--history` only for earlier reports. Reconcile current instructions, versions, dependencies and evidence. Use `combine ID1 ID2 ...` only for a justified interaction check. A combination has its own results.
 
-Prefer `restore ID /new/directory`. For path-bound tools, use `preview ID` and obtain authorized exclusive access for the entire run before `apply ID --exclusive`. Add `--onto-current` to both commands to test today's combination separately.
+Prefer `restore ID DESTINATION` with a new directory outside repositories and the store. For path-bound tools, use `preview ID` and obtain authorized exclusive access for the entire run before `apply ID --exclusive`. Add `--onto-current` to both commands to test today's combination separately.
 
 Run the project check. Confirm the actual loaded components when stale artifacts could affect attribution. Use `record ID passed|failed|blocked --evidence "run reference, environment and observation"` with `--directory DIR` for exports and `--loaded name=build-ID` for observed identities. Missing or mismatched required identities leave verification blocked. A caller report alone cannot establish acceptance.
 
 Return borrowed paths with `release ID --exclusive`. On interruption or drift, inspect actual files and `show ID` first. Preserve intervening work. After authorized manual reconciliation, `detach ID --exclusive --reason "..."` only clears the hold.
 
-Use regular files, existing directories and locally available commits. Cross-repository writes are journaled but non-atomic. External writers can race checks. Replacing files can lose extended attributes.
+Use regular files, existing directories and locally available commits. Cross-repository writes are journaled but non-atomic. External writers can race checks. Replacing files can lose custom ACLs and extended attributes.

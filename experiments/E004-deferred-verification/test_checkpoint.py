@@ -427,13 +427,14 @@ int main(int argc, char **argv) {
         expected_hash = hashlib.sha256(client.read_bytes()).digest()
         link_flags = ["-Wl,--export-all-symbols"] if windows else ["-fPIC"]
         for name, source in [("pinned", out / "sdk/sdk.c"), ("later", self.sdk / "sdk.c")]:
-            subprocess.run([cc, "-dynamiclib" if mac else "-shared", *link_flags, source, "-o", name],
+            artifact = out / (name + library.suffix)
+            subprocess.run([cc, "-dynamiclib" if mac else "-shared", *link_flags, source, "-o", artifact],
                            cwd=out, check=True, timeout=30)
 
         # Replace the library at one path and launch a fresh process for each observation.
         for artifact, expected in [("pinned", "sdk-A"), ("later", "sdk-B"), ("pinned", "sdk-A")]:
             stage = out / "next"
-            shutil.copyfile(out / artifact, stage)
+            shutil.copyfile(out / (artifact + library.suffix), stage)
             stage.replace(library)
             path, build, result = subprocess.check_output(
                 [client, library], cwd=out, encoding="utf-8", timeout=10).splitlines()
@@ -538,7 +539,7 @@ checkpoint.main()
         self.assertFalse(store.exists())
         task = self.cli("new", "登录修复")
         self.assertIn("登录修复", self.cli("show", task))
-        draft = self.cli("add", task, "app", self.app, "source")
+        draft = self.cli("add", task, "app", self.app, r".\source")
         self.assertEqual(Path(draft), store / task / "draft/app")
 
     @unittest.skipUnless(os.name == "posix", "POSIX permissions")
