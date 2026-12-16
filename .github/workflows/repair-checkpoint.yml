@@ -27,4 +27,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Check a copied Windows Skill without site packages
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $dest = Join-Path $env:RUNNER_TEMP 'copied skill'
+          Copy-Item -LiteralPath '.\experiments\E004-deferred-verification\repair-checkpoint' -Destination $dest -Recurse
+          python -B -S (Join-Path $dest 'scripts\checkpoint.py') --help
       - run: python -B experiments/E004-deferred-verification/test_checkpoint.py -v

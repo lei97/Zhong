@@ -356,21 +356,39 @@ class CheckpointTests(unittest.TestCase):
         import hashlib
         import shutil
 
-        cc = shutil.which("cc")
-        if not cc or sys.platform not in ("darwin", "linux"):
-            self.skipTest("requires a C compiler on macOS or Linux")
+        windows = os.name == "nt"
+        cc = shutil.which("gcc" if windows else "cc")
+        if not cc or sys.platform not in ("darwin", "linux", "win32"):
+            self.skipTest("requires cc on macOS/Linux or MinGW GCC on Windows")
         app = r"""#define _GNU_SOURCE
+#ifdef _WIN32
+#include <windows.h>
+#else
 #include <dlfcn.h>
+#endif
 #include <stdio.h>
 int main(int argc, char **argv) {
+#ifdef _WIN32
+    HMODULE lib = LoadLibraryW(L".\\sdk.dll");
+    if (!lib) return 1;
+    FARPROC symbol = GetProcAddress(lib, "sdk_add");
+    const char *build = (const char *)GetProcAddress(lib, "sdk_build");
+    wchar_t wide[MAX_PATH];
+    char path[MAX_PATH * 4];
+    DWORD len = GetModuleFileNameW(lib, wide, MAX_PATH);
+    if (!symbol || !build || !len || len >= MAX_PATH ||
+        !WideCharToMultiByte(CP_UTF8, 0, wide, -1, path, sizeof(path), NULL, NULL)) return 2;
+#else
     void *lib = dlopen(argv[1], RTLD_NOW);
     if (!lib) { fprintf(stderr, "%s\n", dlerror()); return 1; }
     void *symbol = dlsym(lib, "sdk_add");
     const char *build = dlsym(lib, "sdk_build");
     Dl_info info;
     if (!symbol || !build || !dladdr(symbol, &info)) return 2;
+    const char *path = info.dli_fname;
+#endif
     int (*add)(int, int) = (int (*)(int, int))symbol;
-    printf("%s\n%s\n%d\n", info.dli_fname, build, add(2, 2));
+    printf("%s\n%s\n%d\n", path, build, add(2, 2));
     return 0;
 }
 """
@@ -402,13 +420,14 @@ int main(int argc, char **argv) {
         self.assertEqual((out / "sdk/sdk.c").read_text(), sdk)
 
         mac = sys.platform == "darwin"
-        client = out / "client"
-        library = out / ("sdk.dylib" if mac else "sdk.so")
-        subprocess.run([cc, "app/app.c", "-o", client, *([] if mac else ["-ldl"])],
+        client = out / ("client.exe" if windows else "client")
+        library = out / ("sdk.dll" if windows else "sdk.dylib" if mac else "sdk.so")
+        subprocess.run([cc, "app/app.c", "-o", client, *(["-ldl"] if sys.platform == "linux" else [])],
                        cwd=out, check=True, timeout=30)
         expected_hash = hashlib.sha256(client.read_bytes()).digest()
+        link_flags = ["-Wl,--export-all-symbols"] if windows else ["-fPIC"]
         for name, source in [("pinned", out / "sdk/sdk.c"), ("later", self.sdk / "sdk.c")]:
-            subprocess.run([cc, "-dynamiclib" if mac else "-shared", "-fPIC", source, "-o", name],
+            subprocess.run([cc, "-dynamiclib" if mac else "-shared", *link_flags, source, "-o", name],
                            cwd=out, check=True, timeout=30)
 
         # Replace the library at one path and launch a fresh process for each observation.
@@ -417,7 +436,7 @@ int main(int argc, char **argv) {
             shutil.copyfile(out / artifact, stage)
             stage.replace(library)
             path, build, result = subprocess.check_output(
-                [client, library], cwd=out, text=True, timeout=10).splitlines()
+                [client, library], cwd=out, encoding="utf-8", timeout=10).splitlines()
             self.assertEqual(hashlib.sha256(client.read_bytes()).digest(), expected_hash)
             self.assertEqual(Path(path).resolve(), library)
             self.assertEqual(result, "5")
@@ -507,6 +526,20 @@ checkpoint.main()
                 self.cli("add", self.task, "app", self.app, name, fail=True)
         self.cli("add", self.task, "con", self.app, "source", fail=True)
         self.assertFalse((self.home / self.task / "draft").exists())
+
+    @unittest.skipUnless(os.name == "nt", "Windows user profile")
+    def test_windows_private_default_store_and_redirected_output(self):
+        local = self.root / "本地 AppData"
+        local.mkdir()
+        del self.env["REPAIR_CHECKPOINT_HOME"]
+        self.env.update(LOCALAPPDATA=str(local), PYTHONIOENCODING="cp1252")
+        store = local / "repair-checkpoint"
+        self.assertEqual(self.cli("list"), "")
+        self.assertFalse(store.exists())
+        task = self.cli("new", "登录修复")
+        self.assertIn("登录修复", self.cli("show", task))
+        draft = self.cli("add", task, "app", self.app, "source")
+        self.assertEqual(Path(draft), store / task / "draft/app")
 
     @unittest.skipUnless(os.name == "posix", "POSIX permissions")
     def test_restore_and_release_preserve_private_mode(self):
