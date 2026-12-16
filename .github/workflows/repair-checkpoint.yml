@@ -1,0 +1,30 @@
+name: Repair checkpoint
+
+on:
+  push:
+    paths:
+      - 'experiments/E004-deferred-verification/**'
+      - '.github/workflows/repair-checkpoint.yml'
+  pull_request:
+    paths:
+      - 'experiments/E004-deferred-verification/**'
+      - '.github/workflows/repair-checkpoint.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  checkpoint:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -B experiments/E004-deferred-verification/test_checkpoint.py -v
