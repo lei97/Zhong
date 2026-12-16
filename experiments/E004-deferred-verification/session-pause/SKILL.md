@@ -5,10 +5,12 @@ description: Use when the user pauses or resumes a conversation (挂起、保存
 
 # Session pause
 
-**Pause.** Use only the conversation. Leave a short handoff with the next action and any decision, constraint or uncertainty the next session could lose. Refer to existing work by ID. Skip investigation, Git, patches, builds and tests. This saves context only.
+**Pause.** Leave a brief handoff from the conversation alone. Include the next action, relevant decisions, constraints and uncertainties. Use existing IDs. Save context only. Skip investigation, files, Git, patches, builds and tests.
 
-Use the host's private thread note if available. Otherwise the reply in a retained thread is enough. If persistence fails or is unknown, give the user the handoff to copy and say so. Never create a project file.
+Use a private thread note if available. A retained reply alone counts as saved. Only if neither is confirmed, give a copyable handoff and explain the limitation.
 
-Only after confirmed persistence, use the host's rename action if available. Prepend `[挂起]` once to the current title. Preserve the rest. Never claim an unconfirmed rename.
+**Resume.** Follow current instructions and the latest handoff. For a safe, authorized read-only check, run just that check in the current project. Its output is the state check. Even a failed check means work resumed. Report actual versus expected and the prior decision. Stop unless more was requested. Do not infer causes or current source.
 
-**Resume.** Start with the latest handoff and current instructions. Check only what matters to the next action. Respect intervening edits. Continue authorized work without replaying patches. Once work actually resumes, remove one leading `[挂起]` from the current title if supported. Leave it on a preview or blocked handoff.
+Inspect files, Git or prior checks only for a specific unresolved dependency. Verify relevant inputs and run status before edits or costly work. Preserve intervening edits. Never replay patches on resume.
+
+**Title.** Skip silently without a rename action. After confirmed persistence, prepend `[挂起]` once. Remove one leading marker only when work resumes, never on preview or a blocked handoff. Preserve the rest. Never claim an unconfirmed rename.

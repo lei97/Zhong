@@ -435,6 +435,32 @@ class CheckpointTests(unittest.TestCase):
         self.assertIn("pending verification", self.cli("show", self.task))
         self.assertEqual((self.app / "other").read_text(), "separate change")
 
+    def test_build_and_load_evidence_are_retained_independently(self):
+        import json
+
+        self.edit(self.task, "app", self.app)
+        self.cli("save", self.task, "--runtime", "sdk=A")
+        blocked = ("record", self.task, "blocked", "--evidence", "unknown source", "--loaded", "sdk=A")
+        self.cli(*blocked)
+        self.cli(*blocked, "--built", "sdk=A")
+        self.cli(*blocked, "--built", "sdk=B")
+        out = self.root / "out"
+        self.cli("restore", self.task, out)
+        for outcome in ("failed", "passed"):
+            self.cli("record", self.task, outcome, "--directory", out, "--evidence", "run log",
+                     "--built-from", self.task, "--built", "sdk=A", "--loaded", "sdk=A")
+
+        results = json.loads((self.home / self.task / "task.json").read_bytes())["results"]
+        self.assertEqual([r["outcome"] for r in results], ["blocked"] * 3 + ["failed", "passed"])
+        self.assertEqual(results[0], dict(outcome="blocked", evidence="unknown source", loaded=["sdk=A"]))
+        self.assertEqual(results[1], dict(results[0], built=["sdk=A"]))
+        self.assertEqual(results[2], dict(results[0], built=["sdk=B"]))
+        for run in results[3:]:
+            self.assertEqual(run["built_from"], self.task)
+            self.assertEqual(run["built"], ["sdk=A"])
+            self.assertEqual(run["loaded"], ["sdk=A"])
+        self.assertNotIn(self.task, self.cli("list", "--pending"))
+
     def test_legacy_loaded_id_is_history_not_evidence_of_the_build(self):
         import json
 
@@ -442,11 +468,13 @@ class CheckpointTests(unittest.TestCase):
         self.cli("save", self.task, "--runtime", "sdk=A")
         path = self.home / self.task / "task.json"
         task = json.loads(path.read_bytes())
-        task["results"].append(dict(outcome="passed", target="pinned", loaded=["sdk=A"], evidence="old run"))
-        path.write_text(json.dumps(task), encoding="utf-8")
-        self.assertIn(self.task, self.cli("list", "--pending"))
-        self.assertIn("pending verification", self.cli("show", self.task))
-        self.assertIn("old run", self.cli("show", self.task, "--history"))
+        old = dict(outcome="passed", target="pinned", loaded=["sdk=A"], evidence="old run")
+        for run in (old, dict(old, built_from=self.task)):
+            task["results"] = [run]
+            path.write_text(json.dumps(task), encoding="utf-8")
+            self.assertIn(self.task, self.cli("list", "--pending"))
+            self.assertIn("pending verification", self.cli("show", self.task))
+            self.assertIn("old run", self.cli("show", self.task, "--history"))
 
     def test_restored_sources_do_not_identify_the_loaded_sdk(self):
         import hashlib
@@ -654,6 +682,112 @@ checkpoint.main()
         self.assertIn("登录修复", self.cli("show", task))
         draft = self.cli("add", task, "app", self.app, r".\source")
         self.assertEqual(Path(draft), store / task / "draft/app")
+
+    @unittest.skipUnless(os.name == "posix", "POSIX permissions")
+    def test_special_mode_bits_are_not_silently_lost(self):
+        source = self.app / "source"
+        source.chmod(0o1600)
+        if source.stat().st_mode & 0o1000 == 0:
+            self.skipTest("Filesystem does not preserve the sticky bit")
+        self.cli("add", self.task, "app", self.app, "source", fail=True)
+        self.assertEqual(source.stat().st_mode & 0o7777, 0o1600)
+
+    @unittest.skipUnless(os.name == "posix", "POSIX permissions")
+    def test_replacing_drafts_cannot_change_registered_modes(self):
+        source, other = self.app / "source", self.app / "other"
+        source.chmod(0o600)
+        other.chmod(0o755)
+        draft = Path(self.cli("add", self.task, "app", self.app, "source", "other"))
+        (draft / "source").chmod(0o644)
+        self.cli("save", self.task, fail=True)
+        self.assertTrue((draft / "source").exists())
+        for path in (source, other):
+            replacement = draft / "replacement"
+            replacement.write_bytes(b"edited")
+            replacement.chmod(0o644)
+            replacement.replace(draft / path.name)
+        self.save(self.task)
+        self.assertFalse(any(draft.iterdir()))
+        out = self.root / "verify"
+        self.cli("restore", self.task, out)
+        self.cli("apply", self.task, "--exclusive")
+        for root in (self.app, out / "app"):
+            for path, mode in ((source, 0o600), (other, 0o755)):
+                self.assertEqual((root / path.name).read_bytes(), b"edited")
+                self.assertEqual((root / path.name).stat().st_mode & 0o777, mode)
+        self.cli("release", self.task, "--exclusive")
+        self.assertEqual(source.stat().st_mode & 0o777, 0o600)
+        self.assertEqual(other.stat().st_mode & 0o777, 0o755)
+
+    @unittest.skipUnless(os.name == "posix", "POSIX permissions")
+    def test_explicit_mode_is_reviewable_and_survives_revision(self):
+        source = self.app / "source"
+        source.chmod(0o600)
+        self.cli("add", self.task, "app", self.app, "source")
+        self.cli("save", self.task, "--mode", "app/source=0640")
+        self.assertFalse((self.home / self.task / "app/repair.patch").exists())
+        self.assertIn("0600 -> 0640", self.cli("show", self.task))
+        revised = self.cli("revise", self.task)
+        (self.home / revised / "draft/app/source").write_bytes(b"edited")
+        self.save(revised)
+        self.assertIn("0600 -> 0640", self.cli("preview", revised))
+        self.cli("apply", revised, "--exclusive")
+        self.assertEqual(source.stat().st_mode & 0o777, 0o640)
+        self.cli("release", revised, "--exclusive")
+        self.assertEqual(source.stat().st_mode & 0o777, 0o600)
+        self.assertEqual(source.read_bytes(), b"base")
+        out = self.root / "verify"
+        self.cli("restore", self.task, out)
+        self.assertEqual((out / "app/source").stat().st_mode & 0o777, 0o640)
+
+    @unittest.skipUnless(os.name == "posix", "POSIX permissions")
+    def test_combined_mode_and_legacy_unconfirmed_mode(self):
+        import json
+
+        source = self.app / "source"
+        source.chmod(0o600)
+        self.cli("add", self.task, "app", self.app, "source")
+        self.cli("save", self.task, "--mode", "app/source=0644")
+        other = self.cli("new", "Edit a different file")
+        self.cli("add", other, "app", self.app, "source", "other")
+        (self.home / other / "draft/app/other").write_bytes(b"changed")
+        self.save(other)
+        combined = self.cli("combine", self.task, other)
+        self.assertIn("0600 -> 0644", self.cli("preview", combined))
+
+        # Simulate an older candidate with a mode difference absent from the patch.
+        path = self.home / combined / "task.json"
+        task = json.loads(path.read_bytes())
+        del task["repos"]["app"]["files"]["source"]["mode"]
+        path.write_text(json.dumps(task), encoding="utf-8")
+        for pair in ((combined, self.task), (self.task, combined)):
+            confirmed = self.cli("combine", *pair)
+            self.assertIn("0600 -> 0644", self.cli("preview", confirmed))
+        for options in ((), ("--onto-current",)):
+            self.cli("apply", combined, "--exclusive", *options, fail=True)
+        self.assertEqual(source.stat().st_mode & 0o777, 0o600)
+        self.assertEqual((self.app / "other").read_bytes(), b"unchanged")
+        revised = self.cli("revise", combined)
+        self.save(revised)
+        self.cli("apply", revised, "--exclusive")
+        self.assertEqual(source.stat().st_mode & 0o777, 0o600)
+        self.assertEqual((self.app / "other").read_bytes(), b"changed")
+        self.cli("release", revised, "--exclusive")
+
+    def test_mode_must_identify_one_registered_posix_file(self):
+        self.edit(self.task, "app", self.app)
+        for value in ("app/missing=0644", "app/source=4777", "app/source=888", "app/source"):
+            self.cli("save", self.task, "--mode", value, fail=True)
+        self.cli("save", self.task, "--mode", "app/source=0644", "--mode", "app/source=0755", fail=True)
+        if os.name == "nt":
+            self.cli("save", self.task, "--mode", "app/source=0755", fail=True)
+            self.save(self.task)
+        else:
+            self.cli("save", self.task, "--mode", "app/source=0755")
+            out = self.root / "verify"
+            self.cli("restore", self.task, out)
+            self.assertEqual((out / "app/source").stat().st_mode & 0o777, 0o755)
+            self.assertEqual((out / "app/source").read_bytes(), b"base fixed")
 
     @unittest.skipUnless(os.name == "posix", "POSIX permissions")
     def test_restore_and_release_preserve_private_mode(self):

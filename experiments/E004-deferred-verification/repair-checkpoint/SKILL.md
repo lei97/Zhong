@@ -13,7 +13,8 @@ Use the [CLI](scripts/checkpoint.py) via Python 3.10+ and Git. Sessions share a 
 
 - Before shared edits check ownership (`list --path FILE` if needed). `new "issue"` returns an ID. `revise ID` forks a saved candidate without its results.
 - `add ID alias ROOT [files...]` returns the draft directory for those relative paths. Edit only draft files. Group paths per repository. Omit files to pin a committed dependency. For a different branch or busy checkout append `--ref maint/1` on first registration to read Git objects only. No checkout or worktree.
-- `save ID` freezes the edits. Review each nonempty `alias/repair.patch` under the printed directory. Keep `inputs.patch` private. Add only needed `--check`, `--expect`, `--needs` or `--notes`. For built components repeat `--runtime NAME` or pin `--runtime NAME=ID`.
+- `save ID` freezes content. Existing files keep their registered permissions even if an editor replaces a draft. For intentional POSIX changes use `--mode app/path=0755` per file. Review mode changes with `show ID` even when Git emits no patch. Review each nonempty `alias/repair.patch` under the printed directory. Keep `inputs.patch` private.
+- Add only needed `--check`, `--expect`, `--needs` or `--notes` to `save`. For built components repeat `--runtime NAME` or pin `--runtime NAME=ID`.
 
 ## Verify one candidate
 

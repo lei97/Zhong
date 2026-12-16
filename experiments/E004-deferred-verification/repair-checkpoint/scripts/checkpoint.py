@@ -135,6 +135,7 @@ def file_mode(info):
     if os.name == "nt":
         # Windows reports synthetic execute bits (even based on the suffix).
         return 0o644 if info.st_mode & stat.S_IWRITE else 0o444
+    require(not info.st_mode & 0o7000, "Special POSIX permission bits are unsupported")
     return info.st_mode & 0o777
 
 
@@ -415,6 +416,15 @@ def freeze(folder, alias, repo, origin, base, edited):
 def save(task, args):
     require(task["phase"] == "draft", "Saved repairs are frozen")
     identities(args.runtime, allow_unpinned=True)
+    modes = {}
+    for spec in args.mode:
+        require(os.name == "posix", "--mode requires POSIX permissions")
+        key, _, mode = spec.rpartition("=")
+        alias, _, name = key.partition("/")
+        require(name in task["repos"].get(alias, {}).get("files", {}), f"Unregistered file: {spec}")
+        require(key not in modes and re.fullmatch("0?[4-7][0-7]{2}", mode),
+                f"Specify one owner-readable octal mode per file: {spec}")
+        modes[key] = int(mode, 8)
     folder = HOME / task["id"]
     draft = folder / "draft"
     scratch = {}
@@ -427,21 +437,28 @@ def save(task, args):
         for name, item in files.items():
             if "base_mode" in item:
                 base[name] = [item.pop("base_mode"), origin[name][1]]
-            path = safe_path(draft, alias + "/" + name)
-            scratch[path] = edited[name] = read_file(path)
-            require(edited[name] is not None, f"Missing draft file: {path}")
+            key = alias + "/" + name
+            path = safe_path(draft, key)
+            scratch[path] = image = read_file(path)
+            require(image is not None, f"Missing draft file: {path}")
+            # Editors may replace a draft with a new inode and a different umask.
+            # Keep the actual draft for cleanup, and its registered mode for replay.
+            if key in modes:
+                item["mode"] = modes[key]
+            mode = item.get("mode", (base[name] or image)[0])
+            edited[name] = [mode, image[1]]
             item.update(before=fingerprint(base[name]), after=fingerprint(edited[name]))
         changed |= freeze(folder, alias, repo, origin, base, edited)
     for path in draft.rglob("*"):
         require(not path.is_symlink() and (path.is_dir() or path in scratch),
                 f"Unregistered draft file: {path}")
-    require(changed, "No repair changes to save")
+    require(changed, "No repair changes to save. Use --mode for intentional POSIX mode changes.")
     task.update(phase="saved", results=[])
     for field in ("check", "expect", "needs", "notes", "runtime"):
         if value := getattr(args, field):
             task[field] = value
     persist(task)
-    # The reviewed patches now reproduce the registered scratch files byte for byte.
+    # Remove only the drafts actually read above.
     for path, expected in scratch.items():
         if path.resolve() == path and read_file(path) == expected:
             path.unlink()
@@ -453,9 +470,10 @@ def last_pinned(task):
     for run in reversed(task.get("results", [])):
         if run.get("target") in (None, "current"):
             continue
-        # Earlier runtime reports predate source-to-build evidence. Keep their history.
-        if (task.get("runtime") or run.get("loaded")) and run.get("built_from") != task["id"]:
-            return None
+        # Older reports omitted the build IDs when they matched the loaded IDs.
+        if task.get("runtime") or run.get("loaded") or run.get("built_from"):
+            if run.get("built_from") != task["id"] or not run.get("built") or not run.get("loaded"):
+                return None
         return run
     return None
 
@@ -496,6 +514,12 @@ def identities(tags, *, allow_unpinned=False):
     return result
 
 
+def mode_delta(before, after):
+    if before and after and before[0] != after[0]:
+        return f" ({before[0]:04o} -> {after[0]:04o})"
+    return ""
+
+
 def describe(task, verbose=False, history=False):
     results = task.get("results") or []
     status = task["phase"]
@@ -515,7 +539,9 @@ def describe(task, verbose=False, history=False):
         for alias, repo in task["repos"].items():
             print(alias, repo["root"], repo.get("branch", "?"), repo["head"])
             for name, item in repo["files"].items():
-                print(" ", name, "changed" if item.get("after") != item.get("before") else "input")
+                before, after = item.get("before"), item.get("after")
+                status = "changed" if after != before else "input"
+                print(" ", name, status + mode_delta(before, after))
             if "repair.patch" in repo.get("patches", {}):
                 print(" ", HOME / task["id"] / alias / "repair.patch")
         for field in ("check", "expect", "needs", "runtime", "notes"):
@@ -657,6 +683,8 @@ def revise(source):
         for name, item in repo["files"].items():
             draft_file(HOME / task["id"] / "draft" / alias, clone, name,
                        base[name], edited[name], item["index"], originals[name])
+            if "mode" in item:
+                clone["files"][name]["mode"] = item["mode"]
     for field in ("needs", "runtime"):
         if field in source:
             task[field] = source[field]
@@ -685,6 +713,8 @@ def combine(ids):
                     require(previous["base"] == base[name] and previous["index"] == item["index"],
                             f"Different starting inputs: {key}/{name}")
                     edited[name] = merge(f"{key}/{name}", base[name], previous["edited"], edited[name])
+                    if "mode" in previous and edited[name] == previous["edited"]:
+                        item = previous
                 part["files"][name] = dict(item, base=base[name], edited=edited[name],
                                            after=fingerprint(edited[name]))
     identities((v for source in sources for v in values(source, "runtime")), allow_unpinned=True)
@@ -739,6 +769,10 @@ def preflight(task, onto_current):
             check_other_edits(root, files)
         current, entries = {}, {}
         for name, item in files.items():
+            # Older candidates could capture an editor's mode without intent.
+            if item["before"] and item["after"]:
+                require(item["after"][0] == item.get("mode", item["before"][0]),
+                        f"Unconfirmed permissions for {alias}/{name}. Revise and save before applying.")
             current[name], entries[name] = inspect_file(root, name)
             if not onto_current:
                 require(fingerprint(current[name]) == item["before"] and entries[name] == item["index"],
@@ -805,8 +839,8 @@ def original(task, args):
         if args.command == "apply":
             task["journal"] = journal
             task["mode"] = "current" if args.onto_current else "pinned"
-    for path, _, _ in plan:
-        print(path)
+    for path, before, after in plan:
+        print(f"{path}{mode_delta(before, after)}")
     if args.command == "preview":
         return
     task["phase"] = "releasing" if releasing else "applying"
@@ -839,7 +873,7 @@ def record(task, args):
     built = identities(args.built)
     if args.built_from:
         run["built_from"] = args.built_from
-    if built and built != observed:
+    if args.built:
         run["built"] = args.built
     if args.loaded:
         run["loaded"] = args.loaded
@@ -904,6 +938,8 @@ def arguments():
                 sub.add_argument(option)
             sub.add_argument("--runtime", action="append", default=[], metavar="NAME[=ID]",
                              help="Require build and loaded IDs for this component, optionally pin the ID")
+            sub.add_argument("--mode", action="append", default=[], metavar="ALIAS/PATH=0640",
+                             help="Explicit POSIX permissions, owner read required. Repeat per file.")
         elif name == "restore":
             sub.add_argument("destination")
         elif name in ("apply", "release", "detach"):

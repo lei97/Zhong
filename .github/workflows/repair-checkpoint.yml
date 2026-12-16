@@ -3,11 +3,13 @@ name: Repair checkpoint
 on:
   push:
     paths:
-      - 'experiments/E004-deferred-verification/**'
+      - 'experiments/E004-deferred-verification/repair-checkpoint/**'
+      - 'experiments/E004-deferred-verification/test_checkpoint.py'
       - '.github/workflows/repair-checkpoint.yml'
   pull_request:
     paths:
-      - 'experiments/E004-deferred-verification/**'
+      - 'experiments/E004-deferred-verification/repair-checkpoint/**'
+      - 'experiments/E004-deferred-verification/test_checkpoint.py'
       - '.github/workflows/repair-checkpoint.yml'
 
 permissions:
