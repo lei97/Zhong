@@ -37,7 +37,7 @@ class CheckpointTests(unittest.TestCase):
 
     def cli(self, *args, fail=False):
         result = subprocess.run([sys.executable, "-B", CLI, *args], env=self.env,
-                                cwd=self.root, capture_output=True, text=True, timeout=15)
+                                cwd=self.root, capture_output=True, encoding="utf-8", timeout=30)
         self.assertEqual(result.returncode != 0, fail, (args, result.stdout, result.stderr))
         return result.stdout.strip()
 
@@ -156,11 +156,18 @@ class CheckpointTests(unittest.TestCase):
         self.cli("add", self.cli("new", "After reconciliation"), "app", self.app, "source")
 
     def test_rejects_path_escape_and_git_metadata(self):
-        (self.app / "link").symlink_to(self.sdk, target_is_directory=True)
-        for path in ("../library/source", str(self.sdk / "source"), "link/source", ".git/config"):
+        for path in ("../library/source", str(self.sdk / "source"), ".git/config"):
             with self.subTest(path=path):
                 self.cli("add", self.task, "app", self.app, path, fail=True)
         self.cli("add", self.task, "../escape", self.app, "source", fail=True)
+        with self.subTest(path="link/source"):
+            try:
+                (self.app / "link").symlink_to(self.sdk, target_is_directory=True)
+            except OSError as error:
+                if getattr(error, "winerror", None) == 1314:
+                    self.skipTest("Windows did not grant symbolic link creation")
+                raise
+            self.cli("add", self.task, "app", self.app, "link/source", fail=True)
 
     def paired_repairs(self, base, first, second):
         (self.app / "source").write_text(base)
@@ -446,6 +453,75 @@ checkpoint.main()
         self.cli("release", self.task, "--exclusive")
         for repo in (self.app, self.sdk):
             self.assertEqual(self.git(repo, "status", "--porcelain"), "")
+
+
+    def test_nested_paths_crlf_and_git_executable(self):
+        # Simulate a Git for Windows checkout with LF blobs and CRLF local bytes.
+        self.env.update(GIT_CONFIG_COUNT="1", GIT_CONFIG_KEY_0="core.autocrlf",
+                        GIT_CONFIG_VALUE_0="true")
+        name = "src dir/输入.txt"
+        source = self.app / name
+        source.parent.mkdir()
+        source.write_bytes(b"one\r\ntwo\r\n")
+        self.git(self.app, "add", name)
+        if os.name == "posix":
+            (self.app / "other").chmod(0o755)
+        self.git(self.app, "update-index", "--chmod=+x", "other")
+        self.git(self.app, "commit", "-qm", "LF blob and executable")
+        self.assertEqual(subprocess.check_output(
+            ["git", "show", "HEAD:" + name], cwd=self.app, env=self.env), b"one\ntwo\n")
+        original = source.read_bytes()
+        edited = b"one\r\nfixed\r\n"
+        native = str(Path(name))
+        draft = Path(self.cli("add", self.task, "app", self.app, native))
+        self.assertIn(self.task, self.cli("list", "--path", source))
+        self.assertIn(name, self.cli("show", self.task))
+        (draft / name).write_bytes(edited)
+        self.save(self.task)
+        dest = self.root / "输出 dir"
+        self.cli("restore", self.task, dest)
+        self.assertEqual((dest / "app" / name).read_bytes(), edited)
+        self.cli("record", self.task, "passed", "--directory", dest, "--evidence", "checked")
+        self.cli("preview", self.task)
+        self.cli("apply", self.task, "--exclusive")
+        self.assertEqual(source.read_bytes(), edited)
+        self.cli("release", self.task, "--exclusive")
+        self.assertEqual(source.read_bytes(), original)
+
+    def test_rejects_shared_store(self):
+        if os.name == "nt":
+            subprocess.run(["icacls", self.home, "/grant", "*S-1-1-0:(R)"],
+                           check=True, stdout=subprocess.DEVNULL)
+        else:
+            self.home.chmod(0o755)
+        self.cli("list", fail=True)
+        self.cli("new", "must not be saved", fail=True)
+        self.assertEqual(len(list(self.home.glob("*/task.json"))), 1)
+
+    @unittest.skipUnless(os.name == "nt", "Windows paths")
+    def test_windows_path_boundaries(self):
+        for name in (r"..\library\source", r".Git\config", r"sub\..\source",
+                     r"\source", r"C:source", r"C:\source", "source:extra",
+                     "source.", "nul.txt", r"git~1\config", r"\\server\share\file"):
+            with self.subTest(path=name):
+                self.cli("add", self.task, "app", self.app, name, fail=True)
+        self.cli("add", self.task, "con", self.app, "source", fail=True)
+        self.assertFalse((self.home / self.task / "draft").exists())
+
+    @unittest.skipUnless(os.name == "posix", "POSIX permissions")
+    def test_restore_and_release_preserve_private_mode(self):
+        source = self.app / "source"
+        source.chmod(0o600)
+        self.edit(self.task, "app", self.app)
+        self.save(self.task)
+        out = self.root / "verify"
+        self.cli("restore", self.task, out)
+        self.assertEqual((out / "app/source").stat().st_mode & 0o777, 0o600)
+        self.cli("apply", self.task, "--exclusive")
+        self.assertEqual(source.stat().st_mode & 0o777, 0o600)
+        self.cli("release", self.task, "--exclusive")
+        self.assertEqual(source.stat().st_mode & 0o777, 0o600)
+        self.assertEqual(source.read_bytes(), b"base")
 
 
 if __name__ == "__main__":

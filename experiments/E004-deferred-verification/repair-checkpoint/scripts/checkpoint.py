@@ -1,8 +1,7 @@
-"""Save repair patches separately from local inputs. Requires POSIX and Git."""
+"""Save repair patches separately from local inputs. Requires Python 3.10+ and Git."""
 
 import argparse
 import base64
-import fcntl
 import hashlib
 import json
 import os
@@ -16,13 +15,81 @@ import uuid
 from functools import cache
 
 
-HOME = Path(os.environ.get("REPAIR_CHECKPOINT_HOME", "~/.local/state/repair-checkpoint")).expanduser().resolve()
+STATE = os.environ.get("LOCALAPPDATA", "~/AppData/Local") if os.name == "nt" else "~/.local/state"
+HOME = Path(os.environ.get("REPAIR_CHECKPOINT_HOME", Path(STATE) / "repair-checkpoint")).expanduser().resolve()
 GIT = ["git", "--no-optional-locks", "--literal-pathspecs", "-c", "diff.autoRefreshIndex=false"]
+# Scratch patches describe actual bytes, even when Git normalizes the checkout.
+PATCH_GIT = [*GIT, "-c", "core.autocrlf=false"]
 
 
 def require(ok, message):
     if not ok:
         raise ValueError(message)
+
+
+def private_store(path):
+    if os.name != "nt":
+        info = path.stat()
+        return info.st_uid == os.getuid() and not info.st_mode & 0o077
+
+    # Windows stat bits don't represent access control. Check the existing
+    # owner and DACL without changing permissions on a user-supplied path.
+    import ctypes as ct
+
+    api = ct.WinDLL("advapi32", use_last_error=True)
+
+    def check(ok):
+        if not ok:
+            raise ct.WinError(ct.get_last_error())
+
+    def query(fn, *args):
+        size = ct.c_ulong()
+        fn(*args, None, 0, ct.byref(size))
+        if not size.value:
+            raise ct.WinError(ct.get_last_error())
+        buf = ct.create_string_buffer(size.value)
+        check(fn(*args, buf, len(buf), ct.byref(size)))
+        return buf
+
+    # TokenUser begins with the current user's SID pointer. Keep both buffers alive.
+    token = query(api.GetTokenInformation, ct.c_void_p(-4), 1)  # GetCurrentProcessToken()
+    user = ct.c_void_p.from_buffer(token)
+    sd = query(api.GetFileSecurityW, str(path), 0x1 | 0x4)  # owner and DACL
+    owner, acl = ct.c_void_p(), ct.c_void_p()
+    present, defaulted = ct.c_int(), ct.c_int()
+    check(api.GetSecurityDescriptorOwner(sd, ct.byref(owner), ct.byref(defaulted)))
+    check(api.GetSecurityDescriptorDacl(sd, ct.byref(present), ct.byref(acl), ct.byref(defaulted)))
+    if not (owner and present.value and acl):
+        return False
+    system, admins, owner_rights = 22, 26, 71  # WELL_KNOWN_SID_TYPE
+    if not (api.EqualSid(owner, user) or api.IsWellKnownSid(owner, admins)):
+        return False
+    sizes = (ct.c_ulong * 3)()  # ACL_SIZE_INFORMATION
+    check(api.GetAclInformation(acl, sizes, ct.sizeof(sizes), 2))
+    for i in range(sizes[0]):
+        ace = ct.c_void_p()
+        check(api.GetAce(acl, i, ct.byref(ace)))
+        kind = ct.c_ubyte.from_address(ace.value).value
+        if kind == 1:  # ACCESS_DENIED_ACE
+            continue
+        if kind != 0:  # fail closed on unfamiliar ACE layouts
+            return False
+        sid = ct.c_void_p(ace.value + 8)  # ACCESS_ALLOWED_ACE header and mask
+        if not (api.EqualSid(sid, user) or any(api.IsWellKnownSid(sid, k)
+                                               for k in (system, admins, owner_rights))):
+            return False
+    return True
+
+
+def store_lock(lock, acquire):
+    if os.name == "nt":
+        import msvcrt
+        # All sessions lock byte zero, even when the file is empty.
+        lock.seek(0)
+        msvcrt.locking(lock.fileno(), msvcrt.LK_LOCK if acquire else msvcrt.LK_UNLCK, 1)
+    else:
+        import fcntl
+        fcntl.flock(lock, fcntl.LOCK_EX if acquire else fcntl.LOCK_UN)
 
 
 def git(root, *args):
@@ -36,18 +103,48 @@ def top(root):
 def outside_repos(path):
     probe = path
     while not probe.exists():
+        require(probe.parent != probe, f"Unavailable directory: {path}")
         probe = probe.parent
     result = subprocess.run([*GIT, "-C", probe, "rev-parse", "--git-dir"],
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     require(result.returncode != 0, f"Choose a directory outside Git repositories: {path}")
 
 
+def valid_component(part):
+    if not part or part.casefold() in {".", "..", ".git"}:
+        return False
+    if os.name == "nt":
+        if "\\" in part or ":" in part or part.endswith((" ", ".")) or part.casefold() == "git~1":
+            return False
+        if hasattr(os.path, "isreserved"):
+            return not os.path.isreserved(part)
+        return not Path(part).is_reserved()
+    return True
+
+
 def safe_path(root, name):
     parts = name.split("/")
-    require(all(p and p.casefold() not in {".", "..", ".git"} for p in parts), f"Unsafe path: {name}")
+    require(all(map(valid_component, parts)), f"Unsafe path: {name}")
     path = root / name
-    require(path.resolve() == path and not path.is_symlink(), f"Indirect path: {path}")
+    require(path.is_relative_to(root) and path.resolve() == path and not path.is_symlink(),
+            f"Indirect path: {path}")
     return path
+
+
+def file_mode(info):
+    if os.name == "nt":
+        # Windows reports synthetic execute bits (even based on the suffix).
+        return 0o644 if info.st_mode & stat.S_IWRITE else 0o444
+    return info.st_mode & 0o777
+
+
+def git_mode(mode):
+    return 0o644 if os.name == "nt" else int(mode, 8) & 0o777
+
+
+def set_mode(stream, mode):
+    if os.name != "nt":
+        os.fchmod(stream.fileno(), mode)
 
 
 def read_file(path):
@@ -55,14 +152,14 @@ def read_file(path):
         return None
     info = path.lstat()
     require(stat.S_ISREG(info.st_mode) and info.st_nlink == 1, f"Expected a regular file: {path}")
-    return [info.st_mode & 0o777, base64.b64encode(path.read_bytes()).decode("ascii")]
+    return [file_mode(info), base64.b64encode(path.read_bytes()).decode("ascii")]
 
 
 def write_new(path, image):
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("xb") as stream:
         stream.write(base64.b64decode(image[1], validate=True))
-        os.fchmod(stream.fileno(), image[0])
+        set_mode(stream, image[0])
 
 
 def persist(task):
@@ -110,7 +207,7 @@ def available(task, root):
     for other in tasks():
         if other["id"] != task["id"] and other["phase"] in HELD:
             for repo in other["repos"].values():
-                require(repo["root"] != str(root), f"Repository held by {other['id']}: {root}")
+                require(Path(repo["root"]) != root, f"Repository held by {other['id']}: {root}")
 
 
 def related(task):
@@ -143,7 +240,7 @@ def committed(repo, name):
     mode, kind, oid = obj.partition(b"\t")[0].split()
     require(mode in (b"100644", b"100755"), f"Unsupported Git entry: {name}")
     content = git(root, "cat-file", "blob", oid)
-    return [int(mode, 8) & 0o777, base64.b64encode(content).decode("ascii")]
+    return [git_mode(mode), base64.b64encode(content).decode("ascii")]
 
 
 def populate(target, images):
@@ -157,7 +254,7 @@ def patch_between(left, right):
     with tempfile.TemporaryDirectory(dir=HOME) as work:
         populate(Path(work) / "a", left)
         populate(Path(work) / "b", right)
-        proc = subprocess.run([*GIT, "diff", "--no-index", "--no-prefix", "--no-renames",
+        proc = subprocess.run([*PATCH_GIT, "diff", "--no-index", "--no-prefix", "--no-renames",
                                "--no-ext-diff", "--no-textconv", "--binary", "--full-index",
                                "--no-color", "a", "b"], cwd=work, stdout=subprocess.PIPE)
         require(proc.returncode in (0, 1), "Could not generate patch")
@@ -166,17 +263,24 @@ def patch_between(left, right):
 
 def apply_patch(target, patch):
     if patch:
-        subprocess.run([*GIT, "apply", "--whitespace=nowarn", "-p1", "-"],
+        subprocess.run([*PATCH_GIT, "apply", "--whitespace=nowarn", "-p1", "-"],
                        cwd=target, input=patch, check=True)
 
 
-def replay(images, *patches):
-    with tempfile.TemporaryDirectory(dir=HOME) as work:
-        target = Path(work) / "files"
-        populate(target, images)
-        for patch in patches:
+def replay(images, patch, expected):
+    if patch:
+        with tempfile.TemporaryDirectory(dir=HOME) as work:
+            target = Path(work) / "files"
+            populate(target, images)
             apply_patch(target, patch)
-        return {name: read_file(safe_path(target, name)) for name in images}
+            images = {name: read_file(safe_path(target, name)) for name in images}
+    # Git only tracks the executable bit. Restore the saved permissions
+    # independently of the umask that git apply used in the scratch directory.
+    if os.name == "posix":
+        for name, signature in expected.items():
+            if signature is not None and images[name] is not None:
+                images[name] = [signature[0], images[name][1]]
+    return images
 
 
 def patches(task, alias):
@@ -195,9 +299,8 @@ def images(task, alias):
     repo = task["repos"][alias]
     inputs, repair = patches(task, alias)
     base = {n: committed(repo, n) for n in repo["files"]}
-    if inputs:
-        base = replay(base, inputs)
-    edited = replay(base, repair) if repair else base.copy()
+    base = replay(base, inputs, {n: f["before"] for n, f in repo["files"].items()})
+    edited = replay(base.copy(), repair, {n: f["after"] for n, f in repo["files"].items()})
     for name, item in repo["files"].items():
         require(fingerprint(base[name]) == item["before"] and fingerprint(edited[name]) == item["after"],
                 f"Replayed files disagree with the saved input: {name}")
@@ -212,7 +315,10 @@ def draft_file(folder, repo, name, before, edited, entry):
     else:
         target.parent.mkdir(parents=True, exist_ok=True)
     item = {"index": entry}
-    if before != committed(repo, name):
+    original = committed(repo, name)
+    if before and original and before[1] == original[1] and before[0] != original[0]:
+        item["base_mode"] = before[0]
+    elif before != original:
         item["base"] = before
     repo["files"][name] = item
 
@@ -223,9 +329,10 @@ def add(task, args):
     require(top(root) == root and not HOME.is_relative_to(root), "Use a repository root outside the store")
     available(task, root)
     alias = args.alias
-    require(re.fullmatch(r"[a-z0-9][a-z0-9_-]*", alias) and alias != "draft", "Invalid alias")
+    require(re.fullmatch(r"[a-z0-9][a-z0-9_-]*", alias) and alias != "draft"
+            and valid_component(alias), "Invalid alias")
     repos = task["repos"]
-    require(all(other == alias or data["root"] != str(root) for other, data in repos.items()),
+    require(all(other == alias or Path(data["root"]) != root for other, data in repos.items()),
             "Reuse the existing repository alias")
     revision = head(root)
     if alias not in repos:
@@ -233,10 +340,14 @@ def add(task, args):
         if not args.paths:
             persist(task)
     repo = repos[alias]
-    require(repo["root"] == str(root) and repo["head"] == revision, "Repository or revision changed")
+    require(Path(repo["root"]) == root and repo["head"] == revision, "Repository or revision changed")
     draft = HOME / task["id"] / "draft" / alias
     for name in args.paths:
+        if os.name == "nt":
+            name = name.replace("\\", "/")
         path = safe_path(root, name)
+        if os.name == "nt":
+            name = path.resolve().relative_to(root).as_posix()
         require(top(path.parent) == root, f"Use the owning repository: {path}")
         if name in repo["files"]:
             continue
@@ -254,7 +365,10 @@ def freeze(folder, alias, repo, origin, base, edited):
         if left == right:
             continue
         data = patch_between(left, right)
-        require(replay(left, data) == right, "Patch cannot reproduce draft. Check permissions and filters.")
+        require(replay(left.copy(), data, right) == right,
+                "Patch cannot reproduce draft. Check permissions and filters.")
+        if not data:
+            continue
         (folder / alias).mkdir(exist_ok=True)
         (folder / alias / filename).write_bytes(data)
         repo["patches"][filename] = digest(data)
@@ -274,6 +388,8 @@ def save(task, args):
         base = {name: item.pop("base", origin[name]) for name, item in files.items()}
         edited = {}
         for name, item in files.items():
+            if "base_mode" in item:
+                base[name] = [item.pop("base_mode"), origin[name][1]]
             path = safe_path(draft, alias + "/" + name)
             scratch[path] = edited[name] = read_file(path)
             require(edited[name] is not None, f"Missing draft file: {path}")
@@ -315,7 +431,7 @@ def matches(task, args):
         root = Path(repo["root"])
         if args.repo and args.repo != root:
             continue
-        if not args.path or (args.path.is_relative_to(root) and str(args.path.relative_to(root)) in repo["files"]):
+        if not args.path or any(root / name == args.path for name in repo["files"]):
             return True
     return False
 
@@ -371,7 +487,7 @@ def tree_files(repo):
             meta, name = record.split(b"\t", 1)
             mode, _, oid = meta.split()
             require(mode in (b"100644", b"100755"), f"Unsupported Git entry: {name}")
-            yield os.fsdecode(name), int(mode, 8) & 0o777, oid
+            yield os.fsdecode(name), git_mode(mode), oid
 
 
 def export_sources(repo, target):
@@ -393,7 +509,7 @@ def export_sources(repo, target):
                     chunk = cat.stdout.read(min(remaining, 1024 * 1024))
                     require(chunk, f"Short read: {name}")
                     remaining -= f.write(chunk)
-                os.fchmod(f.fileno(), mode)
+                set_mode(f, mode)
             require(cat.stdout.read(1) == b"\n", f"Invalid blob: {name}")
         cat.stdin.close()
         require(cat.wait() == 0, "Git export failed")
@@ -418,7 +534,13 @@ def restore(task, destination):
         export_sources(repo, dest)
         for patch in sources[alias]:
             apply_patch(dest, patch)
-        check_files(dest, {name: item["after"] for name, item in repo["files"].items()})
+        expected = {name: item["after"] for name, item in repo["files"].items()}
+        if os.name == "posix":
+            for name, signature in expected.items():
+                file = safe_path(dest, name)
+                if signature is not None and file.is_file():
+                    file.chmod(signature[0])
+        check_files(dest, expected)
     return target
 
 
@@ -436,7 +558,7 @@ def check_export(repo, root):
             continue
         path = safe_path(root, name)
         info = path.lstat()
-        require(stat.S_ISREG(info.st_mode) and info.st_mode & 0o777 == mode, f"Mode changed: {path}")
+        require(stat.S_ISREG(info.st_mode) and file_mode(info) == mode, f"Mode changed: {path}")
         paths.append(path)
         objects.append(oid)
     for i in range(0, len(paths), 64):
@@ -494,10 +616,10 @@ def combine(ids):
     for task in sources:
         require(task["phase"] == "saved", f"Task is not saved: {task['id']}")
         for alias, repo in task["repos"].items():
-            key = by_root.setdefault(repo["root"], alias)
+            key = by_root.setdefault(Path(repo["root"]), alias)
             part = combined.setdefault(key, {"root": repo["root"], "head": repo["head"],
                                              "branch": repo.get("branch"), "files": {}})
-            require(part["root"] == repo["root"] and part["head"] == repo["head"],
+            require(Path(part["root"]) == Path(repo["root"]) and part["head"] == repo["head"],
                     f"Different revisions or ambiguous repository alias: {key}")
             base, edited = images(task, alias)
             for name, item in repo["files"].items():
@@ -568,7 +690,7 @@ def preflight(task, onto_current):
             result = {n: merge(n, base[n], candidate[n], current[n]) for n in files}
         else:
             _, repair = patches(task, alias)
-            result = replay(current, repair) if repair else current
+            result = replay(current.copy(), repair, {n: f["after"] for n, f in files.items()})
         borrowed = {}
         for name, image in result.items():
             if not onto_current:
@@ -606,7 +728,7 @@ def replace_checked(path, before, after):
     else:
         with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as f:
             f.write(base64.b64decode(after[1], validate=True))
-            os.fchmod(f.fileno(), after[0])
+            set_mode(f, after[0])
         temp = Path(f.name)
         try:
             require(path.resolve() == path and read_file(path) == before, f"File has changed: {path}")
@@ -730,10 +852,9 @@ def main():
     if cmd == "list" and not HOME.exists():
         return
     HOME.mkdir(mode=0o700, parents=True, exist_ok=True)
-    require(HOME.stat().st_uid == os.getuid() and not HOME.stat().st_mode & 0o077,
-            f"Use a private store owned by you: {HOME}")
-    with (HOME / ".lock").open("a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
+    require(private_store(HOME), f"Use a private store owned by you: {HOME}")
+    with (HOME / ".lock").open("a+b") as lock:
+        store_lock(lock, True)
         if cmd == "new":
             task = new_task(args.title)
             persist(task)
@@ -756,9 +877,9 @@ def main():
             elif cmd == "save":
                 save(task, args)
             elif cmd == "restore":
-                fcntl.flock(lock, fcntl.LOCK_UN)
+                store_lock(lock, False)
                 target = restore(task, args.destination)
-                fcntl.flock(lock, fcntl.LOCK_EX)
+                store_lock(lock, True)
                 task = load(args.id)
                 task.setdefault("exports", []).append(export_id(target))
                 persist(task)
@@ -775,6 +896,9 @@ def main():
 
 
 if __name__ == "__main__":
+    if os.name == "nt":
+        sys.stdout.reconfigure(encoding="utf-8")
+        sys.stderr.reconfigure(encoding="utf-8")
     try:
         main()
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
