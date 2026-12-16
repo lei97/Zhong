@@ -11,6 +11,12 @@ Deliver requested files. Create others only as needed. Reuse or update records s
 
 Isolate temporary files. Before finishing, review files this task created or changed, including tool output. Keep evidence and history traceable. Remove only unneeded temporary files known to belong to this task.
 
+## Platform compatibility
+
+Identify the project's supported platforms before choosing dependencies. Prefer portable interfaces and isolate platform-specific imports and operations. If a required safeguard is unavailable, stop the affected operation with a clear error.
+
+For changes that can affect portability, verify startup and the changed behavior on each affected platform using native runs locally or in CI. Mark required checks that were skipped or unavailable as unverified.
+
 ## Requirement interpretation
 
 When interpretation matters, cite the requirement and original evidence. Restate preconditions, allowed and prohibited behavior, and observable completion for the author to check. Leave unspecified behavior open.
