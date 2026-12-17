@@ -670,20 +670,7 @@ print(tag.value.decode("ascii"))
         self.assertEqual(self.git(self.app, "show", ":source"), "app fix")
         self.assertEqual((self.app / "source").read_text(), "app fix")
         (self.sdk / "source").write_text("sdk fix")
-        inject = """
-import os, sys
-sys.path.insert(0, sys.argv.pop(1))
-import checkpoint
-write = checkpoint.replace_checked
-def stop(*args):
-    write(*args)
-    os._exit(73)
-checkpoint.replace_checked = stop
-checkpoint.main()
-"""
-        run = subprocess.run([sys.executable, "-B", "-c", inject, CLI.parent, *args],
-                             env=self.env, cwd=self.root, timeout=30)
-        self.assertEqual(run.returncode, 73)
+        self.interrupt_shelf("after-write", *keys)
         self.assertIn("shelving", self.cli("show", self.task))
         (self.app / "source").write_text("preserve")
         resume = ("shelve", self.task, "--exclusive", "--continue")
@@ -744,9 +731,102 @@ checkpoint.main()
         self.assertIn("draft", self.cli("show", self.task))
         self.assertFalse(list((self.home / self.task).rglob("*.patch")))
 
+    @unittest.skipUnless(os.name == "posix", "POSIX permissions")
+    def test_shelve_rejects_unselected_mode_on_staged_creation(self):
+        path = self.app / "job.sh"
+        path.write_bytes(b"echo test\n")
+        path.chmod(0o644)
+        self.git(self.app, "add", "job.sh")
+        entry = self.git(self.app, "ls-files", "--stage", "job.sh")
+        self.assertTrue(entry.startswith("100644 "))
+        path.chmod(0o755)
+        self.cli("add", self.task, "app", self.app, "job.sh")
+        self.cli("shelve", self.task, fail=True)
+        self.assertEqual(path.stat().st_mode & 0o777, 0o755)
+        self.assertEqual(path.read_bytes(), b"echo test\n")
+        self.assertEqual(self.git(self.app, "ls-files", "--stage", "job.sh"), entry)
+
+    def interrupt_shelf(self, hook, *keys):
+        inject = """
+import os, sys
+sys.path.insert(0, sys.argv.pop(1))
+import checkpoint, shelving
+point = sys.argv.pop(1)
+def stop(*args):
+    if point == "after-write":
+        checkpoint.replace_checked(*args)
+    os._exit(73)
+if point == "before-persist":
+    shelving.persist = stop
+else:
+    shelving.replace_checked = stop
+checkpoint.main()
+"""
+        run = subprocess.run([sys.executable, "-B", "-c", inject, CLI.parent, hook,
+                              "shelve", self.task, "--exclusive", "--take", *keys],
+                             env=self.env, cwd=self.root, timeout=30)
+        self.assertEqual(run.returncode, 73)
+
+    def test_shelve_retry_after_patch_publication(self):
+        path = self.app / "source"
+        path.write_bytes(b"fix")
+        self.git(self.app, "add", "source")
+        self.cli("add", self.task, "app", self.app, "source")
+        keys = self.shelf_keys("fix")
+        self.interrupt_shelf("before-persist", *keys)
+        self.assertIn("draft", self.cli("show", self.task))
+        patch = self.home / self.task / "app" / "repair.patch"
+        data = patch.read_bytes()
+        args = ("shelve", self.task, "--exclusive", "--take", *keys)
+        patch.write_bytes(b"unknown")
+        self.cli(*args, fail=True)
+        self.assertEqual(patch.read_bytes(), b"unknown")
+        self.assertEqual(path.read_bytes(), b"fix")
+        self.assertEqual(self.git(self.app, "show", ":source"), "fix")
+        patch.write_bytes(data)
+        self.cli(*args)
+        self.assertEqual(path.read_bytes(), b"base")
+        self.assertEqual(self.git(self.app, "show", ":source"), "base")
+        self.cli("restore", self.task, self.root / "check")
+        self.assertEqual((self.root / "check/app/source").read_bytes(), b"fix")
+
+    def test_shelve_resume_rechecks_index_flags(self):
+        path = self.app / "source"
+        path.write_bytes(b"fix")
+        self.cli("add", self.task, "app", self.app, "source")
+        self.interrupt_shelf("before-write", *self.shelf_keys("fix"))
+        args = ("shelve", self.task, "--exclusive", "--continue")
+        for flag in ("skip-worktree", "assume-unchanged"):
+            with self.subTest(flag=flag):
+                self.git(self.app, "update-index", "--" + flag, "source")
+                entry = self.git(self.app, "ls-files", "-v", "source")
+                self.cli(*args, fail=True)
+                self.assertEqual(path.read_bytes(), b"fix")
+                self.assertEqual(self.git(self.app, "ls-files", "-v", "source"), entry)
+                self.git(self.app, "update-index", "--no-" + flag, "source")
+        self.cli(*args)
+        self.assertEqual(path.read_bytes(), b"base")
+
+    def test_shelve_revise_keeps_deletion_but_rejects_missing_draft(self):
+        (self.app / "source").unlink()
+        self.cli("add", self.task, "app", self.app, "source", "other")
+        self.cli("shelve", self.task, "--exclusive", "--take", *self.shelf_keys("source"))
+        child = self.cli("revise", self.task)
+        other = self.home / child / "draft/app/other"
+        other.unlink()
+        self.cli("save", child, fail=True)
+        other.write_bytes(b"updated")
+        self.cli("save", child)
+        self.cli("restore", child, self.root / "check")
+        self.assertFalse((self.root / "check/app/source").exists())
+        self.assertEqual((self.root / "check/app/other").read_bytes(), b"updated")
+        self.assertEqual((self.app / "source").read_bytes(), b"base")
+
     def test_shelve_new_binary_preserves_unregistered_files(self):
         for name in ("staged.bin", "new.bin", "private"):
             (self.app / name).write_bytes(b"\x00" + name.encode())
+        if os.name == "posix":
+            (self.app / "staged.bin").chmod(0o644)  # Match Git's mode even under umask 077.
         self.git(self.app, "add", "staged.bin")
         self.cli("add", self.task, "app", self.app, "staged.bin", "new.bin")
         self.cli("shelve", self.task, "--take", *self.shelf_keys("staged.bin", "new.bin"), "--exclusive")

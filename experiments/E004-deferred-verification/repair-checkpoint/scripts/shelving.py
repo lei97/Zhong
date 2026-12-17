@@ -34,8 +34,9 @@ def select_changes(key, origin, staged, work, pending):
         require(origin[0] == staged[0], f"Staged mode change: {key[1]}")
     if not all((origin, staged, work)) or any(b"\0" in base64.b64decode(x[1]) for x in (origin, staged, work) if x):
         # Whole-file changes are safe only in one layer.
-        same_bytes = staged and work and staged[1] == work[1]
-        require(origin == staged or staged == work or same_bytes, f"Mixed creation, deletion or binary: {key[1]}")
+        # An existing binary keeps its local mode. Removing a new file cannot.
+        keep_mode = origin and staged and work and staged[1] == work[1]
+        require(origin == staged or staged == work or keep_mode, f"Mixed creation, deletion or binary: {key[1]}")
         if selected("index" if origin != staged else "work", 0, fingerprint(origin), fingerprint(work)):
             return origin, [work[0], origin[1]] if work and origin else origin
         return staged, work
@@ -167,6 +168,9 @@ def shelf_plan(task, alias, repo, resuming, pair):
             states.add(done)
         else:
             require(entry == item["index"], f"Index drift: {name}")
+            if resuming and current != clean[name]:
+                # The entry digest excludes skip-worktree and assume-unchanged.
+                shelf_index(root, name)
     require(len(states) <= 1, "Partial index change")
     patch = None
     if staging:
@@ -205,8 +209,17 @@ def shelve(task, args):
         for alias, repo in task["repos"].items():
             shelf_plan(proof, alias, repo, args.resume, pairs[alias])
         if not args.resume:
-            for folder in Path(scratch).iterdir():
-                folder.rename(HOME / task["id"] / folder.name)
+            for alias, repo in task["repos"].items():
+                # A crash before persist can leave some complete directories.
+                target = safe_path(HOME / task["id"], alias)
+                expected = repo["patches"]
+                if target.exists():
+                    require(target.is_dir() and {p.name for p in target.iterdir()} == expected.keys()
+                            and all(digest(safe_path(target, name).read_bytes()) == checksum
+                                    for name, checksum in expected.items()),
+                            f"Different published patches: {alias}")
+                elif expected:
+                    (Path(scratch) / alias).rename(target)
             persist(task)
     for alias, repo in task["repos"].items():
         tuple(patches(task, alias))  # Recheck the promoted patch files.

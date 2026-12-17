@@ -18,7 +18,7 @@ Use the [CLI](scripts/checkpoint.py) via Python 3.10+ and Git. Sessions share a 
 
 ## Shelve only on explicit request
 
-Skip isolated repairs. For edits already in place, use fresh `new` and `add` across all affected repos, including needed local inputs. Leave drafts untouched. Preview with `shelve ID`. Confirm each index/work change from task evidence or ask. Stop on mixed ownership. With exclusive access run `shelve ID --exclusive --take KEY ...` once across repos. Check `show ID`. On interruption preserve new edits and inspect both layers before `shelve ID --exclusive --continue`.
+Skip isolated repairs. For edits already in place, use fresh `new` and `add` across all affected repos, including needed local inputs. Leave drafts untouched. Preview with `shelve ID`. Confirm each index/work change from task evidence or ask. Stop on mixed ownership. With exclusive access run `shelve ID --exclusive --take KEY ...` once across repos. After interruption check `show ID` and both layers. Preserve new edits. For `draft` retry the same selection, for `shelving` use `shelve ID --exclusive --continue`.
 
 ## Verify one candidate
 

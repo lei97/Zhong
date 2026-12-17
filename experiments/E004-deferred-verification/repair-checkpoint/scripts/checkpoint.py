@@ -439,8 +439,14 @@ def save(task, args):
                 base[name] = [item.pop("base_mode"), origin[name][1]]
             key = alias + "/" + name
             path = safe_path(draft, key)
-            scratch[path] = image = read_file(path)
+            image = read_file(path)
+            if item.pop("inherited_deletion", False) and image is None:
+                require(key not in modes, f"Cannot set permissions on a deleted file: {key}")
+                edited[name] = None
+                item.update(before=fingerprint(base[name]), after=None)
+                continue
             require(image is not None, f"Missing draft file: {path}")
+            scratch[path] = image
             # Editors may replace a draft with a new inode and a different umask.
             # Keep the actual draft for cleanup, and its registered mode for replay.
             if key in modes:
@@ -683,6 +689,8 @@ def revise(source):
         for name, item in repo["files"].items():
             draft_file(HOME / task["id"] / "draft" / alias, clone, name,
                        base[name], edited[name], item["index"], originals[name])
+            if edited[name] is None:
+                clone["files"][name]["inherited_deletion"] = True
             if "mode" in item:
                 clone["files"][name]["mode"] = item["mode"]
     for field in ("needs", "runtime"):
