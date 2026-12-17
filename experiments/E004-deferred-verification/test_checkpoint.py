@@ -588,6 +588,208 @@ print(tag.value.decode("ascii"))
                      "--loaded", "client=" + loaded_client, "--loaded", "sdk=" + build,
                      "--evidence", f"local cc, {artifact}, {path}, sum={result}", fail=build != "sdk-A")
 
+    def shelf_keys(self, *terms):
+        preview = self.cli("shelve", self.task)
+        return [next(line.split()[0] for line in preview.splitlines() if term in line)
+                for term in terms]
+
+    def test_shelve_blocks_branch_switch_at_same_commit(self):
+        (self.app / "source").write_bytes(b"fix")
+        self.cli("add", self.task, "app", self.app, "source")
+        keys = self.shelf_keys("fix")
+        self.git(self.app, "checkout", "-qb", "another")
+        self.cli("shelve", self.task, "--take", *keys, "--exclusive", fail=True)
+        self.assertEqual((self.app / "source").read_bytes(), b"fix")
+
+    def test_shelve_blocks_intent_to_add(self):
+        (self.app / "empty").touch()
+        self.git(self.app, "add", "-N", "empty")
+        self.cli("add", self.task, "app", self.app, "empty")
+        self.cli("shelve", self.task, fail=True)
+
+    def test_shelve_mixed_layers_same_file_and_repeat(self):
+        src = self.app / "source"
+        base = b"".join(b"line %d\n" % i for i in range(40))
+        src.write_bytes(base)
+        self.git(self.app, "commit", "-qam", "lines")
+        staged = base.replace(b"line 11", b"user stage")
+        src.write_bytes(staged.replace(b"line 21", b"fix one"))
+        self.git(self.app, "add", "source")
+        keep = staged.replace(b"line 31", b"user work")
+        original = keep.replace(b"line 21", b"fix one").replace(b"line 35", b"fix two")
+        src.write_bytes(original)
+        (self.app / "other").write_text("separate")
+        self.git(self.app, "add", "other")
+        self.cli("add", self.task, "app", self.app, "source")
+        keys = self.shelf_keys("fix one", "fix two")
+        self.cli("shelve", self.task, "--take", *keys, fail=True)
+        self.cli("shelve", self.task, "--exclusive", "--take", "unknown", fail=True)
+        self.assertEqual(src.read_bytes(), original)
+        self.cli("shelve", self.task, "--exclusive", "--take", *keys)
+        self.assertEqual(src.read_bytes(), keep)
+        self.assertEqual(self.git(self.app, "show", ":source"), staged.decode())
+        self.assertEqual(self.git(self.app, "show", ":other"), "separate")
+        folder = self.home / self.task / "app"
+        self.assertIn(b"+user stage", (folder / "inputs.patch").read_bytes())
+        patch = (folder / "repair.patch").read_bytes()
+        self.assertIn(b"+fix one", patch)
+        self.assertIn(b"+fix two", patch)
+        self.assertNotIn(b"+user work", patch)
+        out = self.root / "check"
+        self.cli("restore", self.task, out)
+        self.assertEqual((out / "app/source").read_bytes(), original)
+        src.write_bytes(original)
+        self.cli("shelve", self.task, "--exclusive", "--take", *keys)
+        self.assertEqual(src.read_bytes(), original)
+
+    def test_shelve_refuses_overlap_and_isolated_repair(self):
+        src = self.app / "source"
+        src.write_text("first repair")
+        self.git(self.app, "add", "source")
+        src.write_text("different edit")
+        self.cli("add", self.task, "app", self.app, "source")
+        key = self.shelf_keys("first repair")[0]
+        self.cli("shelve", self.task, "--exclusive", "--take", key, fail=True)
+        self.assertEqual(src.read_text(), "different edit")
+        self.assertEqual(self.git(self.app, "show", ":source"), "first repair")
+        (self.home / self.task / "draft/app/source").write_text("independent")
+        self.cli("shelve", self.task, fail=True)
+        self.save(self.task)
+        self.cli("shelve", self.task)
+        self.assertEqual(src.read_text(), "different edit")
+
+    def test_shelve_preflights_all_repos_and_recovers_after_interruption(self):
+        for alias, repo in (("app", self.app), ("sdk", self.sdk)):
+            (repo / "source").write_text(alias + " fix")
+            self.git(repo, "add", "source")
+            self.cli("add", self.task, alias, repo, "source")
+        keys = self.shelf_keys("app fix", "sdk fix")
+        args = ("shelve", self.task, "--exclusive", "--take", *keys)
+        (self.sdk / "source").write_text("late edit")
+        self.cli(*args, fail=True)
+        self.assertEqual(self.git(self.app, "show", ":source"), "app fix")
+        self.assertEqual((self.app / "source").read_text(), "app fix")
+        (self.sdk / "source").write_text("sdk fix")
+        inject = """
+import os, sys
+sys.path.insert(0, sys.argv.pop(1))
+import checkpoint
+write = checkpoint.replace_checked
+def stop(*args):
+    write(*args)
+    os._exit(73)
+checkpoint.replace_checked = stop
+checkpoint.main()
+"""
+        run = subprocess.run([sys.executable, "-B", "-c", inject, CLI.parent, *args],
+                             env=self.env, cwd=self.root, timeout=30)
+        self.assertEqual(run.returncode, 73)
+        self.assertIn("shelving", self.cli("show", self.task))
+        (self.app / "source").write_text("preserve")
+        resume = ("shelve", self.task, "--exclusive", "--continue")
+        self.cli(*resume, fail=True)
+        self.assertEqual((self.app / "source").read_text(), "preserve")
+        self.cli("restore", self.task, self.root / "rescue")
+        self.assertEqual((self.root / "rescue/app/source").read_text(), "app fix")
+        staged = self.home / self.task / "sdk/staged.patch"
+        patch = staged.read_bytes()
+        staged.write_bytes(b"modified")
+        (self.app / "source").write_text("base")
+        self.cli(*resume, fail=True)
+        self.assertEqual(self.git(self.sdk, "show", ":source"), "sdk fix")
+        staged.write_bytes(patch)
+        self.cli(*resume)
+        self.cli("restore", self.task, self.root / "check")
+        for alias, repo in (("app", self.app), ("sdk", self.sdk)):
+            self.assertEqual((repo / "source").read_text(), "base")
+            self.assertEqual(self.git(repo, "show", ":source"), "base")
+            self.assertEqual((self.root / "check" / alias / "source").read_text(), alias + " fix")
+
+    def test_shelve_crlf_index_and_work_with_changed_index_guard(self):
+        self.git(self.app, "config", "core.autocrlf", "true")
+        path = self.app / "source"
+        path.write_bytes(b"one\r\ntwo\r\nthree\r\n")
+        self.git(self.app, "commit", "-qam", "normalized")
+        path.write_bytes(b"repair\r\ntwo\r\nthree\r\n")
+        self.git(self.app, "add", "source")
+        path.write_bytes(b"repair\r\ntwo\r\nlocal\r\n")
+        self.cli("add", self.task, "app", self.app, "source")
+        keys = self.shelf_keys("repair")
+        args = ("shelve", self.task, "--take", *keys, "--exclusive")
+        self.git(self.app, "add", "source")
+        self.cli(*args, fail=True)
+        self.assertEqual(self.git(self.app, "show", ":source"), "repair\ntwo\nlocal\n")
+        path.write_bytes(b"repair\r\ntwo\r\nthree\r\n")
+        self.git(self.app, "add", "source")
+        path.write_bytes(b"repair\r\ntwo\r\nlocal\r\n")
+        self.cli(*args)
+        self.assertEqual(path.read_bytes(), b"one\r\ntwo\r\nlocal\r\n")
+        self.assertEqual(self.git(self.app, "show", ":source"), "one\ntwo\nthree\n")
+        self.cli("restore", self.task, self.root / "check")
+        self.assertEqual((self.root / "check/app/source").read_bytes(), b"repair\r\ntwo\r\nlocal\r\n")
+
+    def test_shelve_replay_failure_in_dependency_prevents_cleanup(self):
+        # A committed symlink cannot be exported, even without registering that file.
+        oid = self.git(self.sdk, "rev-parse", "HEAD:other").strip()
+        self.git(self.sdk, "update-index", "--add", "--cacheinfo", "120000", oid, "link")
+        self.git(self.sdk, "commit", "-qm", "unsupported")
+        src = self.app / "source"
+        src.write_text("fix")
+        self.git(self.app, "add", "source")
+        self.cli("add", self.task, "app", self.app, "source")
+        self.cli("add", self.task, "sdk", self.sdk)
+        self.cli("shelve", self.task, "--exclusive", "--take", *self.shelf_keys("fix"), fail=True)
+        self.assertEqual(src.read_text(), "fix")
+        self.assertEqual(self.git(self.app, "show", ":source"), "fix")
+        self.assertIn("draft", self.cli("show", self.task))
+        self.assertFalse(list((self.home / self.task).rglob("*.patch")))
+
+    def test_shelve_new_binary_preserves_unregistered_files(self):
+        for name in ("staged.bin", "new.bin", "private"):
+            (self.app / name).write_bytes(b"\x00" + name.encode())
+        self.git(self.app, "add", "staged.bin")
+        self.cli("add", self.task, "app", self.app, "staged.bin", "new.bin")
+        self.cli("shelve", self.task, "--take", *self.shelf_keys("staged.bin", "new.bin"), "--exclusive")
+        self.assertEqual((self.app / "private").read_bytes(), b"\x00private")
+        self.assertEqual(self.git(self.app, "ls-files", "--", "staged.bin"), "")
+        self.cli("restore", self.task, self.root / "check")
+        for name in ("staged.bin", "new.bin"):
+            self.assertFalse((self.app / name).exists())
+            self.assertEqual((self.root / "check/app" / name).read_bytes(), b"\x00" + name.encode())
+
+    def test_shelve_blocks_unmerged_entries_and_does_not_rewrite_the_index(self):
+        self.git(self.app, "checkout", "-qb", "first")
+        (self.app / "other").write_text("first")
+        self.git(self.app, "commit", "-qam", "first")
+        self.git(self.app, "checkout", "-qb", "second", "HEAD^")
+        (self.app / "other").write_text("second")
+        self.git(self.app, "commit", "-qam", "second")
+        conflict = subprocess.run(["git", "-c", "user.name=Test", "-c", "user.email=t@example.org",
+                                   "merge", "first"], cwd=self.app, env=self.env, capture_output=True)
+        self.assertNotEqual(conflict.returncode, 0)
+        unmerged = self.git(self.app, "ls-files", "-u")
+        self.assertTrue(unmerged)
+        (self.app / "source").write_text("repair")
+        self.cli("add", self.task, "app", self.app, "source")
+        self.cli("shelve", self.task, fail=True)
+        self.assertEqual(self.git(self.app, "ls-files", "-u"), unmerged)
+        self.assertEqual((self.app / "source").read_text(), "repair")
+
+    def test_shelve_retains_other_layers_across_insertions_and_deletions(self):
+        src = self.app / "source"
+        src.write_bytes(b"one\ntwo\nthree\nfour\nfive\n")
+        self.git(self.app, "commit", "-qam", "lines")
+        src.write_bytes(b"one\ntwo\ninserted\nthree\nfour\nfive\n")
+        self.git(self.app, "add", "source")
+        original = b"one\ntwo\ninserted\nthree\nfour\n"
+        src.write_bytes(original)
+        self.cli("add", self.task, "app", self.app, "source")
+        keys = self.shelf_keys("inserted", "five")
+        self.cli("shelve", self.task, "--take", *keys, "--exclusive")
+        self.assertEqual(self.git(self.app, "status", "--porcelain"), "")
+        self.cli("restore", self.task, self.root / "out")
+        self.assertEqual((self.root / "out/app/source").read_bytes(), original)
+
     def test_exit_after_first_repository_write_is_recoverable(self):
         self.edit(self.task, "app", self.app)
         self.edit(self.task, "sdk", self.sdk)

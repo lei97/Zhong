@@ -220,7 +220,7 @@ HELD = {"applying", "active", "releasing"}
 
 def available(task, root):
     for other in tasks():
-        if other["id"] != task["id"] and other["phase"] in HELD:
+        if other["id"] != task["id"] and (other["phase"] in HELD or other["phase"] == "shelving"):
             for repo in other["repos"].values():
                 require(Path(repo["root"]) != root, f"Repository held by {other['id']}: {root}")
 
@@ -923,10 +923,15 @@ def arguments():
     listing.add_argument("--path", type=lambda p: Path(p).resolve())
     listing.add_argument("--needs")
     commands.add_parser("combine").add_argument("ids", nargs="+")
-    for name in ("show", "revise", "add", "save", "restore", "preview", "apply", "release", "record", "detach"):
+    for name in ("show", "shelve", "revise", "add", "save", "restore", "preview", "apply", "release", "record", "detach"):
         sub = commands.add_parser(name)
         sub.add_argument("id")
-        if name == "show":
+        if name == "shelve":
+            selection = sub.add_mutually_exclusive_group()
+            selection.add_argument("--take", nargs="+", metavar="KEY")
+            selection.add_argument("--continue", dest="resume", action="store_true")
+            sub.add_argument("--exclusive", action="store_true")
+        elif name == "show":
             sub.add_argument("--history", action="store_true")
         elif name == "add":
             sub.add_argument("alias")
@@ -994,6 +999,11 @@ def main():
                 add(task, args)
             elif cmd == "save":
                 save(task, args)
+            elif cmd == "shelve":
+                # Share the running CLI's store and lock with the optional helper.
+                sys.modules.setdefault("checkpoint", sys.modules[__name__])
+                from shelving import shelve
+                shelve(task, args)
             elif cmd == "restore":
                 store_lock(lock, False)
                 target = restore(task, args.destination)
@@ -1005,9 +1015,10 @@ def main():
             elif cmd == "record":
                 record(task, args)
             elif cmd == "detach":
-                require(task["phase"] in HELD, "No held paths")
+                require(task["phase"] in HELD or task["phase"] == "shelving", "No held paths")
+                journal = task.pop("journal", {"phase": task["phase"]})
                 task["phase"] = "saved"
-                task.setdefault("detached", []).append(dict(reason=args.reason, journal=task.pop("journal")))
+                task.setdefault("detached", []).append(dict(reason=args.reason, journal=journal))
                 persist(task)
             else:
                 original(task, args)

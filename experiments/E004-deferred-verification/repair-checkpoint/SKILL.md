@@ -1,6 +1,6 @@
 ---
 name: repair-checkpoint
-description: Use when overlapping repairs need isolated patches or a specific candidate needs deferred verification (并行修复、独立补丁、延迟验证).
+description: Use for isolated repairs, explicit shelving or deferred verification (并行修复、搁置修复、延迟验证).
 ---
 
 # Repair checkpoint
@@ -15,6 +15,10 @@ Use the [CLI](scripts/checkpoint.py) via Python 3.10+ and Git. Sessions share a 
 - `add ID alias ROOT [files...]` returns the draft directory for those relative paths. Edit only draft files. Group paths per repository. Omit files to pin a committed dependency. For a different branch or busy checkout append `--ref maint/1` on first registration to read Git objects only. No checkout or worktree.
 - `save ID` freezes content. Existing files keep their registered permissions even if an editor replaces a draft. For intentional POSIX changes use `--mode app/path=0755` per file. Review mode changes with `show ID` even when Git emits no patch. Review each nonempty `alias/repair.patch` under the printed directory. Keep `inputs.patch` private.
 - Add only needed `--check`, `--expect`, `--needs` or `--notes` to `save`. For built components repeat `--runtime NAME` or pin `--runtime NAME=ID`.
+
+## Shelve only on explicit request
+
+Skip isolated repairs. For edits already in place, use fresh `new` and `add` across all affected repos, including needed local inputs. Leave drafts untouched. Preview with `shelve ID`. Confirm each index/work change from task evidence or ask. Stop on mixed ownership. With exclusive access run `shelve ID --exclusive --take KEY ...` once across repos. Check `show ID`. On interruption preserve new edits and inspect both layers before `shelve ID --exclusive --continue`.
 
 ## Verify one candidate
 
