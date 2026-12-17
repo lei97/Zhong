@@ -977,6 +977,9 @@ def arguments():
 def main():
     args = arguments()
     cmd = args.command
+    if cmd == "shelve":
+        # Keep the host's edit evidence out of Git subprocesses.
+        args.edits = os.environ.pop("REPAIR_CHECKPOINT_EDITS", "")
     require(not any(key in os.environ for key in ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE")),
             "Unset Git directory overrides")
     outside_repos(HOME)

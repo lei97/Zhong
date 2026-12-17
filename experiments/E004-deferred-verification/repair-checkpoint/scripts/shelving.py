@@ -1,6 +1,7 @@
 """Explicit, post-edit shelving. Loaded only by checkpoint.py shelve."""
 import base64
 from difflib import SequenceMatcher
+import json
 import os
 from pathlib import Path
 import subprocess
@@ -106,7 +107,23 @@ def shelf_root(task, repo):
     return root
 
 
-def prepare_shelf(task, pending, output=None):
+def host_edits(task, raw):
+    """Only the host supplies edit history. A preview key just selects a delta."""
+    def unique(pairs):
+        obj = dict(pairs)
+        require(len(obj) == len(pairs), "Ambiguous host edit evidence")
+        return obj
+
+    require(raw, "Missing host edit evidence. Leave the checkout intact.")
+    record = json.loads(raw, object_pairs_hook=unique)
+    require(isinstance(record, dict) and record.keys() == {"id", "files"}
+            and record["id"] == task["id"] and isinstance(record["files"], dict)
+            and record["files"], "Expected host edits for this registration")
+    task["shelf_edits"] = digest(json.dumps(record, sort_keys=True).encode())
+    return record["files"]
+
+
+def prepare_shelf(task, pending, output=None, edits=None):
     folder = HOME / task["id"]
     pairs = {}
     require(task["phase"] == "draft" and not task.get("parents"), "Use a fresh post-edit registration")
@@ -125,12 +142,26 @@ def prepare_shelf(task, pending, output=None):
             require(entry == item["index"] and work == baseline == read_file(draft),
                     f"Changed input or independent draft: {path}")
             index = shelf_index(root, name)
-            key = (task["id"], path, repo["head"], entry, fingerprint(work))
+            after = fingerprint(work)
+            key = (task["id"], path, repo["head"], entry, after)
             remaining, clean[name] = select_changes(key, origin[name], index, work, pending)
+            if pending is None:
+                continue
             original[name] = work
+            layers = {}
             if index != remaining:
                 staged[name], retained[name] = index, remaining
-            repo["files"][name] = dict(index=entry, before=fingerprint(clean[name]), after=fingerprint(work))
+                signature = fingerprint(remaining)
+                repo.setdefault("staging", {})[name] = signature
+                layers["index"] = [signature, fingerprint(index)]
+            before = after
+            if clean[name] != work:
+                before = fingerprint(clean[name])
+                layers["work"] = [before, after]
+            if layers:
+                require(edits.pop(path, None) == layers,
+                        f"Selection differs from host edits: {path}. Preserve the checkout.")
+            repo["files"][name] = dict(index=entry, before=before, after=after)
         if pending is None:
             continue
         freeze(output, alias, repo, origin, clean, original)
@@ -140,9 +171,9 @@ def prepare_shelf(task, pending, output=None):
             require(replay(retained, patch, staged) == staged, "Cannot replay staging changes")
             (output / alias / "staged.patch").write_bytes(patch)
             repo["patches"]["staged.patch"] = digest(patch)
-            repo["staging"] = {n: fingerprint(v) for n, v in retained.items()}
     require(not pending, "Unknown or stale selection")
     if pending is not None:
+        require(not edits, "Selection omits recorded edits")
         require(any("repair.patch" in r["patches"] for r in task["repos"].values()),
                 "No recoverable repair selected")
         task.update(phase="shelving", results=[])
@@ -192,6 +223,8 @@ def shelve(task, args):
         print(task["id"], "already isolated")
         return
     if not args.take and not args.resume:
+        if not args.edits:
+            print("Preview only. Cleanup requires independent host edit evidence.")
         prepare_shelf(task, None)
         return
     require(args.exclusive, "Confirm exclusive access before cleanup")
@@ -199,10 +232,11 @@ def shelve(task, args):
         proof = task
         if args.resume:
             require(task["phase"] == "shelving", "No interrupted shelf")
+            require(task.get("shelf_edits"), "Unverified legacy shelf. Restore or detach instead.")
             pairs = {alias: images(task, alias) for alias in task["repos"]}
         else:
             require(len(set(args.take)) == len(args.take), "Duplicate selection")
-            pairs = prepare_shelf(task, set(args.take), Path(scratch))
+            pairs = prepare_shelf(task, set(args.take), Path(scratch), host_edits(task, args.edits))
             proof = dict(task, id=Path(scratch).name)
         # Exercise the actual export path before touching any original.
         restore(proof, Path(tmp) / "verify")
@@ -235,7 +269,7 @@ def shelve(task, args):
         repo.pop("staging", None)
     task["phase"] = "saved"
     persist(task)
-    print(task["id"], "shelved")
+    print(task["id"], "shelved. Verified host edits, export and remaining index/worktree for registered paths.")
     for alias, repo in task["repos"].items():
         for name, item in repo["files"].items():
             path = safe_path(HOME / task["id"] / "draft", alias + "/" + name)

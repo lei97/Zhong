@@ -5,7 +5,7 @@ description: Use when the user pauses or resumes a conversation (挂起、保存
 
 # Session pause
 
-**Pause.** Leave a brief handoff from the conversation alone. Include the next action, relevant decisions, constraints and uncertainties. Use existing IDs. Save context only. Skip investigation, files, Git, patches, builds and tests.
+**Pause.** Leave a brief handoff from the conversation alone. Quote the stated next action, expectation and constraints. Keep known decisions, uncertainties and IDs. Add no steps. Skip investigation, files, Git, patches, builds and tests.
 
 Use a private thread note if available. A retained reply alone counts as saved. Only if neither is confirmed, give a copyable handoff and explain the limitation.
 
