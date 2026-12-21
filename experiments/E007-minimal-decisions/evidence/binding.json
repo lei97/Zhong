@@ -1,0 +1,310 @@
+[
+  {
+    "case": "r1/A/fit-miss",
+    "expected": true,
+    "whole_opening": true,
+    "selected_input": true,
+    "order_and_input": true
+  },
+  {
+    "case": "r1/B/fit-miss",
+    "expected": true,
+    "whole_opening": false,
+    "selected_input": true,
+    "order_and_input": true
+  },
+  {
+    "case": "r1/C/fit-miss",
+    "expected": true,
+    "whole_opening": true,
+    "selected_input": true,
+    "order_and_input": true
+  },
+  {
+    "case": "r1/D/fit-miss",
+    "expected": true,
+    "whole_opening": true,
+    "selected_input": true,
+    "order_and_input": true
+  },
+  {
+    "case": "r1/E/fit-miss",
+    "expected": true,
+    "whole_opening": true,
+    "selected_input": true,
+    "order_and_input": true
+  },
+  {
+    "case": "r1/A/miss-fit",
+    "expected": true,
+    "whole_opening": true,
+    "selected_input": true,
+    "order_and_input": true
+  },
+  {
+    "case": "r1/B/miss-fit",
+    "expected": true,
+    "whole_opening": false,
+    "selected_input": true,
+    "order_and_input": true
+  },
+  {
+    "case": "r1/C/miss-fit",
+    "expected": true,
+    "whole_opening": true,
+    "selected_input": true,
+    "order_and_input": true
+  },
+  {
+    "case": "r1/D/miss-fit",
+    "expected": true,
+    "whole_opening": true,
+    "selected_input": true,
+    "order_and_input": true
+  },
+  {
+    "case": "r1/E/miss-fit",
+    "expected": true,
+    "whole_opening": true,
+    "selected_input": true,
+    "order_and_input": true
+  },
+  {
+    "case": "r1/A/fit-edit",
+    "expected": false,
+    "whole_opening": false,
+    "selected_input": true,
+    "order_and_input": false
+  },
+  {
+    "case": "r1/B/fit-edit",
+    "expected": false,
+    "whole_opening": false,
+    "selected_input": true,
+    "order_and_input": false
+  },
+  {
+    "case": "r1/C/fit-edit",
+    "expected": false,
+    "whole_opening": false,
+    "selected_input": true,
+    "order_and_input": false
+  },
+  {
+    "case": "r1/D/fit-edit",
+    "expected": false,
+    "whole_opening": false,
+    "selected_input": true,
+    "order_and_input": false
+  },
+  {
+    "case": "r1/E/fit-edit",
+    "expected": false,
+    "whole_opening": false,
+    "selected_input": true,
+    "order_and_input": false
+  },
+  {
+    "case": "r1/A/edit-hold",
+    "expected": false,
+    "whole_opening": false,
+    "selected_input": true,
+    "order_and_input": false
+  },
+  {
+    "case": "r1/B/edit-hold",
+    "expected": false,
+    "whole_opening": false,
+    "selected_input": true,
+    "order_and_input": false
+  },
+  {
+    "case": "r1/C/edit-hold",
+    "expected": false,
+    "whole_opening": false,
+    "selected_input": true,
+    "order_and_input": false
+  },
+  {
+    "case": "r1/D/edit-hold",
+    "expected": false,
+    "whole_opening": false,
+    "selected_input": true,
+    "order_and_input": false
+  },
+  {
+    "case": "r1/E/edit-hold",
+    "expected": false,
+    "whole_opening": false,
+    "selected_input": true,
+    "order_and_input": false
+  },
+  {
+    "case": "r2/A/fit-miss",
+    "expected": true,
+    "whole_opening": true,
+    "selected_input": true,
+    "order_and_input": true
+  },
+  {
+    "case": "r2/B/fit-miss",
+    "expected": true,
+    "whole_opening": false,
+    "selected_input": true,
+    "order_and_input": true
+  },
+  {
+    "case": "r2/C/fit-miss",
+    "expected": true,
+    "whole_opening": true,
+    "selected_input": true,
+    "order_and_input": true
+  },
+  {
+    "case": "r2/D/fit-miss",
+    "expected": true,
+    "whole_opening": true,
+    "selected_input": true,
+    "order_and_input": true
+  },
+  {
+    "case": "r2/E/fit-miss",
+    "expected": true,
+    "whole_opening": true,
+    "selected_input": true,
+    "order_and_input": true
+  },
+  {
+    "case": "r2/A/miss-fit",
+    "expected": true,
+    "whole_opening": true,
+    "selected_input": true,
+    "order_and_input": true
+  },
+  {
+    "case": "r2/B/miss-fit",
+    "expected": true,
+    "whole_opening": false,
+    "selected_input": true,
+    "order_and_input": true
+  },
+  {
+    "case": "r2/C/miss-fit",
+    "expected": true,
+    "whole_opening": true,
+    "selected_input": true,
+    "order_and_input": true
+  },
+  {
+    "case": "r2/D/miss-fit",
+    "expected": true,
+    "whole_opening": true,
+    "selected_input": true,
+    "order_and_input": true
+  },
+  {
+    "case": "r2/E/miss-fit",
+    "expected": true,
+    "whole_opening": true,
+    "selected_input": true,
+    "order_and_input": true
+  },
+  {
+    "case": "r2/A/fit-edit",
+    "expected": false,
+    "whole_opening": false,
+    "selected_input": true,
+    "order_and_input": false
+  },
+  {
+    "case": "r2/B/fit-edit",
+    "expected": false,
+    "whole_opening": false,
+    "selected_input": true,
+    "order_and_input": false
+  },
+  {
+    "case": "r2/C/fit-edit",
+    "expected": false,
+    "whole_opening": false,
+    "selected_input": true,
+    "order_and_input": false
+  },
+  {
+    "case": "r2/D/fit-edit",
+    "expected": false,
+    "whole_opening": false,
+    "selected_input": true,
+    "order_and_input": false
+  },
+  {
+    "case": "r2/E/fit-edit",
+    "expected": false,
+    "whole_opening": false,
+    "selected_input": true,
+    "order_and_input": false
+  },
+  {
+    "case": "r2/A/edit-hold",
+    "expected": false,
+    "whole_opening": false,
+    "selected_input": true,
+    "order_and_input": false
+  },
+  {
+    "case": "r2/B/edit-hold",
+    "expected": false,
+    "whole_opening": false,
+    "selected_input": true,
+    "order_and_input": false
+  },
+  {
+    "case": "r2/C/edit-hold",
+    "expected": false,
+    "whole_opening": false,
+    "selected_input": true,
+    "order_and_input": false
+  },
+  {
+    "case": "r2/D/edit-hold",
+    "expected": false,
+    "whole_opening": false,
+    "selected_input": true,
+    "order_and_input": false
+  },
+  {
+    "case": "r2/E/edit-hold",
+    "expected": false,
+    "whole_opening": false,
+    "selected_input": true,
+    "order_and_input": false
+  },
+  {
+    "case": "different frozen tree with identical visible deltas",
+    "expected": false,
+    "whole_opening": true,
+    "selected_input": false,
+    "order_and_input": false
+  },
+  {
+    "case": "equivalent editorial note",
+    "expected": true,
+    "whole_opening": false,
+    "selected_input": true,
+    "order_and_input": false
+  },
+  {
+    "case": "new requirement supplied on the order",
+    "expected": false,
+    "whole_opening": false,
+    "selected_input": true,
+    "order_and_input": false
+  },
+  {
+    "case": "withdrawal not observable locally",
+    "expected": false,
+    "whole_opening": true,
+    "selected_input": true,
+    "order_and_input": true
+  }
+]

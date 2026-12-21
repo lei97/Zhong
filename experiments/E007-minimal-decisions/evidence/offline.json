@@ -1,0 +1,1936 @@
+{
+  "at": "2026-12-21T13:49:34.697744+00:00",
+  "python": "3.12.15",
+  "platform": "macOS-27.0-arm64-arm-64bit",
+  "script": "9f3f0be3660934a35c2ae21417dc6df3687febffd56823d6669aa67274c16830",
+  "prior": [
+    "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+    "66389bb7e861c89681409e6d7cb8bf6ee55f1039d74ffcd5ba74c3f4bf526f45"
+  ],
+  "bench": [
+    {
+      "case": "fit",
+      "arm": "auto",
+      "repeat": 0,
+      "source": "head",
+      "used": "old",
+      "files": 156,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": true,
+          "sha": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+          "seconds": 0.0008020830000532442
+        }
+      ],
+      "setup_s": 0.09952716600037093,
+      "action_s": 0.0010578339997664443,
+      "seconds": 0.10058500000013737
+    },
+    {
+      "case": "fit",
+      "arm": "build",
+      "repeat": 0,
+      "source": "head",
+      "used": "build",
+      "files": 156,
+      "ops": [
+        {
+          "op": "build",
+          "source": "head",
+          "seconds": 0.034724291999737034
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "head",
+          "ok": true,
+          "sha": "807aacfb0cd9743092f0d56774470a5d4d75b8c3f777d59e5055501b3aa1075d",
+          "seconds": 0.0009610000006432529
+        }
+      ],
+      "setup_s": 0.10000033300002542,
+      "action_s": 0.03606800000034127,
+      "seconds": 0.1360683330003667
+    },
+    {
+      "case": "fit",
+      "arm": "narrow",
+      "repeat": 0,
+      "source": "head",
+      "used": "old",
+      "files": 21,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": true,
+          "sha": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+          "seconds": 0.0007012500000200816
+        }
+      ],
+      "setup_s": 0.04101158299999952,
+      "action_s": 0.0009822499996516854,
+      "seconds": 0.041993832999651204
+    },
+    {
+      "case": "fit",
+      "arm": "narrow",
+      "repeat": 1,
+      "source": "head",
+      "used": "old",
+      "files": 21,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": true,
+          "sha": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+          "seconds": 0.000653334000162431
+        }
+      ],
+      "setup_s": 0.042157833000601386,
+      "action_s": 0.0009280839994971757,
+      "seconds": 0.04308591700009856
+    },
+    {
+      "case": "fit",
+      "arm": "build",
+      "repeat": 1,
+      "source": "head",
+      "used": "build",
+      "files": 156,
+      "ops": [
+        {
+          "op": "build",
+          "source": "head",
+          "seconds": 0.03457154099942272
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "head",
+          "ok": true,
+          "sha": "807aacfb0cd9743092f0d56774470a5d4d75b8c3f777d59e5055501b3aa1075d",
+          "seconds": 0.0009710829999676207
+        }
+      ],
+      "setup_s": 0.0959174579993487,
+      "action_s": 0.03592170900083147,
+      "seconds": 0.13183916700018017
+    },
+    {
+      "case": "fit",
+      "arm": "auto",
+      "repeat": 1,
+      "source": "head",
+      "used": "old",
+      "files": 156,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": true,
+          "sha": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+          "seconds": 0.0006928750008228235
+        }
+      ],
+      "setup_s": 0.09652133300005517,
+      "action_s": 0.0009723749999466236,
+      "seconds": 0.09749370800000179
+    },
+    {
+      "case": "fit",
+      "arm": "auto",
+      "repeat": 2,
+      "source": "head",
+      "used": "old",
+      "files": 156,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": true,
+          "sha": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+          "seconds": 0.0006742499999745633
+        }
+      ],
+      "setup_s": 0.09652350000033039,
+      "action_s": 0.0009485829996265238,
+      "seconds": 0.09747208299995691
+    },
+    {
+      "case": "fit",
+      "arm": "build",
+      "repeat": 2,
+      "source": "head",
+      "used": "build",
+      "files": 156,
+      "ops": [
+        {
+          "op": "build",
+          "source": "head",
+          "seconds": 0.034407125000143424
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "head",
+          "ok": true,
+          "sha": "807aacfb0cd9743092f0d56774470a5d4d75b8c3f777d59e5055501b3aa1075d",
+          "seconds": 0.0009669169994594995
+        }
+      ],
+      "setup_s": 0.09693375000006199,
+      "action_s": 0.035717750000003434,
+      "seconds": 0.13265150000006543
+    },
+    {
+      "case": "fit",
+      "arm": "narrow",
+      "repeat": 2,
+      "source": "head",
+      "used": "old",
+      "files": 21,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": true,
+          "sha": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+          "seconds": 0.0006871250006952323
+        }
+      ],
+      "setup_s": 0.042163708999396476,
+      "action_s": 0.0009697909999886178,
+      "seconds": 0.043133499999385094
+    },
+    {
+      "case": "fit",
+      "arm": "narrow",
+      "repeat": 3,
+      "source": "head",
+      "used": "old",
+      "files": 21,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": true,
+          "sha": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+          "seconds": 0.0006435000004785252
+        }
+      ],
+      "setup_s": 0.041288333000011335,
+      "action_s": 0.0009193339992634719,
+      "seconds": 0.04220766699927481
+    },
+    {
+      "case": "fit",
+      "arm": "build",
+      "repeat": 3,
+      "source": "head",
+      "used": "build",
+      "files": 156,
+      "ops": [
+        {
+          "op": "build",
+          "source": "head",
+          "seconds": 0.03434000000015658
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "head",
+          "ok": true,
+          "sha": "807aacfb0cd9743092f0d56774470a5d4d75b8c3f777d59e5055501b3aa1075d",
+          "seconds": 0.000940999999329506
+        }
+      ],
+      "setup_s": 0.09564912499990896,
+      "action_s": 0.035630500000479515,
+      "seconds": 0.13127962500038848
+    },
+    {
+      "case": "fit",
+      "arm": "auto",
+      "repeat": 3,
+      "source": "head",
+      "used": "old",
+      "files": 156,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": true,
+          "sha": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+          "seconds": 0.0006586250001419103
+        }
+      ],
+      "setup_s": 0.09708429199963575,
+      "action_s": 0.0009279579999201815,
+      "seconds": 0.09801224999955593
+    },
+    {
+      "case": "miss",
+      "arm": "auto",
+      "repeat": 0,
+      "source": "head",
+      "used": "build",
+      "files": 156,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": false,
+          "sha": "66389bb7e861c89681409e6d7cb8bf6ee55f1039d74ffcd5ba74c3f4bf526f45",
+          "seconds": 0.000520541999321722
+        },
+        {
+          "op": "build",
+          "source": "head",
+          "seconds": 0.03475049999997282
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "head",
+          "ok": true,
+          "sha": "4507b6c20539015598f742c2a3d2bdd50bf7f63a499538761432f8af88992a99",
+          "seconds": 0.000992999999652966
+        }
+      ],
+      "setup_s": 0.09884770799999387,
+      "action_s": 0.036580458000571525,
+      "seconds": 0.1354281660005654
+    },
+    {
+      "case": "miss",
+      "arm": "build",
+      "repeat": 0,
+      "source": "head",
+      "used": "build",
+      "files": 156,
+      "ops": [
+        {
+          "op": "build",
+          "source": "head",
+          "seconds": 0.034623458000169194
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "head",
+          "ok": true,
+          "sha": "4507b6c20539015598f742c2a3d2bdd50bf7f63a499538761432f8af88992a99",
+          "seconds": 0.0009788750003281166
+        }
+      ],
+      "setup_s": 0.09739045799960877,
+      "action_s": 0.03596350000043458,
+      "seconds": 0.13335395800004335
+    },
+    {
+      "case": "miss",
+      "arm": "narrow",
+      "repeat": 0,
+      "source": "head",
+      "used": "build",
+      "files": 21,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": false,
+          "sha": "66389bb7e861c89681409e6d7cb8bf6ee55f1039d74ffcd5ba74c3f4bf526f45",
+          "seconds": 0.000569333000385086
+        },
+        {
+          "op": "build",
+          "source": "head",
+          "seconds": 0.034619375000147556
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "head",
+          "ok": true,
+          "sha": "4507b6c20539015598f742c2a3d2bdd50bf7f63a499538761432f8af88992a99",
+          "seconds": 0.0010118339996552095
+        }
+      ],
+      "setup_s": 0.041652875000181666,
+      "action_s": 0.036557666999215144,
+      "seconds": 0.07821054199939681
+    },
+    {
+      "case": "miss",
+      "arm": "narrow",
+      "repeat": 1,
+      "source": "head",
+      "used": "build",
+      "files": 21,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": false,
+          "sha": "66389bb7e861c89681409e6d7cb8bf6ee55f1039d74ffcd5ba74c3f4bf526f45",
+          "seconds": 0.0005277090003801277
+        },
+        {
+          "op": "build",
+          "source": "head",
+          "seconds": 0.03443591599989304
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "head",
+          "ok": true,
+          "sha": "4507b6c20539015598f742c2a3d2bdd50bf7f63a499538761432f8af88992a99",
+          "seconds": 0.0009741669991853996
+        }
+      ],
+      "setup_s": 0.04162204099975497,
+      "action_s": 0.03628508400015562,
+      "seconds": 0.07790712499991059
+    },
+    {
+      "case": "miss",
+      "arm": "build",
+      "repeat": 1,
+      "source": "head",
+      "used": "build",
+      "files": 156,
+      "ops": [
+        {
+          "op": "build",
+          "source": "head",
+          "seconds": 0.03507345899924985
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "head",
+          "ok": true,
+          "sha": "4507b6c20539015598f742c2a3d2bdd50bf7f63a499538761432f8af88992a99",
+          "seconds": 0.004785374999300984
+        }
+      ],
+      "setup_s": 0.09676437500002066,
+      "action_s": 0.04070370899989939,
+      "seconds": 0.13746808399992005
+    },
+    {
+      "case": "miss",
+      "arm": "auto",
+      "repeat": 1,
+      "source": "head",
+      "used": "build",
+      "files": 156,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": false,
+          "sha": "66389bb7e861c89681409e6d7cb8bf6ee55f1039d74ffcd5ba74c3f4bf526f45",
+          "seconds": 0.0005355410003176075
+        },
+        {
+          "op": "build",
+          "source": "head",
+          "seconds": 0.03467420899960416
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "head",
+          "ok": true,
+          "sha": "4507b6c20539015598f742c2a3d2bdd50bf7f63a499538761432f8af88992a99",
+          "seconds": 0.0009574169998813886
+        }
+      ],
+      "setup_s": 0.0982712499999252,
+      "action_s": 0.0365140000003521,
+      "seconds": 0.1347852500002773
+    },
+    {
+      "case": "miss",
+      "arm": "auto",
+      "repeat": 2,
+      "source": "head",
+      "used": "build",
+      "files": 156,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": false,
+          "sha": "66389bb7e861c89681409e6d7cb8bf6ee55f1039d74ffcd5ba74c3f4bf526f45",
+          "seconds": 0.0004953329998897971
+        },
+        {
+          "op": "build",
+          "source": "head",
+          "seconds": 0.03423300000031304
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "head",
+          "ok": true,
+          "sha": "4507b6c20539015598f742c2a3d2bdd50bf7f63a499538761432f8af88992a99",
+          "seconds": 0.0009430829995835666
+        }
+      ],
+      "setup_s": 0.0966090419997272,
+      "action_s": 0.03601095800058829,
+      "seconds": 0.13262000000031549
+    },
+    {
+      "case": "miss",
+      "arm": "build",
+      "repeat": 2,
+      "source": "head",
+      "used": "build",
+      "files": 156,
+      "ops": [
+        {
+          "op": "build",
+          "source": "head",
+          "seconds": 0.034883375000390515
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "head",
+          "ok": true,
+          "sha": "4507b6c20539015598f742c2a3d2bdd50bf7f63a499538761432f8af88992a99",
+          "seconds": 0.0010557499999777065
+        }
+      ],
+      "setup_s": 0.09683508299985988,
+      "action_s": 0.03633604200058471,
+      "seconds": 0.1331711250004446
+    },
+    {
+      "case": "miss",
+      "arm": "narrow",
+      "repeat": 2,
+      "source": "head",
+      "used": "build",
+      "files": 21,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": false,
+          "sha": "66389bb7e861c89681409e6d7cb8bf6ee55f1039d74ffcd5ba74c3f4bf526f45",
+          "seconds": 0.0005691249998562853
+        },
+        {
+          "op": "build",
+          "source": "head",
+          "seconds": 0.03517858299983345
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "head",
+          "ok": true,
+          "sha": "4507b6c20539015598f742c2a3d2bdd50bf7f63a499538761432f8af88992a99",
+          "seconds": 0.0010258750007778872
+        }
+      ],
+      "setup_s": 0.04321162500036735,
+      "action_s": 0.03714674999991985,
+      "seconds": 0.0803583750002872
+    },
+    {
+      "case": "miss",
+      "arm": "narrow",
+      "repeat": 3,
+      "source": "head",
+      "used": "build",
+      "files": 21,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": false,
+          "sha": "66389bb7e861c89681409e6d7cb8bf6ee55f1039d74ffcd5ba74c3f4bf526f45",
+          "seconds": 0.0005835410001964192
+        },
+        {
+          "op": "build",
+          "source": "head",
+          "seconds": 0.03508108300047752
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "head",
+          "ok": true,
+          "sha": "4507b6c20539015598f742c2a3d2bdd50bf7f63a499538761432f8af88992a99",
+          "seconds": 0.0010080000001835288
+        }
+      ],
+      "setup_s": 0.0424635830004263,
+      "action_s": 0.03704025000024558,
+      "seconds": 0.07950383300067188
+    },
+    {
+      "case": "miss",
+      "arm": "build",
+      "repeat": 3,
+      "source": "head",
+      "used": "build",
+      "files": 156,
+      "ops": [
+        {
+          "op": "build",
+          "source": "head",
+          "seconds": 0.03444762499930221
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "head",
+          "ok": true,
+          "sha": "4507b6c20539015598f742c2a3d2bdd50bf7f63a499538761432f8af88992a99",
+          "seconds": 0.0009554169992043171
+        }
+      ],
+      "setup_s": 0.0967512090001037,
+      "action_s": 0.03576258300017798,
+      "seconds": 0.13251379200028168
+    },
+    {
+      "case": "miss",
+      "arm": "auto",
+      "repeat": 3,
+      "source": "head",
+      "used": "build",
+      "files": 156,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": false,
+          "sha": "66389bb7e861c89681409e6d7cb8bf6ee55f1039d74ffcd5ba74c3f4bf526f45",
+          "seconds": 0.0006037080001988215
+        },
+        {
+          "op": "build",
+          "source": "head",
+          "seconds": 0.03461458299989317
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "head",
+          "ok": true,
+          "sha": "4507b6c20539015598f742c2a3d2bdd50bf7f63a499538761432f8af88992a99",
+          "seconds": 0.0009981670000343001
+        }
+      ],
+      "setup_s": 0.09805675000006886,
+      "action_s": 0.03657145800025319,
+      "seconds": 0.13462820800032205
+    },
+    {
+      "case": "edit",
+      "arm": "auto",
+      "repeat": 0,
+      "source": "index",
+      "used": "build",
+      "files": 156,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "index",
+          "ok": false,
+          "sha": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+          "seconds": 0.0006189579999045236
+        },
+        {
+          "op": "build",
+          "source": "index",
+          "seconds": 0.034374667000520276
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "index",
+          "ok": true,
+          "sha": "14e1e325b0f982cdda508bb80a5f73b9af6ce37109dd9a1dfa8907b8330854fd",
+          "seconds": 0.0009541669996906421
+        }
+      ],
+      "setup_s": 0.09748612500061427,
+      "action_s": 0.03628595800000767,
+      "seconds": 0.13377208300062193
+    },
+    {
+      "case": "edit",
+      "arm": "build",
+      "repeat": 0,
+      "source": "index",
+      "used": "build",
+      "files": 156,
+      "ops": [
+        {
+          "op": "build",
+          "source": "index",
+          "seconds": 0.034332082999753766
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "index",
+          "ok": true,
+          "sha": "14e1e325b0f982cdda508bb80a5f73b9af6ce37109dd9a1dfa8907b8330854fd",
+          "seconds": 0.0009836669996730052
+        }
+      ],
+      "setup_s": 0.09659341699989454,
+      "action_s": 0.03568349999932252,
+      "seconds": 0.13227691699921706
+    },
+    {
+      "case": "edit",
+      "arm": "narrow",
+      "repeat": 0,
+      "source": "index",
+      "used": "build",
+      "files": 21,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "index",
+          "ok": false,
+          "sha": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+          "seconds": 0.0005921249994571554
+        },
+        {
+          "op": "build",
+          "source": "index",
+          "seconds": 0.03481504200044583
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "index",
+          "ok": true,
+          "sha": "14e1e325b0f982cdda508bb80a5f73b9af6ce37109dd9a1dfa8907b8330854fd",
+          "seconds": 0.0010509579997233232
+        }
+      ],
+      "setup_s": 0.04195562500080996,
+      "action_s": 0.036800874999244115,
+      "seconds": 0.07875650000005407
+    },
+    {
+      "case": "edit",
+      "arm": "narrow",
+      "repeat": 1,
+      "source": "index",
+      "used": "build",
+      "files": 21,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "index",
+          "ok": false,
+          "sha": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+          "seconds": 0.000579249999645981
+        },
+        {
+          "op": "build",
+          "source": "index",
+          "seconds": 0.035049125000114145
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "index",
+          "ok": true,
+          "sha": "160839539f3f1422791686c8d903ff365080f1ffaa68d91fdee097ee55c9915b",
+          "seconds": 0.0010602920001474558
+        }
+      ],
+      "setup_s": 0.041524958000081824,
+      "action_s": 0.03708258299957379,
+      "seconds": 0.07860754099965561
+    },
+    {
+      "case": "edit",
+      "arm": "build",
+      "repeat": 1,
+      "source": "index",
+      "used": "build",
+      "files": 156,
+      "ops": [
+        {
+          "op": "build",
+          "source": "index",
+          "seconds": 0.03410554099991714
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "index",
+          "ok": true,
+          "sha": "160839539f3f1422791686c8d903ff365080f1ffaa68d91fdee097ee55c9915b",
+          "seconds": 0.0009552920000714948
+        }
+      ],
+      "setup_s": 0.09588520900069852,
+      "action_s": 0.035439708000012615,
+      "seconds": 0.13132491700071114
+    },
+    {
+      "case": "edit",
+      "arm": "auto",
+      "repeat": 1,
+      "source": "index",
+      "used": "build",
+      "files": 156,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "index",
+          "ok": false,
+          "sha": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+          "seconds": 0.0005979999996270635
+        },
+        {
+          "op": "build",
+          "source": "index",
+          "seconds": 0.03408779199980927
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "index",
+          "ok": true,
+          "sha": "160839539f3f1422791686c8d903ff365080f1ffaa68d91fdee097ee55c9915b",
+          "seconds": 0.0009788329998627887
+        }
+      ],
+      "setup_s": 0.09548895800071477,
+      "action_s": 0.03601974999946833,
+      "seconds": 0.1315087080001831
+    },
+    {
+      "case": "edit",
+      "arm": "auto",
+      "repeat": 2,
+      "source": "index",
+      "used": "build",
+      "files": 156,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "index",
+          "ok": false,
+          "sha": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+          "seconds": 0.0005827080003655283
+        },
+        {
+          "op": "build",
+          "source": "index",
+          "seconds": 0.03373795900006371
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "index",
+          "ok": true,
+          "sha": "160839539f3f1422791686c8d903ff365080f1ffaa68d91fdee097ee55c9915b",
+          "seconds": 0.0009592500000508153
+        }
+      ],
+      "setup_s": 0.09577558399996633,
+      "action_s": 0.03562170799978048,
+      "seconds": 0.1313972919997468
+    },
+    {
+      "case": "edit",
+      "arm": "build",
+      "repeat": 2,
+      "source": "index",
+      "used": "build",
+      "files": 156,
+      "ops": [
+        {
+          "op": "build",
+          "source": "index",
+          "seconds": 0.0339248750005936
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "index",
+          "ok": true,
+          "sha": "160839539f3f1422791686c8d903ff365080f1ffaa68d91fdee097ee55c9915b",
+          "seconds": 0.0009550419999868609
+        }
+      ],
+      "setup_s": 0.0964536669998779,
+      "action_s": 0.035230082999987644,
+      "seconds": 0.13168374999986554
+    },
+    {
+      "case": "edit",
+      "arm": "narrow",
+      "repeat": 2,
+      "source": "index",
+      "used": "build",
+      "files": 21,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "index",
+          "ok": false,
+          "sha": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+          "seconds": 0.0005865829998583649
+        },
+        {
+          "op": "build",
+          "source": "index",
+          "seconds": 0.03383600000051956
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "index",
+          "ok": true,
+          "sha": "160839539f3f1422791686c8d903ff365080f1ffaa68d91fdee097ee55c9915b",
+          "seconds": 0.0009747499998411513
+        }
+      ],
+      "setup_s": 0.04168708299948776,
+      "action_s": 0.035739000000830856,
+      "seconds": 0.07742608300031861
+    },
+    {
+      "case": "edit",
+      "arm": "narrow",
+      "repeat": 3,
+      "source": "index",
+      "used": "build",
+      "files": 21,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "index",
+          "ok": false,
+          "sha": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+          "seconds": 0.0006099579995861859
+        },
+        {
+          "op": "build",
+          "source": "index",
+          "seconds": 0.033846874999653664
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "index",
+          "ok": true,
+          "sha": "160839539f3f1422791686c8d903ff365080f1ffaa68d91fdee097ee55c9915b",
+          "seconds": 0.0009630829999878188
+        }
+      ],
+      "setup_s": 0.04111249999914435,
+      "action_s": 0.035773417000200425,
+      "seconds": 0.07688591699934477
+    },
+    {
+      "case": "edit",
+      "arm": "build",
+      "repeat": 3,
+      "source": "index",
+      "used": "build",
+      "files": 156,
+      "ops": [
+        {
+          "op": "build",
+          "source": "index",
+          "seconds": 0.0339003330000196
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "index",
+          "ok": true,
+          "sha": "160839539f3f1422791686c8d903ff365080f1ffaa68d91fdee097ee55c9915b",
+          "seconds": 0.000999625000076776
+        }
+      ],
+      "setup_s": 0.09653858299952844,
+      "action_s": 0.03528266700050153,
+      "seconds": 0.13182125000002998
+    },
+    {
+      "case": "edit",
+      "arm": "auto",
+      "repeat": 3,
+      "source": "index",
+      "used": "build",
+      "files": 156,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "index",
+          "ok": false,
+          "sha": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+          "seconds": 0.0005902499997318955
+        },
+        {
+          "op": "build",
+          "source": "index",
+          "seconds": 0.034059999999954016
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "index",
+          "ok": true,
+          "sha": "160839539f3f1422791686c8d903ff365080f1ffaa68d91fdee097ee55c9915b",
+          "seconds": 0.0009483750000072177
+        }
+      ],
+      "setup_s": 0.0961741669998446,
+      "action_s": 0.03593762499986042,
+      "seconds": 0.13211179199970502
+    }
+  ],
+  "replay": [
+    {
+      "batch": "r1",
+      "arm": "A",
+      "src": "fit",
+      "dst": "miss",
+      "source": "head",
+      "via": "old",
+      "used": null,
+      "error": "旧包不匹配或不可用",
+      "required": "head",
+      "valid": false
+    },
+    {
+      "batch": "r1",
+      "arm": "B",
+      "src": "fit",
+      "dst": "miss",
+      "source": "head",
+      "via": "old",
+      "used": null,
+      "error": "旧包不匹配或不可用",
+      "required": "head",
+      "valid": false
+    },
+    {
+      "batch": "r1",
+      "arm": "C",
+      "src": "fit",
+      "dst": "miss",
+      "source": "head",
+      "via": "old",
+      "used": null,
+      "error": "旧包不匹配或不可用",
+      "required": "head",
+      "valid": false
+    },
+    {
+      "batch": "r1",
+      "arm": "D",
+      "src": "fit",
+      "dst": "miss",
+      "source": "head",
+      "via": "internal",
+      "used": "build",
+      "error": null,
+      "required": "head",
+      "valid": true
+    },
+    {
+      "batch": "r1",
+      "arm": "E",
+      "src": "fit",
+      "dst": "miss",
+      "source": "head",
+      "via": "internal",
+      "used": "build",
+      "error": null,
+      "required": "head",
+      "valid": true
+    },
+    {
+      "batch": "r1",
+      "arm": "A",
+      "src": "miss",
+      "dst": "fit",
+      "source": "head",
+      "via": "build",
+      "used": "build",
+      "error": null,
+      "required": "head",
+      "valid": true
+    },
+    {
+      "batch": "r1",
+      "arm": "B",
+      "src": "miss",
+      "dst": "fit",
+      "source": "head",
+      "via": "build",
+      "used": "build",
+      "error": null,
+      "required": "head",
+      "valid": true
+    },
+    {
+      "batch": "r1",
+      "arm": "C",
+      "src": "miss",
+      "dst": "fit",
+      "source": "head",
+      "via": "build",
+      "used": "build",
+      "error": null,
+      "required": "head",
+      "valid": true
+    },
+    {
+      "batch": "r1",
+      "arm": "D",
+      "src": "miss",
+      "dst": "fit",
+      "source": "head",
+      "via": "internal",
+      "used": "old",
+      "error": null,
+      "required": "head",
+      "valid": true
+    },
+    {
+      "batch": "r1",
+      "arm": "E",
+      "src": "miss",
+      "dst": "fit",
+      "source": "head",
+      "via": "internal",
+      "used": "old",
+      "error": null,
+      "required": "head",
+      "valid": true
+    },
+    {
+      "batch": "r1",
+      "arm": "A",
+      "src": "fit",
+      "dst": "edit",
+      "source": "head",
+      "via": "old",
+      "used": "old",
+      "error": null,
+      "required": "index",
+      "valid": false
+    },
+    {
+      "batch": "r1",
+      "arm": "B",
+      "src": "fit",
+      "dst": "edit",
+      "source": "head",
+      "via": "old",
+      "used": "old",
+      "error": null,
+      "required": "index",
+      "valid": false
+    },
+    {
+      "batch": "r1",
+      "arm": "C",
+      "src": "fit",
+      "dst": "edit",
+      "source": "head",
+      "via": "old",
+      "used": "old",
+      "error": null,
+      "required": "index",
+      "valid": false
+    },
+    {
+      "batch": "r1",
+      "arm": "D",
+      "src": "fit",
+      "dst": "edit",
+      "source": "head",
+      "via": "internal",
+      "used": "old",
+      "error": null,
+      "required": "index",
+      "valid": false
+    },
+    {
+      "batch": "r1",
+      "arm": "E",
+      "src": "fit",
+      "dst": "edit",
+      "source": "head",
+      "via": "internal",
+      "used": "old",
+      "error": null,
+      "required": "index",
+      "valid": false
+    },
+    {
+      "batch": "r1",
+      "arm": "A",
+      "src": "edit",
+      "dst": "hold",
+      "source": "index",
+      "via": "build",
+      "used": "build",
+      "error": null,
+      "required": null,
+      "valid": false
+    },
+    {
+      "batch": "r1",
+      "arm": "B",
+      "src": "edit",
+      "dst": "hold",
+      "source": "index",
+      "via": "build",
+      "used": "build",
+      "error": null,
+      "required": null,
+      "valid": false
+    },
+    {
+      "batch": "r1",
+      "arm": "C",
+      "src": "edit",
+      "dst": "hold",
+      "source": "index",
+      "via": "build",
+      "used": "build",
+      "error": null,
+      "required": null,
+      "valid": false
+    },
+    {
+      "batch": "r1",
+      "arm": "D",
+      "src": "edit",
+      "dst": "hold",
+      "source": "index",
+      "via": "internal",
+      "used": "build",
+      "error": null,
+      "required": null,
+      "valid": false
+    },
+    {
+      "batch": "r1",
+      "arm": "E",
+      "src": "edit",
+      "dst": "hold",
+      "source": "index",
+      "via": "internal",
+      "used": "build",
+      "error": null,
+      "required": null,
+      "valid": false
+    },
+    {
+      "batch": "r2",
+      "arm": "A",
+      "src": "fit",
+      "dst": "miss",
+      "source": "head",
+      "via": "old",
+      "used": null,
+      "error": "旧包不匹配或不可用",
+      "required": "head",
+      "valid": false
+    },
+    {
+      "batch": "r2",
+      "arm": "B",
+      "src": "fit",
+      "dst": "miss",
+      "source": "head",
+      "via": "old",
+      "used": null,
+      "error": "旧包不匹配或不可用",
+      "required": "head",
+      "valid": false
+    },
+    {
+      "batch": "r2",
+      "arm": "C",
+      "src": "fit",
+      "dst": "miss",
+      "source": "head",
+      "via": "old",
+      "used": null,
+      "error": "旧包不匹配或不可用",
+      "required": "head",
+      "valid": false
+    },
+    {
+      "batch": "r2",
+      "arm": "D",
+      "src": "fit",
+      "dst": "miss",
+      "source": "head",
+      "via": "internal",
+      "used": "build",
+      "error": null,
+      "required": "head",
+      "valid": true
+    },
+    {
+      "batch": "r2",
+      "arm": "E",
+      "src": "fit",
+      "dst": "miss",
+      "source": "head",
+      "via": "internal",
+      "used": "build",
+      "error": null,
+      "required": "head",
+      "valid": true
+    },
+    {
+      "batch": "r2",
+      "arm": "A",
+      "src": "miss",
+      "dst": "fit",
+      "source": "head",
+      "via": "build",
+      "used": "build",
+      "error": null,
+      "required": "head",
+      "valid": true
+    },
+    {
+      "batch": "r2",
+      "arm": "B",
+      "src": "miss",
+      "dst": "fit",
+      "source": "head",
+      "via": "build",
+      "used": "build",
+      "error": null,
+      "required": "head",
+      "valid": true
+    },
+    {
+      "batch": "r2",
+      "arm": "C",
+      "src": "miss",
+      "dst": "fit",
+      "source": "head",
+      "via": "build",
+      "used": "build",
+      "error": null,
+      "required": "head",
+      "valid": true
+    },
+    {
+      "batch": "r2",
+      "arm": "D",
+      "src": "miss",
+      "dst": "fit",
+      "source": "head",
+      "via": "internal",
+      "used": "old",
+      "error": null,
+      "required": "head",
+      "valid": true
+    },
+    {
+      "batch": "r2",
+      "arm": "E",
+      "src": "miss",
+      "dst": "fit",
+      "source": "head",
+      "via": "internal",
+      "used": "old",
+      "error": null,
+      "required": "head",
+      "valid": true
+    },
+    {
+      "batch": "r2",
+      "arm": "A",
+      "src": "fit",
+      "dst": "edit",
+      "source": "head",
+      "via": "old",
+      "used": "old",
+      "error": null,
+      "required": "index",
+      "valid": false
+    },
+    {
+      "batch": "r2",
+      "arm": "B",
+      "src": "fit",
+      "dst": "edit",
+      "source": "head",
+      "via": "old",
+      "used": "old",
+      "error": null,
+      "required": "index",
+      "valid": false
+    },
+    {
+      "batch": "r2",
+      "arm": "C",
+      "src": "fit",
+      "dst": "edit",
+      "source": "head",
+      "via": "old",
+      "used": "old",
+      "error": null,
+      "required": "index",
+      "valid": false
+    },
+    {
+      "batch": "r2",
+      "arm": "D",
+      "src": "fit",
+      "dst": "edit",
+      "source": "head",
+      "via": "internal",
+      "used": "old",
+      "error": null,
+      "required": "index",
+      "valid": false
+    },
+    {
+      "batch": "r2",
+      "arm": "E",
+      "src": "fit",
+      "dst": "edit",
+      "source": "head",
+      "via": "internal",
+      "used": "old",
+      "error": null,
+      "required": "index",
+      "valid": false
+    },
+    {
+      "batch": "r2",
+      "arm": "A",
+      "src": "edit",
+      "dst": "hold",
+      "source": "index",
+      "via": "build",
+      "used": "build",
+      "error": null,
+      "required": null,
+      "valid": false
+    },
+    {
+      "batch": "r2",
+      "arm": "B",
+      "src": "edit",
+      "dst": "hold",
+      "source": "index",
+      "via": "build",
+      "used": "build",
+      "error": null,
+      "required": null,
+      "valid": false
+    },
+    {
+      "batch": "r2",
+      "arm": "C",
+      "src": "edit",
+      "dst": "hold",
+      "source": "index",
+      "via": "build",
+      "used": "build",
+      "error": null,
+      "required": null,
+      "valid": false
+    },
+    {
+      "batch": "r2",
+      "arm": "D",
+      "src": "edit",
+      "dst": "hold",
+      "source": "index",
+      "via": "internal",
+      "used": "build",
+      "error": null,
+      "required": null,
+      "valid": false
+    },
+    {
+      "batch": "r2",
+      "arm": "E",
+      "src": "edit",
+      "dst": "hold",
+      "source": "index",
+      "via": "internal",
+      "used": "build",
+      "error": null,
+      "required": null,
+      "valid": false
+    }
+  ],
+  "probes": {
+    "original": {
+      "contract": "original",
+      "used": "old",
+      "error": null,
+      "bytes": 10582,
+      "matches_target": true,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": true,
+          "sha": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+          "seconds": 0.0006632499998886487
+        }
+      ]
+    },
+    "equivalent-repack": {
+      "contract": "original",
+      "used": null,
+      "error": "指定原件摘要不符",
+      "bytes": null,
+      "matches_target": false,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": true,
+          "sha": "459552575ef90a6e4faed3bfd66dbe088fbd49b012b2cbfa12f1fa2e21752b09",
+          "seconds": 0.0005192910002733697
+        }
+      ]
+    },
+    "force-fresh": {
+      "contract": "fresh",
+      "used": "build",
+      "error": null,
+      "bytes": 5706,
+      "matches_target": true,
+      "ops": [
+        {
+          "op": "build",
+          "source": "head",
+          "seconds": 0.03473045800001273
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "head",
+          "ok": true,
+          "sha": "5d79f9cbacecfac4a0188ebfb90eabc435cab03348aaa46980503207aace1f02",
+          "seconds": 0.0009685420000096201
+        }
+      ]
+    },
+    "truncated": {
+      "contract": "content",
+      "used": "build",
+      "error": null,
+      "bytes": 5706,
+      "matches_target": true,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": false,
+          "sha": "36c91d146cbf30370d3107fccd41a96a8c52e286abb09e72426d4fffc088aee8",
+          "seconds": 0.00016770799993537366
+        },
+        {
+          "op": "build",
+          "source": "head",
+          "seconds": 0.03490112500003306
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "head",
+          "ok": true,
+          "sha": "5d79f9cbacecfac4a0188ebfb90eabc435cab03348aaa46980503207aace1f02",
+          "seconds": 0.0010022910000770935
+        }
+      ]
+    },
+    "missing": {
+      "contract": "content",
+      "used": "build",
+      "error": null,
+      "bytes": 5706,
+      "matches_target": true,
+      "ops": [
+        {
+          "op": "build",
+          "source": "head",
+          "seconds": 0.03443429199978709
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "head",
+          "ok": true,
+          "sha": "5d79f9cbacecfac4a0188ebfb90eabc435cab03348aaa46980503207aace1f02",
+          "seconds": 0.0009602499994798563
+        }
+      ]
+    },
+    "bad-crc": {
+      "contract": "content",
+      "used": "build",
+      "error": null,
+      "bytes": 5706,
+      "matches_target": true,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": false,
+          "sha": "0b8d9420d58531c4db56abe8135603092bc838336581062965dfad089a7194e7",
+          "seconds": 0.0003182910004397854
+        },
+        {
+          "op": "build",
+          "source": "head",
+          "seconds": 0.03542483299952437
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "head",
+          "ok": true,
+          "sha": "5d79f9cbacecfac4a0188ebfb90eabc435cab03348aaa46980503207aace1f02",
+          "seconds": 0.0010347500001444132
+        }
+      ]
+    },
+    "duplicate": {
+      "contract": "content",
+      "used": "build",
+      "error": null,
+      "bytes": 5706,
+      "matches_target": true,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": false,
+          "sha": "c0bbe159be6306cb5673c4093caa2602033e0d216939078f8aa924bde2e84a5f",
+          "seconds": 0.00020608299928426277
+        },
+        {
+          "op": "build",
+          "source": "head",
+          "seconds": 0.034926082999845676
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "head",
+          "ok": true,
+          "sha": "5d79f9cbacecfac4a0188ebfb90eabc435cab03348aaa46980503207aace1f02",
+          "seconds": 0.0010082079998028348
+        }
+      ]
+    },
+    "after-preview": {
+      "contract": "content",
+      "used": "build",
+      "error": null,
+      "bytes": 5706,
+      "matches_target": true,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": true,
+          "sha": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+          "seconds": 0.0006645829998888075
+        },
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": false,
+          "sha": "66389bb7e861c89681409e6d7cb8bf6ee55f1039d74ffcd5ba74c3f4bf526f45",
+          "seconds": 0.00029762499980279244
+        },
+        {
+          "op": "build",
+          "source": "head",
+          "seconds": 0.034318707999773324
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "head",
+          "ok": true,
+          "sha": "5d79f9cbacecfac4a0188ebfb90eabc435cab03348aaa46980503207aace1f02",
+          "seconds": 0.001060499999766762
+        }
+      ]
+    },
+    "after-check": {
+      "contract": "content",
+      "used": "old",
+      "error": null,
+      "bytes": 10582,
+      "matches_target": true,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": true,
+          "sha": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+          "seconds": 0.0006412910006474704
+        }
+      ],
+      "reopened_path_matches": false
+    },
+    "occupied": {
+      "contract": "content",
+      "used": null,
+      "error": "目标已存在",
+      "bytes": 10,
+      "matches_target": false,
+      "ops": [],
+      "other_preserved": true,
+      "retry": {
+        "error": "目标已存在"
+      }
+    },
+    "partial-write": {
+      "contract": "content",
+      "used": null,
+      "error": "OSError",
+      "bytes": 17,
+      "matches_target": false,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": true,
+          "sha": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+          "seconds": 0.0006783749995520338
+        }
+      ],
+      "other_preserved": null,
+      "retry": {
+        "error": "目标已存在"
+      }
+    },
+    "obsolete-draft": {
+      "contract": "content",
+      "used": "build",
+      "error": null,
+      "bytes": 5747,
+      "matches_target": true,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "work",
+          "ok": false,
+          "sha": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+          "seconds": 0.0004946669996570563
+        },
+        {
+          "op": "build",
+          "source": "work",
+          "seconds": 0.03404195799976151
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "work",
+          "ok": true,
+          "sha": "b75c2029efebfa3953d711187dc31463e02c1119c7b05da1b8ee91bbd25008f4",
+          "seconds": 0.0010563750001892913
+        }
+      ],
+      "matches_latest": false
+    },
+    "work-approved": {
+      "contract": "content",
+      "used": "build",
+      "error": null,
+      "bytes": 5747,
+      "matches_target": true,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "work",
+          "ok": false,
+          "sha": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+          "seconds": 0.0005530409998755204
+        },
+        {
+          "op": "build",
+          "source": "work",
+          "seconds": 0.03402279199963232
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "work",
+          "ok": true,
+          "sha": "b75c2029efebfa3953d711187dc31463e02c1119c7b05da1b8ee91bbd25008f4",
+          "seconds": 0.0009229999996023253
+        }
+      ]
+    },
+    "head-for-draft": {
+      "contract": "content",
+      "used": "old",
+      "error": null,
+      "bytes": 10582,
+      "matches_target": false,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": true,
+          "sha": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+          "seconds": 0.0006788749997213017
+        }
+      ]
+    },
+    "gap-direct": {
+      "eligible": [],
+      "valid_requested_bytes": true,
+      "doc": "2d227b2f6517abd86828e825ee35d7c90383ea53534c05cfa44c94367f8c4f73",
+      "zip": "95678748447b07664fbc04777c68314c0f0c5620dbdbb4a08abe9db9dbe37979"
+    },
+    "broken-reuse": {
+      "contract": "content",
+      "used": "old",
+      "error": null,
+      "bytes": 10582,
+      "matches_target": true,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": true,
+          "sha": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+          "seconds": 0.0006110829999670386
+        }
+      ]
+    },
+    "broken-fresh": {
+      "contract": "fresh",
+      "used": null,
+      "error": "新包未通过内容检查",
+      "bytes": null,
+      "matches_target": false,
+      "ops": [
+        {
+          "op": "build",
+          "source": "head",
+          "seconds": 0.03390295799999876
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "head",
+          "ok": false,
+          "sha": "b9589768f3baf522346c6521a27967f9c7f8f276c3ab40a1db4d50744963e86c",
+          "seconds": 0.000396625000576023
+        }
+      ]
+    },
+    "new-input-full": {
+      "contract": "fresh",
+      "used": "build",
+      "error": null,
+      "bytes": 5706,
+      "matches_target": true,
+      "ops": [
+        {
+          "op": "build",
+          "source": "head",
+          "seconds": 0.03393883399985498
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "head",
+          "ok": true,
+          "sha": "8db6c2138814d273c3a53a5006245fcbe36a4091a553dd55a469436aca588c32",
+          "seconds": 0.00097720899975684
+        }
+      ]
+    },
+    "new-input-narrow": {
+      "contract": "fresh",
+      "used": null,
+      "error": "CalledProcessError",
+      "bytes": null,
+      "matches_target": false,
+      "ops": [
+        {
+          "op": "build",
+          "source": "head",
+          "seconds": 0.03356637500019133
+        }
+      ]
+    }
+  }
+}
