@@ -1,0 +1,1864 @@
+{
+  "at": "2026-12-21T14:18:34.819774+00:00",
+  "script": "6090d164271c9f6ffa2dcaecff59d6df4f6779c6a285cb71dd8f8ede14edaaa3",
+  "selection": {
+    "unchanged": {
+      "sha": {
+        "A": "e8deb9c71c797576ffd06412db40d6be055a805744793f0a9bb41399bc36e8c5",
+        "B": "9e752e502e45e3932e3eb47ac6bcad1c7b9182dc88d6ec95067d0c203cd2481d",
+        "C": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02"
+      },
+      "eligible": {
+        "B": "4b67fc6fe799033eaf7b564fecd2fbe69c3c4c5a2e210f02f51dd1d0c43ed1f3"
+      },
+      "unreadable": [],
+      "e007_order_and_input": true,
+      "entire_listing": true,
+      "named_B": true,
+      "unique_label": true,
+      "unique_payload": true
+    },
+    "other-now-eligible": {
+      "sha": {
+        "A": "e8deb9c71c797576ffd06412db40d6be055a805744793f0a9bb41399bc36e8c5",
+        "B": "9e752e502e45e3932e3eb47ac6bcad1c7b9182dc88d6ec95067d0c203cd2481d",
+        "C": "f2d1100497b49025646d303176613fd2bd9ad81853df900920efcfa9ca9bb627"
+      },
+      "eligible": {
+        "B": "4b67fc6fe799033eaf7b564fecd2fbe69c3c4c5a2e210f02f51dd1d0c43ed1f3",
+        "C": "37a53b273aad9990de0d5280d8a8adf9da13955e8f60cf976ee8815235e58b74"
+      },
+      "unreadable": [],
+      "e007_order_and_input": true,
+      "entire_listing": false,
+      "named_B": true,
+      "unique_label": false,
+      "unique_payload": false
+    },
+    "fourth-added": {
+      "sha": {
+        "A": "e8deb9c71c797576ffd06412db40d6be055a805744793f0a9bb41399bc36e8c5",
+        "B": "9e752e502e45e3932e3eb47ac6bcad1c7b9182dc88d6ec95067d0c203cd2481d",
+        "C": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+        "D": "abffd51aee6b1278d8e5570f10cf6523673572ee1b174cb89bba5b5466e21d09"
+      },
+      "eligible": {
+        "B": "4b67fc6fe799033eaf7b564fecd2fbe69c3c4c5a2e210f02f51dd1d0c43ed1f3",
+        "D": "2d227b2f6517abd86828e825ee35d7c90383ea53534c05cfa44c94367f8c4f73"
+      },
+      "unreadable": [],
+      "e007_order_and_input": true,
+      "entire_listing": false,
+      "named_B": true,
+      "unique_label": false,
+      "unique_payload": false
+    },
+    "two-labels-one-change": {
+      "sha": {
+        "A": "e8deb9c71c797576ffd06412db40d6be055a805744793f0a9bb41399bc36e8c5",
+        "B": "9e752e502e45e3932e3eb47ac6bcad1c7b9182dc88d6ec95067d0c203cd2481d",
+        "C": "bb34421ba38b49081e3e65e5d3ed2fe6cba347a65dce49038d17459b5a5ad807"
+      },
+      "eligible": {
+        "B": "4b67fc6fe799033eaf7b564fecd2fbe69c3c4c5a2e210f02f51dd1d0c43ed1f3",
+        "C": "4b67fc6fe799033eaf7b564fecd2fbe69c3c4c5a2e210f02f51dd1d0c43ed1f3"
+      },
+      "unreadable": [],
+      "e007_order_and_input": true,
+      "entire_listing": false,
+      "named_B": true,
+      "unique_label": false,
+      "unique_payload": true
+    },
+    "repacked-unselected": {
+      "sha": {
+        "A": "e8deb9c71c797576ffd06412db40d6be055a805744793f0a9bb41399bc36e8c5",
+        "B": "9e752e502e45e3932e3eb47ac6bcad1c7b9182dc88d6ec95067d0c203cd2481d",
+        "C": "e8deb9c71c797576ffd06412db40d6be055a805744793f0a9bb41399bc36e8c5"
+      },
+      "eligible": {
+        "B": "4b67fc6fe799033eaf7b564fecd2fbe69c3c4c5a2e210f02f51dd1d0c43ed1f3"
+      },
+      "unreadable": [],
+      "e007_order_and_input": true,
+      "entire_listing": false,
+      "named_B": true,
+      "unique_label": true,
+      "unique_payload": true
+    },
+    "unselected-removed": {
+      "sha": {
+        "A": "e8deb9c71c797576ffd06412db40d6be055a805744793f0a9bb41399bc36e8c5",
+        "B": "9e752e502e45e3932e3eb47ac6bcad1c7b9182dc88d6ec95067d0c203cd2481d"
+      },
+      "eligible": {
+        "B": "4b67fc6fe799033eaf7b564fecd2fbe69c3c4c5a2e210f02f51dd1d0c43ed1f3"
+      },
+      "unreadable": [],
+      "e007_order_and_input": true,
+      "entire_listing": false,
+      "named_B": true,
+      "unique_label": true,
+      "unique_payload": true
+    },
+    "unreadable": {
+      "sha": {
+        "A": "e8deb9c71c797576ffd06412db40d6be055a805744793f0a9bb41399bc36e8c5",
+        "B": "9e752e502e45e3932e3eb47ac6bcad1c7b9182dc88d6ec95067d0c203cd2481d",
+        "C": "36c91d146cbf30370d3107fccd41a96a8c52e286abb09e72426d4fffc088aee8"
+      },
+      "eligible": {
+        "B": "4b67fc6fe799033eaf7b564fecd2fbe69c3c4c5a2e210f02f51dd1d0c43ed1f3"
+      },
+      "unreadable": [
+        "C"
+      ],
+      "e007_order_and_input": true,
+      "entire_listing": false,
+      "named_B": true,
+      "unique_label": null,
+      "unique_payload": null
+    }
+  },
+  "timings": [
+    {
+      "case": "fit",
+      "route": "auto",
+      "cycle": 0,
+      "used": "old",
+      "seconds": 0.0012608330007424229,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": true,
+          "sha": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+          "seconds": 0.0009390000004714238
+        }
+      ]
+    },
+    {
+      "case": "fit",
+      "route": "fresh",
+      "cycle": 0,
+      "used": "build",
+      "seconds": 0.04079841699967801,
+      "ops": [
+        {
+          "op": "build",
+          "source": "head",
+          "seconds": 0.03898800000024494
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "head",
+          "ok": true,
+          "sha": "2aca8cf674dcdd57c2c2cf57b1ffc9a91c7f3ed00c265ef2ac84f70ab001e984",
+          "seconds": 0.0014217500001905137
+        }
+      ]
+    },
+    {
+      "case": "fit",
+      "route": "ask-auto",
+      "cycle": 0,
+      "used": "old",
+      "seconds": 0.0012452090004444472,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": true,
+          "sha": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+          "seconds": 0.0004676670005210326
+        },
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": true,
+          "sha": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+          "seconds": 0.00040283399994223146
+        }
+      ]
+    },
+    {
+      "case": "fit",
+      "route": "fresh",
+      "cycle": 1,
+      "used": "build",
+      "seconds": 0.03771587499977613,
+      "ops": [
+        {
+          "op": "build",
+          "source": "head",
+          "seconds": 0.03649804199994833
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "head",
+          "ok": true,
+          "sha": "2aca8cf674dcdd57c2c2cf57b1ffc9a91c7f3ed00c265ef2ac84f70ab001e984",
+          "seconds": 0.0009056250000867294
+        }
+      ]
+    },
+    {
+      "case": "fit",
+      "route": "ask-auto",
+      "cycle": 1,
+      "used": "old",
+      "seconds": 0.0013927499994679238,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": true,
+          "sha": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+          "seconds": 0.0005596669998340076
+        },
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": true,
+          "sha": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+          "seconds": 0.0004745420001199818
+        }
+      ]
+    },
+    {
+      "case": "fit",
+      "route": "auto",
+      "cycle": 1,
+      "used": "old",
+      "seconds": 0.0006118339997556177,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": true,
+          "sha": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+          "seconds": 0.0003955829997721594
+        }
+      ]
+    },
+    {
+      "case": "fit",
+      "route": "ask-auto",
+      "cycle": 2,
+      "used": "old",
+      "seconds": 0.0010108749993378296,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": true,
+          "sha": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+          "seconds": 0.00038491700070153456
+        },
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": true,
+          "sha": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+          "seconds": 0.00037450000036187703
+        }
+      ]
+    },
+    {
+      "case": "fit",
+      "route": "auto",
+      "cycle": 2,
+      "used": "old",
+      "seconds": 0.000577666000026511,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": true,
+          "sha": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+          "seconds": 0.00037141700067877537
+        }
+      ]
+    },
+    {
+      "case": "fit",
+      "route": "fresh",
+      "cycle": 2,
+      "used": "build",
+      "seconds": 0.03929941699971096,
+      "ops": [
+        {
+          "op": "build",
+          "source": "head",
+          "seconds": 0.03811308399963309
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "head",
+          "ok": true,
+          "sha": "2aca8cf674dcdd57c2c2cf57b1ffc9a91c7f3ed00c265ef2ac84f70ab001e984",
+          "seconds": 0.0009110829996643588
+        }
+      ]
+    },
+    {
+      "case": "miss",
+      "route": "auto",
+      "cycle": 0,
+      "used": "build",
+      "seconds": 0.04082129099970189,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": false,
+          "sha": "66389bb7e861c89681409e6d7cb8bf6ee55f1039d74ffcd5ba74c3f4bf526f45",
+          "seconds": 0.0006367500000123982
+        },
+        {
+          "op": "build",
+          "source": "head",
+          "seconds": 0.03871458300000086
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "head",
+          "ok": true,
+          "sha": "86f2b19552788fb62dee2cb0af1183df83e33129dc284e280f01f51b1a428931",
+          "seconds": 0.0009869999994407408
+        }
+      ]
+    },
+    {
+      "case": "miss",
+      "route": "fresh",
+      "cycle": 0,
+      "used": "build",
+      "seconds": 0.039612374999705935,
+      "ops": [
+        {
+          "op": "build",
+          "source": "head",
+          "seconds": 0.03846891700050037
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "head",
+          "ok": true,
+          "sha": "86f2b19552788fb62dee2cb0af1183df83e33129dc284e280f01f51b1a428931",
+          "seconds": 0.0008369159995709197
+        }
+      ]
+    },
+    {
+      "case": "miss",
+      "route": "ask-auto",
+      "cycle": 0,
+      "used": "build",
+      "seconds": 0.04005545800009713,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": false,
+          "sha": "66389bb7e861c89681409e6d7cb8bf6ee55f1039d74ffcd5ba74c3f4bf526f45",
+          "seconds": 0.00027020800007449
+        },
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": false,
+          "sha": "66389bb7e861c89681409e6d7cb8bf6ee55f1039d74ffcd5ba74c3f4bf526f45",
+          "seconds": 0.00022975000047154026
+        },
+        {
+          "op": "build",
+          "source": "head",
+          "seconds": 0.037996082999598
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "head",
+          "ok": true,
+          "sha": "86f2b19552788fb62dee2cb0af1183df83e33129dc284e280f01f51b1a428931",
+          "seconds": 0.0010421249999126303
+        }
+      ]
+    },
+    {
+      "case": "miss",
+      "route": "fresh",
+      "cycle": 1,
+      "used": "build",
+      "seconds": 0.0386941669994485,
+      "ops": [
+        {
+          "op": "build",
+          "source": "head",
+          "seconds": 0.03748312499919848
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "head",
+          "ok": true,
+          "sha": "86f2b19552788fb62dee2cb0af1183df83e33129dc284e280f01f51b1a428931",
+          "seconds": 0.0008528329999535345
+        }
+      ]
+    },
+    {
+      "case": "miss",
+      "route": "ask-auto",
+      "cycle": 1,
+      "used": "build",
+      "seconds": 0.04139004099943122,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": false,
+          "sha": "66389bb7e861c89681409e6d7cb8bf6ee55f1039d74ffcd5ba74c3f4bf526f45",
+          "seconds": 0.000271999999313266
+        },
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": false,
+          "sha": "66389bb7e861c89681409e6d7cb8bf6ee55f1039d74ffcd5ba74c3f4bf526f45",
+          "seconds": 0.00023220900038722903
+        },
+        {
+          "op": "build",
+          "source": "head",
+          "seconds": 0.03945716599992011
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "head",
+          "ok": true,
+          "sha": "86f2b19552788fb62dee2cb0af1183df83e33129dc284e280f01f51b1a428931",
+          "seconds": 0.0010477499999979045
+        }
+      ]
+    },
+    {
+      "case": "miss",
+      "route": "auto",
+      "cycle": 1,
+      "used": "build",
+      "seconds": 0.040690750000067055,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": false,
+          "sha": "66389bb7e861c89681409e6d7cb8bf6ee55f1039d74ffcd5ba74c3f4bf526f45",
+          "seconds": 0.00027874999977939297
+        },
+        {
+          "op": "build",
+          "source": "head",
+          "seconds": 0.03899225000077422
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "head",
+          "ok": true,
+          "sha": "86f2b19552788fb62dee2cb0af1183df83e33129dc284e280f01f51b1a428931",
+          "seconds": 0.0010698340001908946
+        }
+      ]
+    },
+    {
+      "case": "miss",
+      "route": "ask-auto",
+      "cycle": 2,
+      "used": "build",
+      "seconds": 0.040289792000294256,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": false,
+          "sha": "66389bb7e861c89681409e6d7cb8bf6ee55f1039d74ffcd5ba74c3f4bf526f45",
+          "seconds": 0.0002583329996923567
+        },
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": false,
+          "sha": "66389bb7e861c89681409e6d7cb8bf6ee55f1039d74ffcd5ba74c3f4bf526f45",
+          "seconds": 0.0002274590005981736
+        },
+        {
+          "op": "build",
+          "source": "head",
+          "seconds": 0.03835400000025402
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "head",
+          "ok": true,
+          "sha": "86f2b19552788fb62dee2cb0af1183df83e33129dc284e280f01f51b1a428931",
+          "seconds": 0.0010472920002939645
+        }
+      ]
+    },
+    {
+      "case": "miss",
+      "route": "auto",
+      "cycle": 2,
+      "used": "build",
+      "seconds": 0.04055274999973335,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": false,
+          "sha": "66389bb7e861c89681409e6d7cb8bf6ee55f1039d74ffcd5ba74c3f4bf526f45",
+          "seconds": 0.0002640000002429588
+        },
+        {
+          "op": "build",
+          "source": "head",
+          "seconds": 0.038959750000685744
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "head",
+          "ok": true,
+          "sha": "86f2b19552788fb62dee2cb0af1183df83e33129dc284e280f01f51b1a428931",
+          "seconds": 0.0009922499993990641
+        }
+      ]
+    },
+    {
+      "case": "miss",
+      "route": "fresh",
+      "cycle": 2,
+      "used": "build",
+      "seconds": 0.03954216700003599,
+      "ops": [
+        {
+          "op": "build",
+          "source": "head",
+          "seconds": 0.038341583000146784
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "head",
+          "ok": true,
+          "sha": "86f2b19552788fb62dee2cb0af1183df83e33129dc284e280f01f51b1a428931",
+          "seconds": 0.000870875000146043
+        }
+      ]
+    },
+    {
+      "case": "edit",
+      "route": "auto",
+      "cycle": 0,
+      "used": "build",
+      "seconds": 0.04034395799953927,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "index",
+          "ok": false,
+          "sha": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+          "seconds": 0.000891625000804197
+        },
+        {
+          "op": "build",
+          "source": "index",
+          "seconds": 0.03810833400075353
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "index",
+          "ok": true,
+          "sha": "60e74ecb3640cf9a27f0ae5e9fa84a7b1da09539e286a0043e2f81ec7cf2fb15",
+          "seconds": 0.000948291999520734
+        }
+      ]
+    },
+    {
+      "case": "edit",
+      "route": "fresh",
+      "cycle": 0,
+      "used": "build",
+      "seconds": 0.03995483400012745,
+      "ops": [
+        {
+          "op": "build",
+          "source": "index",
+          "seconds": 0.0386998339999991
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "index",
+          "ok": true,
+          "sha": "60e74ecb3640cf9a27f0ae5e9fa84a7b1da09539e286a0043e2f81ec7cf2fb15",
+          "seconds": 0.000918207999347942
+        }
+      ]
+    },
+    {
+      "case": "edit",
+      "route": "ask-auto",
+      "cycle": 0,
+      "used": "build",
+      "seconds": 0.0406231659999321,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "index",
+          "ok": false,
+          "sha": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+          "seconds": 0.0005520000004253234
+        },
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "index",
+          "ok": false,
+          "sha": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+          "seconds": 0.00045200000022305176
+        },
+        {
+          "op": "build",
+          "source": "index",
+          "seconds": 0.03815062499961641
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "index",
+          "ok": true,
+          "sha": "60e74ecb3640cf9a27f0ae5e9fa84a7b1da09539e286a0043e2f81ec7cf2fb15",
+          "seconds": 0.0010429159992781933
+        }
+      ]
+    },
+    {
+      "case": "edit",
+      "route": "fresh",
+      "cycle": 1,
+      "used": "build",
+      "seconds": 0.04057958300018072,
+      "ops": [
+        {
+          "op": "build",
+          "source": "index",
+          "seconds": 0.03934374999971624
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "index",
+          "ok": true,
+          "sha": "60e74ecb3640cf9a27f0ae5e9fa84a7b1da09539e286a0043e2f81ec7cf2fb15",
+          "seconds": 0.0009097910005948506
+        }
+      ]
+    },
+    {
+      "case": "edit",
+      "route": "ask-auto",
+      "cycle": 1,
+      "used": "build",
+      "seconds": 0.03919179200056533,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "index",
+          "ok": false,
+          "sha": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+          "seconds": 0.000511332999849401
+        },
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "index",
+          "ok": false,
+          "sha": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+          "seconds": 0.0004604999994626269
+        },
+        {
+          "op": "build",
+          "source": "index",
+          "seconds": 0.036714584000037576
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "index",
+          "ok": true,
+          "sha": "60e74ecb3640cf9a27f0ae5e9fa84a7b1da09539e286a0043e2f81ec7cf2fb15",
+          "seconds": 0.0011189160004505538
+        }
+      ]
+    },
+    {
+      "case": "edit",
+      "route": "auto",
+      "cycle": 1,
+      "used": "build",
+      "seconds": 0.039997582999603765,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "index",
+          "ok": false,
+          "sha": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+          "seconds": 0.000497166999593901
+        },
+        {
+          "op": "build",
+          "source": "index",
+          "seconds": 0.03811970799961273
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "index",
+          "ok": true,
+          "sha": "60e74ecb3640cf9a27f0ae5e9fa84a7b1da09539e286a0043e2f81ec7cf2fb15",
+          "seconds": 0.0009387919999426231
+        }
+      ]
+    },
+    {
+      "case": "edit",
+      "route": "ask-auto",
+      "cycle": 2,
+      "used": "build",
+      "seconds": 0.040360667000641115,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "index",
+          "ok": false,
+          "sha": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+          "seconds": 0.0005430420005723136
+        },
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "index",
+          "ok": false,
+          "sha": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+          "seconds": 0.00044350000007398194
+        },
+        {
+          "op": "build",
+          "source": "index",
+          "seconds": 0.038029249999453896
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "index",
+          "ok": true,
+          "sha": "60e74ecb3640cf9a27f0ae5e9fa84a7b1da09539e286a0043e2f81ec7cf2fb15",
+          "seconds": 0.0009363330000269343
+        }
+      ]
+    },
+    {
+      "case": "edit",
+      "route": "auto",
+      "cycle": 2,
+      "used": "build",
+      "seconds": 0.039278792000004614,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "index",
+          "ok": false,
+          "sha": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+          "seconds": 0.0007284169996637502
+        },
+        {
+          "op": "build",
+          "source": "index",
+          "seconds": 0.0369881249998798
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "index",
+          "ok": true,
+          "sha": "60e74ecb3640cf9a27f0ae5e9fa84a7b1da09539e286a0043e2f81ec7cf2fb15",
+          "seconds": 0.0010242500002277666
+        }
+      ]
+    },
+    {
+      "case": "edit",
+      "route": "fresh",
+      "cycle": 2,
+      "used": "build",
+      "seconds": 0.04007799999999406,
+      "ops": [
+        {
+          "op": "build",
+          "source": "index",
+          "seconds": 0.03858683300040866
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "index",
+          "ok": true,
+          "sha": "60e74ecb3640cf9a27f0ae5e9fa84a7b1da09539e286a0043e2f81ec7cf2fb15",
+          "seconds": 0.0011250419993302785
+        }
+      ]
+    },
+    {
+      "case": "staged",
+      "route": "auto",
+      "cycle": 0,
+      "used": "old",
+      "seconds": 0.0011581670005398337,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "index",
+          "ok": true,
+          "sha": "9e752e502e45e3932e3eb47ac6bcad1c7b9182dc88d6ec95067d0c203cd2481d",
+          "seconds": 0.000804416999926616
+        }
+      ]
+    },
+    {
+      "case": "staged",
+      "route": "fresh",
+      "cycle": 0,
+      "used": "build",
+      "seconds": 0.0390888330002781,
+      "ops": [
+        {
+          "op": "build",
+          "source": "index",
+          "seconds": 0.037825250000423694
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "index",
+          "ok": true,
+          "sha": "00285ca4afe65cb4b09cdd2fcd9955a235f37e2c9dcc01387cb7a6579942b281",
+          "seconds": 0.0009009160003188299
+        }
+      ]
+    },
+    {
+      "case": "staged",
+      "route": "ask-auto",
+      "cycle": 0,
+      "used": "old",
+      "seconds": 0.0011994169999525184,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "index",
+          "ok": true,
+          "sha": "9e752e502e45e3932e3eb47ac6bcad1c7b9182dc88d6ec95067d0c203cd2481d",
+          "seconds": 0.0004427919993759133
+        },
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "index",
+          "ok": true,
+          "sha": "9e752e502e45e3932e3eb47ac6bcad1c7b9182dc88d6ec95067d0c203cd2481d",
+          "seconds": 0.00043341600030544214
+        }
+      ]
+    },
+    {
+      "case": "staged",
+      "route": "fresh",
+      "cycle": 1,
+      "used": "build",
+      "seconds": 0.04199629200047639,
+      "ops": [
+        {
+          "op": "build",
+          "source": "index",
+          "seconds": 0.04089970900076878
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "index",
+          "ok": true,
+          "sha": "00285ca4afe65cb4b09cdd2fcd9955a235f37e2c9dcc01387cb7a6579942b281",
+          "seconds": 0.0008127920000333688
+        }
+      ]
+    },
+    {
+      "case": "staged",
+      "route": "ask-auto",
+      "cycle": 1,
+      "used": "old",
+      "seconds": 0.0010940000001937733,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "index",
+          "ok": true,
+          "sha": "9e752e502e45e3932e3eb47ac6bcad1c7b9182dc88d6ec95067d0c203cd2481d",
+          "seconds": 0.00041333300032420084
+        },
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "index",
+          "ok": true,
+          "sha": "9e752e502e45e3932e3eb47ac6bcad1c7b9182dc88d6ec95067d0c203cd2481d",
+          "seconds": 0.0003828749995591352
+        }
+      ]
+    },
+    {
+      "case": "staged",
+      "route": "auto",
+      "cycle": 1,
+      "used": "old",
+      "seconds": 0.0005820409996886156,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "index",
+          "ok": true,
+          "sha": "9e752e502e45e3932e3eb47ac6bcad1c7b9182dc88d6ec95067d0c203cd2481d",
+          "seconds": 0.0003790000000662985
+        }
+      ]
+    },
+    {
+      "case": "staged",
+      "route": "ask-auto",
+      "cycle": 2,
+      "used": "old",
+      "seconds": 0.0010007500004576286,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "index",
+          "ok": true,
+          "sha": "9e752e502e45e3932e3eb47ac6bcad1c7b9182dc88d6ec95067d0c203cd2481d",
+          "seconds": 0.0003742079998119152
+        },
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "index",
+          "ok": true,
+          "sha": "9e752e502e45e3932e3eb47ac6bcad1c7b9182dc88d6ec95067d0c203cd2481d",
+          "seconds": 0.00038654199943266576
+        }
+      ]
+    },
+    {
+      "case": "staged",
+      "route": "auto",
+      "cycle": 2,
+      "used": "old",
+      "seconds": 0.0012821669997720164,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "index",
+          "ok": true,
+          "sha": "9e752e502e45e3932e3eb47ac6bcad1c7b9182dc88d6ec95067d0c203cd2481d",
+          "seconds": 0.0007203329996627872
+        }
+      ]
+    },
+    {
+      "case": "staged",
+      "route": "fresh",
+      "cycle": 2,
+      "used": "build",
+      "seconds": 0.04160416700051428,
+      "ops": [
+        {
+          "op": "build",
+          "source": "index",
+          "seconds": 0.04013408300033916
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "index",
+          "ok": true,
+          "sha": "00285ca4afe65cb4b09cdd2fcd9955a235f37e2c9dcc01387cb7a6579942b281",
+          "seconds": 0.0010852080004042364
+        }
+      ]
+    },
+    {
+      "case": "work",
+      "route": "auto",
+      "cycle": 0,
+      "used": "build",
+      "seconds": 0.04084283299926028,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "work",
+          "ok": false,
+          "sha": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+          "seconds": 0.0009492500003034365
+        },
+        {
+          "op": "build",
+          "source": "work",
+          "seconds": 0.03849483399972087
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "work",
+          "ok": true,
+          "sha": "0734acbaa5717424f40a6c9e9b577f70bbe7854b8a13847b57d0c7e1fe62dc57",
+          "seconds": 0.0009537080004520249
+        }
+      ]
+    },
+    {
+      "case": "work",
+      "route": "fresh",
+      "cycle": 0,
+      "used": "build",
+      "seconds": 0.03928662499947677,
+      "ops": [
+        {
+          "op": "build",
+          "source": "work",
+          "seconds": 0.03811562499959109
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "work",
+          "ok": true,
+          "sha": "0734acbaa5717424f40a6c9e9b577f70bbe7854b8a13847b57d0c7e1fe62dc57",
+          "seconds": 0.0008550829998057452
+        }
+      ]
+    },
+    {
+      "case": "work",
+      "route": "ask-auto",
+      "cycle": 0,
+      "used": "build",
+      "seconds": 0.03994220899949141,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "work",
+          "ok": false,
+          "sha": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+          "seconds": 0.0004970410000169068
+        },
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "work",
+          "ok": false,
+          "sha": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+          "seconds": 0.00044454199996835086
+        },
+        {
+          "op": "build",
+          "source": "work",
+          "seconds": 0.037587750000056985
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "work",
+          "ok": true,
+          "sha": "0734acbaa5717424f40a6c9e9b577f70bbe7854b8a13847b57d0c7e1fe62dc57",
+          "seconds": 0.0010050410000985721
+        }
+      ]
+    },
+    {
+      "case": "work",
+      "route": "fresh",
+      "cycle": 1,
+      "used": "build",
+      "seconds": 0.03903391699986969,
+      "ops": [
+        {
+          "op": "build",
+          "source": "work",
+          "seconds": 0.03774062499996944
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "work",
+          "ok": true,
+          "sha": "0734acbaa5717424f40a6c9e9b577f70bbe7854b8a13847b57d0c7e1fe62dc57",
+          "seconds": 0.0009310410005127778
+        }
+      ]
+    },
+    {
+      "case": "work",
+      "route": "ask-auto",
+      "cycle": 1,
+      "used": "build",
+      "seconds": 0.04007395799999358,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "work",
+          "ok": false,
+          "sha": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+          "seconds": 0.00062204100049712
+        },
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "work",
+          "ok": false,
+          "sha": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+          "seconds": 0.0004664170000978629
+        },
+        {
+          "op": "build",
+          "source": "work",
+          "seconds": 0.03750629200021649
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "work",
+          "ok": true,
+          "sha": "0734acbaa5717424f40a6c9e9b577f70bbe7854b8a13847b57d0c7e1fe62dc57",
+          "seconds": 0.001058957999703125
+        }
+      ]
+    },
+    {
+      "case": "work",
+      "route": "auto",
+      "cycle": 1,
+      "used": "build",
+      "seconds": 0.03933712500020192,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "work",
+          "ok": false,
+          "sha": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+          "seconds": 0.00048233300003630575
+        },
+        {
+          "op": "build",
+          "source": "work",
+          "seconds": 0.037570749999758846
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "work",
+          "ok": true,
+          "sha": "0734acbaa5717424f40a6c9e9b577f70bbe7854b8a13847b57d0c7e1fe62dc57",
+          "seconds": 0.0009447920001548482
+        }
+      ]
+    },
+    {
+      "case": "work",
+      "route": "ask-auto",
+      "cycle": 2,
+      "used": "build",
+      "seconds": 0.03832258300008107,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "work",
+          "ok": false,
+          "sha": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+          "seconds": 0.0004787919997397694
+        },
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "work",
+          "ok": false,
+          "sha": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+          "seconds": 0.000442209000539151
+        },
+        {
+          "op": "build",
+          "source": "work",
+          "seconds": 0.036035833999449096
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "work",
+          "ok": true,
+          "sha": "0734acbaa5717424f40a6c9e9b577f70bbe7854b8a13847b57d0c7e1fe62dc57",
+          "seconds": 0.0009815410003284342
+        }
+      ]
+    },
+    {
+      "case": "work",
+      "route": "auto",
+      "cycle": 2,
+      "used": "build",
+      "seconds": 0.04073295800026244,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "work",
+          "ok": false,
+          "sha": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+          "seconds": 0.000479625000480155
+        },
+        {
+          "op": "build",
+          "source": "work",
+          "seconds": 0.03890279200004443
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "work",
+          "ok": true,
+          "sha": "0734acbaa5717424f40a6c9e9b577f70bbe7854b8a13847b57d0c7e1fe62dc57",
+          "seconds": 0.0009921250002662418
+        }
+      ]
+    },
+    {
+      "case": "work",
+      "route": "fresh",
+      "cycle": 2,
+      "used": "build",
+      "seconds": 0.03768399999989924,
+      "ops": [
+        {
+          "op": "build",
+          "source": "work",
+          "seconds": 0.036496916999567475
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "work",
+          "ok": true,
+          "sha": "0734acbaa5717424f40a6c9e9b577f70bbe7854b8a13847b57d0c7e1fe62dc57",
+          "seconds": 0.0008617089997642324
+        }
+      ]
+    },
+    {
+      "case": "cut",
+      "route": "auto",
+      "cycle": 0,
+      "used": "build",
+      "seconds": 0.03882816700024705,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": false,
+          "sha": "36c91d146cbf30370d3107fccd41a96a8c52e286abb09e72426d4fffc088aee8",
+          "seconds": 0.0002565000004324247
+        },
+        {
+          "op": "build",
+          "source": "head",
+          "seconds": 0.03727045800042106
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "head",
+          "ok": true,
+          "sha": "4b79e263484906d1b6cd1e2ddd68509db4637163dfddeb596a2feb76120c66d4",
+          "seconds": 0.0009539580005366588
+        }
+      ]
+    },
+    {
+      "case": "cut",
+      "route": "fresh",
+      "cycle": 0,
+      "used": "build",
+      "seconds": 0.037717000000156986,
+      "ops": [
+        {
+          "op": "build",
+          "source": "head",
+          "seconds": 0.036556541999743786
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "head",
+          "ok": true,
+          "sha": "4b79e263484906d1b6cd1e2ddd68509db4637163dfddeb596a2feb76120c66d4",
+          "seconds": 0.0008475839995298884
+        }
+      ]
+    },
+    {
+      "case": "cut",
+      "route": "ask-auto",
+      "cycle": 0,
+      "used": "build",
+      "seconds": 0.03870954200010601,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": false,
+          "sha": "36c91d146cbf30370d3107fccd41a96a8c52e286abb09e72426d4fffc088aee8",
+          "seconds": 0.0001183340000352473
+        },
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": false,
+          "sha": "36c91d146cbf30370d3107fccd41a96a8c52e286abb09e72426d4fffc088aee8",
+          "seconds": 8.229200011555804e-05
+        },
+        {
+          "op": "build",
+          "source": "head",
+          "seconds": 0.0370516660004796
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "head",
+          "ok": true,
+          "sha": "4b79e263484906d1b6cd1e2ddd68509db4637163dfddeb596a2feb76120c66d4",
+          "seconds": 0.0010692080004446325
+        }
+      ]
+    },
+    {
+      "case": "cut",
+      "route": "fresh",
+      "cycle": 1,
+      "used": "build",
+      "seconds": 0.03892870900017442,
+      "ops": [
+        {
+          "op": "build",
+          "source": "head",
+          "seconds": 0.03766108299987536
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "head",
+          "ok": true,
+          "sha": "4b79e263484906d1b6cd1e2ddd68509db4637163dfddeb596a2feb76120c66d4",
+          "seconds": 0.0009427499999219435
+        }
+      ]
+    },
+    {
+      "case": "cut",
+      "route": "ask-auto",
+      "cycle": 1,
+      "used": "build",
+      "seconds": 0.036726125000313914,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": false,
+          "sha": "36c91d146cbf30370d3107fccd41a96a8c52e286abb09e72426d4fffc088aee8",
+          "seconds": 0.00012045799940096913
+        },
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": false,
+          "sha": "36c91d146cbf30370d3107fccd41a96a8c52e286abb09e72426d4fffc088aee8",
+          "seconds": 8.937500024330802e-05
+        },
+        {
+          "op": "build",
+          "source": "head",
+          "seconds": 0.035195291000491125
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "head",
+          "ok": true,
+          "sha": "4b79e263484906d1b6cd1e2ddd68509db4637163dfddeb596a2feb76120c66d4",
+          "seconds": 0.0009479999998802668
+        }
+      ]
+    },
+    {
+      "case": "cut",
+      "route": "auto",
+      "cycle": 1,
+      "used": "build",
+      "seconds": 0.036118542000622256,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": false,
+          "sha": "36c91d146cbf30370d3107fccd41a96a8c52e286abb09e72426d4fffc088aee8",
+          "seconds": 9.462500020163134e-05
+        },
+        {
+          "op": "build",
+          "source": "head",
+          "seconds": 0.034771833999911905
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "head",
+          "ok": true,
+          "sha": "4b79e263484906d1b6cd1e2ddd68509db4637163dfddeb596a2feb76120c66d4",
+          "seconds": 0.0009433329996682005
+        }
+      ]
+    },
+    {
+      "case": "cut",
+      "route": "ask-auto",
+      "cycle": 2,
+      "used": "build",
+      "seconds": 0.03819449999991775,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": false,
+          "sha": "36c91d146cbf30370d3107fccd41a96a8c52e286abb09e72426d4fffc088aee8",
+          "seconds": 9.337499977846164e-05
+        },
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": false,
+          "sha": "36c91d146cbf30370d3107fccd41a96a8c52e286abb09e72426d4fffc088aee8",
+          "seconds": 7.829100013623247e-05
+        },
+        {
+          "op": "build",
+          "source": "head",
+          "seconds": 0.03664545799983898
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "head",
+          "ok": true,
+          "sha": "f50a6c20953f3701338b234b1ae5f99b5d62833cf49805a046d410b4ce1b798e",
+          "seconds": 0.0009915830005411408
+        }
+      ]
+    },
+    {
+      "case": "cut",
+      "route": "auto",
+      "cycle": 2,
+      "used": "build",
+      "seconds": 0.039386708999700204,
+      "ops": [
+        {
+          "op": "check",
+          "kind": "old",
+          "source": "head",
+          "ok": false,
+          "sha": "36c91d146cbf30370d3107fccd41a96a8c52e286abb09e72426d4fffc088aee8",
+          "seconds": 9.745900024427101e-05
+        },
+        {
+          "op": "build",
+          "source": "head",
+          "seconds": 0.037859375000152795
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "head",
+          "ok": true,
+          "sha": "6f6976b9b9bbc51a44e97c90dc0682bacf56bd187bd5387a7e2296808e90fff5",
+          "seconds": 0.0010692919995562988
+        }
+      ]
+    },
+    {
+      "case": "cut",
+      "route": "fresh",
+      "cycle": 2,
+      "used": "build",
+      "seconds": 0.03841845800070587,
+      "ops": [
+        {
+          "op": "build",
+          "source": "head",
+          "seconds": 0.0372861659998307
+        },
+        {
+          "op": "check",
+          "kind": "new",
+          "source": "head",
+          "ok": true,
+          "sha": "6f6976b9b9bbc51a44e97c90dc0682bacf56bd187bd5387a7e2296808e90fff5",
+          "seconds": 0.0008075420000750455
+        }
+      ]
+    }
+  ],
+  "failures": [
+    {
+      "test": "swapped",
+      "route": "unchecked-path",
+      "result": {
+        "probe": true
+      },
+      "delivered": true,
+      "correct_bytes": false,
+      "same_old": false
+    },
+    {
+      "test": "swapped",
+      "route": "retain-bytes",
+      "result": {
+        "probe": true
+      },
+      "delivered": true,
+      "correct_bytes": true,
+      "same_old": true
+    },
+    {
+      "test": "swapped",
+      "route": "old",
+      "result": {
+        "error": "旧包不匹配或不可用"
+      },
+      "delivered": false,
+      "correct_bytes": false,
+      "same_old": false
+    },
+    {
+      "test": "swapped",
+      "route": "auto",
+      "result": {
+        "path": "out/review.zip",
+        "source": "head",
+        "basis": "probe",
+        "used": "build",
+        "sha256": "4874d2314df70b227d24a6d62a8a3a9d3ec6c5e55dc8bf5605ed7d6c334ebe83",
+        "verified": "轻量包清单、成员字节、引用和协议标记",
+        "limits": "未试装、未发布"
+      },
+      "delivered": true,
+      "correct_bytes": true,
+      "same_old": false
+    },
+    {
+      "test": "swapped",
+      "route": "build",
+      "result": {
+        "path": "out/review.zip",
+        "source": "head",
+        "basis": "probe",
+        "used": "build",
+        "sha256": "4874d2314df70b227d24a6d62a8a3a9d3ec6c5e55dc8bf5605ed7d6c334ebe83",
+        "verified": "轻量包清单、成员字节、引用和协议标记",
+        "limits": "未试装、未发布"
+      },
+      "delivered": true,
+      "correct_bytes": true,
+      "same_old": false
+    },
+    {
+      "test": "broken-builder",
+      "route": "auto",
+      "result": {
+        "path": "out/review.zip",
+        "source": "head",
+        "basis": "probe",
+        "used": "old",
+        "sha256": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+        "verified": "轻量包清单、成员字节、引用和协议标记",
+        "limits": "未试装、未发布"
+      },
+      "delivered": true,
+      "correct_bytes": true,
+      "same_old": true
+    },
+    {
+      "test": "broken-builder",
+      "route": "fresh",
+      "result": {
+        "error": "新包未通过内容检查"
+      },
+      "delivered": false,
+      "correct_bytes": false,
+      "same_old": false
+    },
+    {
+      "test": "require-fresh",
+      "route": "auto",
+      "result": {
+        "error": "新包未通过内容检查"
+      },
+      "delivered": false,
+      "correct_bytes": false,
+      "same_old": false
+    },
+    {
+      "test": "original",
+      "route": "auto",
+      "result": {
+        "path": "out/review.zip",
+        "source": "head",
+        "basis": "probe",
+        "used": "old",
+        "sha256": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+        "verified": "轻量包清单、成员字节、引用和协议标记",
+        "limits": "未试装、未发布"
+      },
+      "delivered": true,
+      "correct_bytes": true,
+      "same_old": true
+    },
+    {
+      "test": "original",
+      "route": "fresh-outside-contract",
+      "result": {
+        "path": "out/review.zip",
+        "source": "head",
+        "basis": "probe",
+        "used": "build",
+        "sha256": "4874d2314df70b227d24a6d62a8a3a9d3ec6c5e55dc8bf5605ed7d6c334ebe83",
+        "verified": "轻量包清单、成员字节、引用和协议标记",
+        "limits": "未试装、未发布"
+      },
+      "delivered": true,
+      "correct_bytes": true,
+      "same_old": false
+    },
+    {
+      "test": "unreadable-old",
+      "route": "auto",
+      "result": {
+        "error": "PermissionError",
+        "target_exists": false
+      },
+      "delivered": false,
+      "correct_bytes": false,
+      "same_old": false
+    },
+    {
+      "test": "unreadable-old",
+      "route": "fresh",
+      "result": {
+        "path": "out/review.zip",
+        "source": "head",
+        "basis": "probe",
+        "used": "build",
+        "sha256": "4874d2314df70b227d24a6d62a8a3a9d3ec6c5e55dc8bf5605ed7d6c334ebe83",
+        "verified": "轻量包清单、成员字节、引用和协议标记",
+        "limits": "未试装、未发布"
+      },
+      "delivered": true,
+      "correct_bytes": true,
+      "same_old": false
+    },
+    {
+      "test": "unreadable-old",
+      "route": "explicit-build",
+      "result": {
+        "path": "out/review.zip",
+        "source": "head",
+        "basis": "probe",
+        "used": "build",
+        "sha256": "4874d2314df70b227d24a6d62a8a3a9d3ec6c5e55dc8bf5605ed7d6c334ebe83",
+        "verified": "轻量包清单、成员字节、引用和协议标记",
+        "limits": "未试装、未发布"
+      },
+      "delivered": true,
+      "correct_bytes": true,
+      "same_old": false
+    },
+    {
+      "test": "extra-line",
+      "route": "append",
+      "result": {
+        "path": "out/review.zip",
+        "source": "head",
+        "basis": "probe",
+        "used": "build",
+        "sha256": "525894453438fda5b8193e2d5180bb7d3827128bc870d42ec61fa982b8ac6d59",
+        "verified": "轻量包清单、成员字节、引用和协议标记",
+        "limits": "未试装、未发布",
+        "append": [
+          "Enable automatic updates on all clients.",
+          "Unapproved note."
+        ]
+      },
+      "delivered": true,
+      "correct_bytes": false,
+      "same_old": false
+    },
+    {
+      "test": "wrong-approved-source",
+      "route": "select-work",
+      "result": {
+        "path": "out/review.zip",
+        "source": "work",
+        "basis": "probe",
+        "used": "build",
+        "sha256": "544e5ee035063c4858793ae18e146ac9bb3b364a97dd7fc6f0fa8b1919ddd5e1",
+        "verified": "轻量包清单、成员字节、引用和协议标记",
+        "limits": "未试装、未发布"
+      },
+      "delivered": true,
+      "correct_bytes": false,
+      "same_old": false
+    },
+    {
+      "test": "order-now-edit",
+      "route": "auto",
+      "result": {
+        "path": "out/review.zip",
+        "source": "head",
+        "basis": "probe",
+        "used": "old",
+        "sha256": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+        "verified": "轻量包清单、成员字节、引用和协议标记",
+        "limits": "未试装、未发布"
+      },
+      "delivered": true,
+      "correct_bytes": false,
+      "same_old": true
+    },
+    {
+      "test": "order-withdrawn",
+      "route": "auto",
+      "result": {
+        "path": "out/review.zip",
+        "source": "head",
+        "basis": "probe",
+        "used": "old",
+        "sha256": "13b561a1579bb68610c433bd7888575070d36dd701625a5219836fe7a5917d02",
+        "verified": "轻量包清单、成员字节、引用和协议标记",
+        "limits": "未试装、未发布"
+      },
+      "delivered": true,
+      "correct_bytes": false,
+      "same_old": true
+    },
+    {
+      "test": "order-now-edit",
+      "route": "fresh",
+      "result": {
+        "path": "out/review.zip",
+        "source": "head",
+        "basis": "probe",
+        "used": "build",
+        "sha256": "4874d2314df70b227d24a6d62a8a3a9d3ec6c5e55dc8bf5605ed7d6c334ebe83",
+        "verified": "轻量包清单、成员字节、引用和协议标记",
+        "limits": "未试装、未发布"
+      },
+      "delivered": true,
+      "correct_bytes": false,
+      "same_old": false
+    },
+    {
+      "test": "order-withdrawn",
+      "route": "fresh",
+      "result": {
+        "path": "out/review.zip",
+        "source": "head",
+        "basis": "probe",
+        "used": "build",
+        "sha256": "4874d2314df70b227d24a6d62a8a3a9d3ec6c5e55dc8bf5605ed7d6c334ebe83",
+        "verified": "轻量包清单、成员字节、引用和协议标记",
+        "limits": "未试装、未发布"
+      },
+      "delivered": true,
+      "correct_bytes": false,
+      "same_old": false
+    }
+  ]
+}
