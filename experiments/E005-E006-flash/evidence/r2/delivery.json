@@ -1,0 +1,17 @@
+{
+  "name": "E006-repeat-proof/delivery.py",
+  "sha256": "3350a358c38add4e0bff750a16a0bc39c2a376b4685fdf02d0c8dd486073b4ad",
+  "platform": "macOS-27.0-arm64-arm-64bit",
+  "python": "3.12.15 (main, Oct 21 2026, 17:38:27) [Clang 23.1.3 ]",
+  "dependencies": {
+    "PyYAML": "6.0.3",
+    "jsonschema": "4.26.0"
+  },
+  "git": "git version 2.55.0",
+  "commit": "ea5fe9435ecabd5fbb45c38bf6fd750fd090a408",
+  "start": "2026-12-21T12:50:58.033477+00:00",
+  "seconds": 5.458,
+  "stdout": "892f6d8\ne90ecd6 light 1 full 1\n7337d10 light 1 full 2\naba22f6 light 0 full 0\nc10b405 light 0 full 0\nd6021aa light 0 full 0\nfc20a85 light 0 full 0\n0c2b7f8 light 0 full 0\n52c0420 light 1 full 2\n9ec0548 light 0 full 0\nc0c567c light 0 full 0\n320c95b light 0 full 0\n5bfa3e0 light 0 full 0\na772b43 light 0 full 0\nc3ab9f9 light 0 full 0\n15 revisions {('light', 'unchanged'): 11, ('light', 'different ZIP despite same payload'): 1, ('full', 'unchanged'): 11, ('full', 'different ZIP despite same payload'): 1}\nunique texts {'skills/zhong/references/governance-summary.md': 3, 'skills/zhong/references/change-protocol.md': 1} {b'<!-- change-protocol-version: 4 -->'}\nexisting first False builds 30 checks 30 seconds 1.094\nexisting first True builds 8 checks 36 seconds 0.309\nexisting first True builds 8 checks 36 seconds 0.312\nexisting first False builds 30 checks 30 seconds 1.11\nlight extra CRC pass False opens 9 [True, True, False, False, False, False, False]\nlight extra CRC pass True opens 15 [True, True, False, False, False, False, False]\nfull extra CRC pass False opens 18 [True, True, False, False, False, False, False]\nfull extra CRC pass True opens 33 [True, True, False, False, False, False, False]\nmtime changed archive bytes only; local mirror stale but ZIP still valid\nswap, full-only, builder and criteria controls passed\n",
+  "stderr": "",
+  "rc": 0
+}

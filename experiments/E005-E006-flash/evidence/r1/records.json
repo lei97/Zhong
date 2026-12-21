@@ -1,0 +1,17 @@
+{
+  "name": "E006-repeat-proof/records.py",
+  "sha256": "8736d788521f3dac36d8bf868e7af56cc03bffd63d4a4c3006a74073bdd3d662",
+  "platform": "macOS-27.0-arm64-arm-64bit",
+  "python": "3.12.15 (main, Oct 21 2026, 17:38:27) [Clang 23.1.3 ]",
+  "dependencies": {
+    "PyYAML": "6.0.3",
+    "jsonschema": "4.26.0"
+  },
+  "git": "git version 2.55.0",
+  "commit": "ea5fe9435ecabd5fbb45c38bf6fd750fd090a408",
+  "start": "2026-12-21T12:47:41.543296+00:00",
+  "seconds": 12.54,
+  "stdout": "A lines vs A 0 0 ['Ran 27 tests in 0.946s', '', 'OK']\nB lines vs A 6 0 ['Ran 27 tests in 1.080s', '', 'OK']\nC lines vs A 17 0 ['Ran 27 tests in 0.852s', '', 'OK']\nD lines vs A 5 0 ['Ran 27 tests in 0.811s', '', 'OK']\nE lines vs A 16 0 ['Ran 27 tests in 0.816s', '', 'OK']\n6.0.3 repo 34 extra 77\nA differences {} sample ParserError\nB differences {'extra': 10, 'accepted value or verdict differs': 0} sample ValueError\nC differences {} sample ParserError\nD differences {} sample ParserError\nE differences {} sample ParserError\nparser starts {'A': 64, 'B': 34, 'C': 40, 'D': 34, 'E': 34}\nms/corpus {'A': 20.8, 'B': 11.18, 'C': 12.85, 'D': 11.62, 'E': 11.5}\nparser starts {'A': 85, 'B': 77, 'C': 147, 'D': 77, 'E': 77}\nms/corpus {'A': 7.9, 'B': 6.43, 'C': 12.65, 'D': 7.37, 'E': 7.88}\ncold ms {'A': [85, 85, 84, 84, 83, 86], 'E': [84, 82, 83, 83, 82, 82]}\nA peak KiB 1820\nB peak KiB 960\nC peak KiB 960\nD peak KiB 1161\nE peak KiB 960\ndepth probe, recursion limit 1000\nA b: *missing 1 FAIL: 2 YAML records; 2 errors ['aliases forbidden', 'anchors forbidden']\nA plain 1  ['RecursionError']\nB b: *missing 1  ['RecursionError']\nB plain 1  ['RecursionError']\nC b: *missing 1  ['RecursionError']\nC plain 1  ['RecursionError']\nD b: *missing 1 FAIL: 2 YAML records; 2 errors ['aliases forbidden', 'anchors forbidden']\nD plain 1  ['RecursionError']\nE b: *missing 1  ['RecursionError']\nE plain 1  ['RecursionError']\n",
+  "stderr": "",
+  "rc": 0
+}

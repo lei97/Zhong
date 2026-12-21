@@ -1,0 +1,19 @@
+# Local collection environment for this study, including the paid model runner.
+/FULL.local.md
+/METHOD.md
+/controls.py
+/early.py
+/fixtures.py
+/isolated.py
+/measure.py
+/replay_round.py
+/run.py
+/verify.py
+
+# Raw tool output, captured packages, and local harness diagnostics.
+/evidence/*/*/trace.jsonl.gz
+/evidence/*/*/changes.zip
+/evidence/controls.json
+/evidence/postcheck.json
+/evidence/freeze.sha256
+/evidence/*.patch

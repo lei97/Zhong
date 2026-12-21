@@ -1,0 +1,17 @@
+{
+  "name": "E005-governance-cost/replay.py",
+  "sha256": "c6e98fc8a2ef2923d01b9bbb695308c2e574ebf730291b94941f657943191bd9",
+  "platform": "macOS-27.0-arm64-arm-64bit",
+  "python": "3.12.15 (main, Oct 21 2026, 17:38:27) [Clang 23.1.3 ]",
+  "dependencies": {
+    "PyYAML": "6.0.3",
+    "jsonschema": "4.26.0"
+  },
+  "git": "git version 2.55.0",
+  "commit": "ea5fe9435ecabd5fbb45c38bf6fd750fd090a408",
+  "start": "2026-12-21T12:49:05.857249+00:00",
+  "seconds": 6.564,
+  "stdout": "A clean extra dirty authorized hidden missing [link] changed-builder no-git ok ok wrong ok wrong stop wrong wrong ok\nC clean extra dirty authorized hidden missing [link] changed-builder no-git ok ok stop stop stop stop stop wrong stop\nD clean extra dirty authorized hidden missing [link] changed-builder no-git ok ok ok wrong ok ok ok wrong stop\nsnapshot files 156\nsnapshot clean extra dirty authorized hidden missing [link] changed-builder no-git ok ok ok wrong ok ok ok ok stop\nms, direct vs extra test [[33, 33, 32, 33, 32, 32], [112, 112, 112, 112, 112, 112]] [32.5, 112.0]\ncaught omitted\ncaught extra\ncaught changed\nae01b4b source Skill and both ZIPs match\n7337d10 source Skill and both ZIPs match\n52c0420 source Skill and both ZIPs match\nunchanged distribution tests on one source ['ERROR: test_build_ignores_notes_and_obsolete_skill_references (test_distribution.DistributionTests.test_build_ignores_notes_and_obsolete_skill_references)', 'ERROR: test_full_validates_external_project (test_distribution.DistributionTests.test_full_validates_external_project)', 'ERROR: test_light_contains_installable_skill_and_references (test_distribution.DistributionTests.test_light_contains_installable_skill_and_references)', \"ERROR: test_required_inputs_must_be_files (test_distribution.DistributionTests.test_required_inputs_must_be_files) (variant='light', name='skills/zhong/references/records.md')\", \"ERROR: test_required_inputs_must_be_files (test_distribution.DistributionTests.test_required_inputs_must_be_files) (variant='full', name='specifications/terminology.md')\", \"ERROR: test_required_inputs_must_be_files (test_distribution.DistributionTests.test_required_inputs_must_be_files) (variant='light', name='specifications/principles.md')\", \"ERROR: test_required_inputs_must_be_files (test_distribution.DistributionTests.test_required_inputs_must_be_files) (variant='full', name='docs/install.md')\", 'FAILED (errors=7)']\nunrelated copy overwritten True\ntruth 0 [b'PASS: 4 YAML records; 0 errors']\nclean/truth 0 [b'PASS: 4 YAML records; 0 errors']\nclean/examples/valid 0 [b'PASS: 5 YAML records; 0 errors']\nclean/examples/invalid 1 [b'FAIL: 18 YAML records; 17 errors']\nsame protocol, changed schema rejects REQ-101\n",
+  "stderr": "",
+  "rc": 0
+}
