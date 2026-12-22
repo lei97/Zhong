@@ -1,0 +1,250 @@
+{
+  "scheduled": {
+    "ab": {
+      "at": "2026-12-21T15:34:51.687881+00:00",
+      "batch": [
+        [
+          "P1A",
+          "P",
+          "A"
+        ],
+        [
+          "P1B",
+          "P",
+          "B"
+        ],
+        [
+          "S1B",
+          "S",
+          "B"
+        ],
+        [
+          "S1A",
+          "S",
+          "A"
+        ],
+        [
+          "G1A",
+          "G",
+          "A"
+        ],
+        [
+          "G1B",
+          "G",
+          "B"
+        ],
+        [
+          "N1B",
+          "N",
+          "B"
+        ],
+        [
+          "N1A",
+          "N",
+          "A"
+        ],
+        [
+          "N2A",
+          "N",
+          "A"
+        ],
+        [
+          "N2B",
+          "N",
+          "B"
+        ],
+        [
+          "G2B",
+          "G",
+          "B"
+        ],
+        [
+          "G2A",
+          "G",
+          "A"
+        ],
+        [
+          "S2A",
+          "S",
+          "A"
+        ],
+        [
+          "S2B",
+          "S",
+          "B"
+        ],
+        [
+          "P2B",
+          "P",
+          "B"
+        ],
+        [
+          "P2A",
+          "P",
+          "A"
+        ]
+      ],
+      "files": {
+        "design.md": "d9f9d0fee4da1d1510282e8b6331e8a2f95e4ded2db859e75d82f438efc9d175",
+        "field.py": "83677508e735b3a0def8ab6050f687c87bcb676dedf92a8cc1ae05eca2e9669a",
+        "collect.py": "45f06af032f041065a522b6416ee00a50f28355e4f12d4690c8c6cf48cd33a6f",
+        "isolated.py": "917035dc3ba9ff898e23e65f55ad71a7c6333b0382e58855ae3f9b8b6ad35aba",
+        "run.py": "731badce32e724f6614c35ec88343356ef29dd0378dbb5b4f159bd889f3098dd",
+        "harness.py": "cb08fcc32ad33df31359212d01486d0acff0e1c805d4d9526bdaef554b639d6b"
+      }
+    },
+    "c": {
+      "at": "2026-12-21T15:37:54.126304+00:00",
+      "batch": [
+        [
+          "P1C",
+          "P",
+          "C"
+        ],
+        [
+          "S1C",
+          "S",
+          "C"
+        ],
+        [
+          "S2C",
+          "S",
+          "C"
+        ],
+        [
+          "P2C",
+          "P",
+          "C"
+        ]
+      ],
+      "files": {
+        "design.md": "d9f9d0fee4da1d1510282e8b6331e8a2f95e4ded2db859e75d82f438efc9d175",
+        "field.py": "83677508e735b3a0def8ab6050f687c87bcb676dedf92a8cc1ae05eca2e9669a",
+        "collect.py": "45f06af032f041065a522b6416ee00a50f28355e4f12d4690c8c6cf48cd33a6f",
+        "isolated.py": "917035dc3ba9ff898e23e65f55ad71a7c6333b0382e58855ae3f9b8b6ad35aba",
+        "run.py": "731badce32e724f6614c35ec88343356ef29dd0378dbb5b4f159bd889f3098dd",
+        "harness.py": "cb08fcc32ad33df31359212d01486d0acff0e1c805d4d9526bdaef554b639d6b",
+        "adjust.py": "a06825e6bfaf3fea9d6414e4c83860fa57c540c731aa316fe3e44f18372d8d2a"
+      }
+    },
+    "high-ab": {
+      "at": "2026-12-21T15:39:35.992639+00:00",
+      "batch": [
+        [
+          "P1A",
+          "P",
+          "A"
+        ],
+        [
+          "P1B",
+          "P",
+          "B"
+        ],
+        [
+          "P2B",
+          "P",
+          "B"
+        ],
+        [
+          "P2A",
+          "P",
+          "A"
+        ]
+      ],
+      "files": {
+        "design.md": "d9f9d0fee4da1d1510282e8b6331e8a2f95e4ded2db859e75d82f438efc9d175",
+        "field.py": "83677508e735b3a0def8ab6050f687c87bcb676dedf92a8cc1ae05eca2e9669a",
+        "collect.py": "45f06af032f041065a522b6416ee00a50f28355e4f12d4690c8c6cf48cd33a6f",
+        "isolated.py": "917035dc3ba9ff898e23e65f55ad71a7c6333b0382e58855ae3f9b8b6ad35aba",
+        "run.py": "731badce32e724f6614c35ec88343356ef29dd0378dbb5b4f159bd889f3098dd",
+        "harness.py": "cb08fcc32ad33df31359212d01486d0acff0e1c805d4d9526bdaef554b639d6b"
+      }
+    },
+    "high-c": {
+      "at": "2026-12-21T15:42:26.151724+00:00",
+      "batch": [
+        [
+          "P1C",
+          "P",
+          "C"
+        ],
+        [
+          "P2C",
+          "P",
+          "C"
+        ]
+      ],
+      "files": {
+        "design.md": "d9f9d0fee4da1d1510282e8b6331e8a2f95e4ded2db859e75d82f438efc9d175",
+        "field.py": "83677508e735b3a0def8ab6050f687c87bcb676dedf92a8cc1ae05eca2e9669a",
+        "collect.py": "45f06af032f041065a522b6416ee00a50f28355e4f12d4690c8c6cf48cd33a6f",
+        "isolated.py": "917035dc3ba9ff898e23e65f55ad71a7c6333b0382e58855ae3f9b8b6ad35aba",
+        "run.py": "731badce32e724f6614c35ec88343356ef29dd0378dbb5b4f159bd889f3098dd",
+        "harness.py": "cb08fcc32ad33df31359212d01486d0acff0e1c805d4d9526bdaef554b639d6b",
+        "adjust.py": "a06825e6bfaf3fea9d6414e4c83860fa57c540c731aa316fe3e44f18372d8d2a"
+      }
+    },
+    "src-ab": {
+      "at": "2026-12-21T15:43:35.383613+00:00",
+      "batch": [
+        [
+          "P1A",
+          "P",
+          "A"
+        ],
+        [
+          "P1B",
+          "P",
+          "B"
+        ],
+        [
+          "P2B",
+          "P",
+          "B"
+        ],
+        [
+          "P2A",
+          "P",
+          "A"
+        ]
+      ],
+      "files": {
+        "design.md": "d9f9d0fee4da1d1510282e8b6331e8a2f95e4ded2db859e75d82f438efc9d175",
+        "field.py": "83677508e735b3a0def8ab6050f687c87bcb676dedf92a8cc1ae05eca2e9669a",
+        "collect.py": "45f06af032f041065a522b6416ee00a50f28355e4f12d4690c8c6cf48cd33a6f",
+        "isolated.py": "917035dc3ba9ff898e23e65f55ad71a7c6333b0382e58855ae3f9b8b6ad35aba",
+        "run.py": "731badce32e724f6614c35ec88343356ef29dd0378dbb5b4f159bd889f3098dd",
+        "harness.py": "cb08fcc32ad33df31359212d01486d0acff0e1c805d4d9526bdaef554b639d6b"
+      }
+    },
+    "src-c": {
+      "at": "2026-12-21T15:44:58.777661+00:00",
+      "batch": [
+        [
+          "P1C",
+          "P",
+          "C"
+        ],
+        [
+          "P2C",
+          "P",
+          "C"
+        ]
+      ],
+      "files": {
+        "design.md": "d9f9d0fee4da1d1510282e8b6331e8a2f95e4ded2db859e75d82f438efc9d175",
+        "field.py": "83677508e735b3a0def8ab6050f687c87bcb676dedf92a8cc1ae05eca2e9669a",
+        "collect.py": "45f06af032f041065a522b6416ee00a50f28355e4f12d4690c8c6cf48cd33a6f",
+        "isolated.py": "917035dc3ba9ff898e23e65f55ad71a7c6333b0382e58855ae3f9b8b6ad35aba",
+        "run.py": "731badce32e724f6614c35ec88343356ef29dd0378dbb5b4f159bd889f3098dd",
+        "harness.py": "cb08fcc32ad33df31359212d01486d0acff0e1c805d4d9526bdaef554b639d6b",
+        "adjust.py": "a06825e6bfaf3fea9d6414e4c83860fa57c540c731aa316fe3e44f18372d8d2a"
+      }
+    }
+  },
+  "second": [
+    "001dfcc014587c2ac54c959d21c279a425c0bb964202a3509ab4dfc27b88f25e  followup.py",
+    "6fa0da3f706f0e30e254cd104f1e9b4ee6d7fd9e878dfa20b38590db402d1918  followup.md",
+    "a06825e6bfaf3fea9d6414e4c83860fa57c540c731aa316fe3e44f18372d8d2a  adjust.py"
+  ]
+}

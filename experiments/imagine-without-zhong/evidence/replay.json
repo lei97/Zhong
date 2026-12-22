@@ -1,0 +1,361 @@
+{
+  "database": {
+    "files": {
+      "hill": {
+        "sqlite": "ok",
+        "version": 16,
+        "object_digest": "98834a5905b9d212218a840c979e2d4882ef6b26844b68a262e19605e782b657",
+        "bytes": 118784,
+        "sha256": "0ad8468fda082f34ff36f79d704486fe3cbb298e2d53b195db0352058311db8e",
+        "code": 0,
+        "output": "revision=1 objects=1 derivations=0 diagnostics=0",
+        "inspect_ms": 76.684,
+        "total_ms": 77.184
+      },
+      "lake": {
+        "sqlite": "ok",
+        "version": 16,
+        "object_digest": "98834a5905b9d212218a840c979e2d4882ef6b26844b68a262e19605e782b657",
+        "bytes": 49152,
+        "sha256": "d290b8367e02c942d9abae85f46ab1252eef06b0fc43797aca15e0e84dd5ebef",
+        "code": 1,
+        "output": "project contains an unsupported database schema",
+        "inspect_ms": 5.009,
+        "total_ms": 5.584
+      },
+      "restored_schema": {
+        "sqlite": "ok",
+        "version": 16,
+        "object_digest": "98834a5905b9d212218a840c979e2d4882ef6b26844b68a262e19605e782b657",
+        "bytes": 118784,
+        "sha256": "b92c4f9b2eef421267d8770f0a56edd821abbe420b5b32e0a3359f1f93b96943",
+        "code": 0,
+        "output": "revision=1 objects=1 derivations=0 diagnostics=0",
+        "inspect_ms": 4.743,
+        "total_ms": 5.184
+      }
+    },
+    "ddl_count": 7,
+    "cli_sha": "a19e8b74ac8bf683dcfe0a137c4895f7aa99c147ee3d14121dc5503bf835c3ac",
+    "provenance_bytes": 547,
+    "record_generation_ms": 0.683,
+    "identical_recipe_replays": 2
+  },
+  "garden": {
+    "2": {
+      "PASS": 39,
+      "first_exhausted_line": null,
+      "passes_before_stop": 39,
+      "renderer": [
+        "Apple M1 Pro Metal"
+      ],
+      "frames": 4,
+      "nonuniform_visible": 4,
+      "absent": [],
+      "transparent": 1,
+      "files": {
+        "00-imagine-menu.png": {
+          "sha256": "5be9c38bb9a0c64f40100ea689a09ecb68cee608dccf828dbc58283b8308af15",
+          "size": [
+            2560,
+            1440
+          ],
+          "transparent": false,
+          "rgba_zero": false,
+          "uniform": false
+        },
+        "01-native-garden-uniform-1.png": {
+          "sha256": "14f9f0eff86a510096c18319663b48376c9b1ff94cc1d1583c596e507298462b",
+          "size": [
+            2360,
+            1908
+          ],
+          "transparent": true,
+          "rgba_zero": true,
+          "uniform": true
+        },
+        "01-native-garden.png": {
+          "sha256": "62f8300e77a3c7609207960d2d3fe03bfe707a586bd595e348cba7c9f4522d7f",
+          "size": [
+            2360,
+            1908
+          ],
+          "transparent": false,
+          "rgba_zero": false,
+          "uniform": false
+        },
+        "02-native-water.png": {
+          "sha256": "82f19e23bdf93d445f33c5f938e96bc41bfb4cf9dca1e1cd67228e981631a4a6",
+          "size": [
+            2360,
+            1908
+          ],
+          "transparent": false,
+          "rgba_zero": false,
+          "uniform": false
+        },
+        "03-restored-native.png": {
+          "sha256": "820c7347775ce17284068deca1545355c6ef4b399f23aa18203a4199ef047078",
+          "size": [
+            2360,
+            1908
+          ],
+          "transparent": false,
+          "rgba_zero": false,
+          "uniform": false
+        }
+      }
+    },
+    "3": {
+      "PASS": 36,
+      "first_exhausted_line": 40,
+      "passes_before_stop": 0,
+      "renderer": [
+        "Apple M1 Pro Metal"
+      ],
+      "frames": 5,
+      "nonuniform_visible": 0,
+      "absent": [
+        "00-imagine-menu.png",
+        "01-native-garden.png",
+        "02-native-water.png",
+        "02b-native-ripple.png",
+        "03-restored-native.png"
+      ],
+      "transparent": 15,
+      "files": {
+        "00-imagine-menu-uniform-1.png": {
+          "sha256": "48a8a2fd70414b3d1550730ba5359136380aa9ffe24e969a46a3745547f1439f",
+          "size": [
+            2560,
+            1440
+          ],
+          "transparent": true,
+          "rgba_zero": true,
+          "uniform": true
+        },
+        "00-imagine-menu-uniform-2.png": {
+          "sha256": "48a8a2fd70414b3d1550730ba5359136380aa9ffe24e969a46a3745547f1439f",
+          "size": [
+            2560,
+            1440
+          ],
+          "transparent": true,
+          "rgba_zero": true,
+          "uniform": true
+        },
+        "00-imagine-menu-uniform-3.png": {
+          "sha256": "48a8a2fd70414b3d1550730ba5359136380aa9ffe24e969a46a3745547f1439f",
+          "size": [
+            2560,
+            1440
+          ],
+          "transparent": true,
+          "rgba_zero": true,
+          "uniform": true
+        },
+        "01-native-garden-uniform-1.png": {
+          "sha256": "5990a7f4db46ffe24179e4a7b26f7dfa6d64aaf872ca5741dcdd13f00cea4678",
+          "size": [
+            2360,
+            1900
+          ],
+          "transparent": true,
+          "rgba_zero": true,
+          "uniform": true
+        },
+        "01-native-garden-uniform-2.png": {
+          "sha256": "5990a7f4db46ffe24179e4a7b26f7dfa6d64aaf872ca5741dcdd13f00cea4678",
+          "size": [
+            2360,
+            1900
+          ],
+          "transparent": true,
+          "rgba_zero": true,
+          "uniform": true
+        },
+        "01-native-garden-uniform-3.png": {
+          "sha256": "5990a7f4db46ffe24179e4a7b26f7dfa6d64aaf872ca5741dcdd13f00cea4678",
+          "size": [
+            2360,
+            1900
+          ],
+          "transparent": true,
+          "rgba_zero": true,
+          "uniform": true
+        },
+        "02-native-water-uniform-1.png": {
+          "sha256": "5990a7f4db46ffe24179e4a7b26f7dfa6d64aaf872ca5741dcdd13f00cea4678",
+          "size": [
+            2360,
+            1900
+          ],
+          "transparent": true,
+          "rgba_zero": true,
+          "uniform": true
+        },
+        "02-native-water-uniform-2.png": {
+          "sha256": "5990a7f4db46ffe24179e4a7b26f7dfa6d64aaf872ca5741dcdd13f00cea4678",
+          "size": [
+            2360,
+            1900
+          ],
+          "transparent": true,
+          "rgba_zero": true,
+          "uniform": true
+        },
+        "02-native-water-uniform-3.png": {
+          "sha256": "5990a7f4db46ffe24179e4a7b26f7dfa6d64aaf872ca5741dcdd13f00cea4678",
+          "size": [
+            2360,
+            1900
+          ],
+          "transparent": true,
+          "rgba_zero": true,
+          "uniform": true
+        },
+        "02b-native-ripple-uniform-1.png": {
+          "sha256": "5990a7f4db46ffe24179e4a7b26f7dfa6d64aaf872ca5741dcdd13f00cea4678",
+          "size": [
+            2360,
+            1900
+          ],
+          "transparent": true,
+          "rgba_zero": true,
+          "uniform": true
+        },
+        "02b-native-ripple-uniform-2.png": {
+          "sha256": "5990a7f4db46ffe24179e4a7b26f7dfa6d64aaf872ca5741dcdd13f00cea4678",
+          "size": [
+            2360,
+            1900
+          ],
+          "transparent": true,
+          "rgba_zero": true,
+          "uniform": true
+        },
+        "02b-native-ripple-uniform-3.png": {
+          "sha256": "5990a7f4db46ffe24179e4a7b26f7dfa6d64aaf872ca5741dcdd13f00cea4678",
+          "size": [
+            2360,
+            1900
+          ],
+          "transparent": true,
+          "rgba_zero": true,
+          "uniform": true
+        },
+        "03-restored-native-uniform-1.png": {
+          "sha256": "5990a7f4db46ffe24179e4a7b26f7dfa6d64aaf872ca5741dcdd13f00cea4678",
+          "size": [
+            2360,
+            1900
+          ],
+          "transparent": true,
+          "rgba_zero": true,
+          "uniform": true
+        },
+        "03-restored-native-uniform-2.png": {
+          "sha256": "5990a7f4db46ffe24179e4a7b26f7dfa6d64aaf872ca5741dcdd13f00cea4678",
+          "size": [
+            2360,
+            1900
+          ],
+          "transparent": true,
+          "rgba_zero": true,
+          "uniform": true
+        },
+        "03-restored-native-uniform-3.png": {
+          "sha256": "5990a7f4db46ffe24179e4a7b26f7dfa6d64aaf872ca5741dcdd13f00cea4678",
+          "size": [
+            2360,
+            1900
+          ],
+          "transparent": true,
+          "rgba_zero": true,
+          "uniform": true
+        }
+      }
+    }
+  },
+  "butterfly": {
+    "original": {
+      "queue": [
+        "Down",
+        "Up",
+        "AwaitResult",
+        "CheckFrame",
+        "Shot(\"preview.png\")",
+        "Activate(\"Save project\")",
+        "SaveCopy(true)",
+        "Activate(\"Show request details\")",
+        "CaptureReply",
+        "Activate(\"Hide request details\")",
+        "Activate(\"Keep attempt\")",
+        "Activate(\"Save project\")",
+        "SaveCopy(false)"
+      ],
+      "interrupted_before": {
+        "CheckFrame": {
+          "raw_step_ran": false,
+          "save_step_ran": false,
+          "checked_draft": false
+        },
+        "CaptureReply": {
+          "raw_step_ran": false,
+          "save_step_ran": true,
+          "checked_draft": true
+        },
+        "SaveCopy(true)": {
+          "raw_step_ran": false,
+          "save_step_ran": true,
+          "checked_draft": false
+        },
+        "Shot(\"preview.png\")": {
+          "raw_step_ran": false,
+          "save_step_ran": false,
+          "checked_draft": false
+        }
+      }
+    },
+    "moved": {
+      "queue": [
+        "Down",
+        "Up",
+        "AwaitResult",
+        "Activate(\"Show request details\")",
+        "CaptureReply",
+        "Activate(\"Hide request details\")",
+        "Activate(\"Save project\")",
+        "SaveCopy(true)",
+        "CheckFrame",
+        "Shot(\"preview.png\")",
+        "Activate(\"Keep attempt\")",
+        "Activate(\"Save project\")",
+        "SaveCopy(false)"
+      ],
+      "interrupted_before": {
+        "CheckFrame": {
+          "raw_step_ran": true,
+          "save_step_ran": true,
+          "checked_draft": true
+        },
+        "CaptureReply": {
+          "raw_step_ran": false,
+          "save_step_ran": false,
+          "checked_draft": false
+        },
+        "SaveCopy(true)": {
+          "raw_step_ran": true,
+          "save_step_ran": true,
+          "checked_draft": false
+        },
+        "Shot(\"preview.png\")": {
+          "raw_step_ran": true,
+          "save_step_ran": true,
+          "checked_draft": true
+        }
+      }
+    }
+  },
+  "seconds": 2.1658
+}

@@ -1,0 +1,97 @@
+{
+  "files": {
+    "empty": {
+      "state": {
+        "objects": 0,
+        "groups": 0,
+        "exploration": 0
+      },
+      "code": 0,
+      "output": "revision=0 objects=0 derivations=0 diagnostics=0",
+      "sha256": "40ae6295337d81cd748d962e3cfe4deaa7b02817f98f962f7be1441638a0983a"
+    },
+    "pending": {
+      "state": {
+        "objects": 0,
+        "groups": 0,
+        "exploration": 1
+      },
+      "code": 0,
+      "output": "revision=0 objects=0 derivations=0 diagnostics=0",
+      "sha256": "7c486befd5ab387c8d7e11ee5757a0b95c67fe20919363e127c8c56f3560a1c1"
+    },
+    "second-live": {
+      "state": {
+        "objects": 0,
+        "groups": 0,
+        "exploration": 1
+      },
+      "code": 0,
+      "output": "revision=0 objects=0 derivations=0 diagnostics=0",
+      "sha256": "11dfef0107367236dc182a9bed1da249df0a7a83b6430ac9ffe94429a3a0c38d"
+    },
+    "owned": {
+      "state": {
+        "objects": 5,
+        "groups": 0,
+        "exploration": 0
+      },
+      "code": 1,
+      "output": "legacy flat program query is unsupported for owned trees",
+      "sha256": "efdd0758ec7861f342d099ea645a1bbc9780c78a4bf585d7b4835963407cd6fa",
+      "open_probe": 0,
+      "session": "owned.imagine: revision=0 objects=5 state=Synchronized tree=true materials=Some(0) diagnostics=[] attempt=false dirty=PersistenceStatus { definition_dirty: false, cache_dirty: false }"
+    },
+    "kept": {
+      "state": {
+        "objects": 32,
+        "groups": 0,
+        "exploration": 0
+      },
+      "code": 1,
+      "output": "legacy flat program query is unsupported for owned trees",
+      "sha256": "199c7045f1f576b689e5ab0905f4a058bbac5af398501cc924a390568a554ca4",
+      "open_probe": 0,
+      "session": "owned.imagine: revision=1 objects=32 state=Synchronized tree=true materials=Some(0) diagnostics=[] attempt=false dirty=PersistenceStatus { definition_dirty: false, cache_dirty: false }"
+    }
+  },
+  "garden": {
+    "2": {
+      "required": [
+        "00-imagine-menu.png",
+        "01-native-garden.png",
+        "02-native-water.png",
+        "03-restored-native.png"
+      ],
+      "current": [
+        "00-imagine-menu.png",
+        "01-native-garden.png",
+        "02-native-water.png",
+        "03-restored-native.png"
+      ],
+      "at_first_exhaustion": 39,
+      "at_end": 39,
+      "frames_complete": true,
+      "index": "39\tApple M1 Pro Metal\n"
+    },
+    "synthetic_one_missing": false,
+    "3": {
+      "required": [
+        "00-imagine-menu.png",
+        "01-native-garden.png",
+        "02-native-water.png",
+        "02b-native-ripple.png",
+        "03-restored-native.png"
+      ],
+      "current": [],
+      "at_first_exhaustion": 0,
+      "at_end": 36,
+      "frames_complete": false,
+      "index": "36\tApple M1 Pro Metal\n"
+    },
+    "synthetic_stale_files": {
+      "file_exists_only": true,
+      "current_run_capture": false
+    }
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "periods": [
+    {
+      "sessions": 13,
+      "turns": 118,
+      "positive_sessions": 11,
+      "statuses": {
+        "completed": 93,
+        "failed": 20,
+        "interrupted": 5
+      },
+      "indexed": 39,
+      "completed_indexed": 30,
+      "entry_commands": {
+        "text_search": 2,
+        "text_read": 33,
+        "path_probe": 5
+      },
+      "nonzero_entry": 0,
+      "entry_read_turns": 32,
+      "sessions_AGENTS_command": 13,
+      "visible_thread_labels": {
+        "gpt-6.2-sol": 7,
+        "deepseek/deepseek-flash": 1,
+        "codex/gpt-6.2-sol": 4,
+        "gpt-6.2-astra": 1
+      }
+    },
+    {
+      "sessions": 9,
+      "turns": 65,
+      "positive_sessions": 2,
+      "statuses": {
+        "completed": 48,
+        "interrupted": 7,
+        "failed": 10
+      },
+      "indexed": 6,
+      "completed_indexed": 5,
+      "entry_commands": {
+        "text_read": 6,
+        "path_probe": 2
+      },
+      "nonzero_entry": 0,
+      "entry_read_turns": 6,
+      "sessions_AGENTS_command": 9,
+      "visible_thread_labels": {
+        "gpt-6.1-sol": 1,
+        "codex/gpt-6.3-astra": 3,
+        "gpt-6.3-astra": 5
+      }
+    }
+  ],
+  "manifests": [
+    [
+      ".imagine-experiments/magpie-creation/SHA256SUMS",
+      "ca1797c65ada1256480e3dbf668458d02c1e045ddf61e66dc4789ff020cd0f95",
+      209
+    ],
+    [
+      ".imagine-experiments/rule-controls/20261204-e01/SHA256SUMS",
+      "39c18ef800540433d1a432410e7e0838329553c5f4b5cae2b5f02ed7c2aafbd8",
+      8
+    ],
+    [
+      ".imagine-experiments/rule-controls-native/20261204-e01-b/SHA256SUMS",
+      "b621cc95213da9b275423096f54e0f2750e73da67945bd20a93d6214f9462252",
+      31
+    ],
+    [
+      ".imagine-experiments/cross-model-creation/20261204-e02/SHA256SUMS",
+      "980f54223e6150058b95a17934846be3fedecef148f55ae8b07f76dea77ea23d",
+      58
+    ],
+    [
+      ".imagine-experiments/audio-world/20261204-e04/SHA256SUMS",
+      "874df4f7e755a5101603900123a45b52d92e872bc94aa95e208ecf9e11dd4b6f",
+      43
+    ],
+    [
+      ".imagine-experiments/audio-world/20261205-e04-tree-joins/SHA256SUMS",
+      "7f26ceb3b549e877f7c4770dd6673cfd004247f4a0b9128fc13ebc870cf20f7a",
+      28
+    ],
+    [
+      ".imagine-experiments/workspace-creation/2026-12-03-svg-live-butterfly/evidence.sha256",
+      "4b7af3c9c030162eaeb38042a87b8f60fcf73fee351e6ca3d6968c6e79611959",
+      22
+    ],
+    [
+      ".imagine-experiments/workspace-creation/2026-12-06-svg-live-butterfly/evidence.sha256",
+      "a961de305ab4717528266491d1330944a404e868f3efa8e3210c899574a97f8a",
+      87
+    ],
+    [
+      ".imagine-experiments/architecture-complexity/2026-12-07-e01/evidence/frozen-evidence.sha256",
+      "a6e4ad249c7fc423b2f26fbd69349beb7e73e6a30db00623efa94d1db997da5d",
+      109
+    ],
+    [
+      ".imagine-experiments/architecture-complexity/2026-12-08-e02/evidence/frozen-evidence.sha256",
+      "4b57b31d25099ea615af96f6399cf0839df7874bbf2a2c4d23154a89559a32d9",
+      110
+    ],
+    [
+      ".imagine-experiments/continuous-creation/2026-12-11-e03-baseline/artifacts-sha256.json",
+      "b38d342135f97c489215256475431f2bc6e5f42e93545a30886a3dc9abf57142",
+      49
+    ],
+    [
+      ".imagine-experiments/continuous-creation/2026-12-11-e03-first/artifacts-sha256.json",
+      "dff2f2607f5cf45bc63aeb188ab8326e6a9568d6aebb4c462280dc3d97a1d6e4",
+      48
+    ],
+    [
+      ".imagine-experiments/continuous-creation/2026-12-11-e03-ambiguous/artifacts-sha256.json",
+      "efd4170c21a3b8672bb6fa58a2c6b994a4ad98afddcd7b2f6f13ceb5003f93d5",
+      48
+    ],
+    [
+      ".imagine-experiments/continuous-creation/2026-12-11-e03-missing/artifacts-sha256.json",
+      "01c3725c9cc6380ceaf3e1a3fbf71f1cbb07bd2163f7d6926495a942368c2676",
+      48
+    ]
+  ],
+  "total": 898,
+  "availability": {
+    "Q05": {
+      "turn_models": {
+        "gpt-6.3-astra": 2
+      },
+      "catalog_messages": 1,
+      "project_instruction_messages": 1
+    },
+    "Q06": {
+      "turn_models": {
+        "gpt-6.3-astra": 1
+      },
+      "catalog_messages": 1,
+      "project_instruction_messages": 1
+    },
+    "Q07": {
+      "turn_models": {
+        "gpt-6.3-astra": 5
+      },
+      "catalog_messages": 1,
+      "project_instruction_messages": 1
+    },
+    "Q08": {
+      "turn_models": {
+        "gpt-6.3-astra": 6
+      },
+      "catalog_messages": 1,
+      "project_instruction_messages": 1
+    },
+    "Q09": {
+      "turn_models": {
+        "gpt-6.3-astra": 14
+      },
+      "catalog_messages": 1,
+      "project_instruction_messages": 1
+    }
+  },
+  "observations": {
+    "report": "eef031451edd98c6caf2b06af00076b47698ce85c1cb5bdbcf379dcd18835a23",
+    "guide": {
+      "1d30455": "01f753631e6d89c5b4f900af6b416a240b15d3ee0bb51a443d880172f6faf807",
+      "de472c7": "01f753631e6d89c5b4f900af6b416a240b15d3ee0bb51a443d880172f6faf807",
+      "389212e": "01f753631e6d89c5b4f900af6b416a240b15d3ee0bb51a443d880172f6faf807",
+      "2c4af6b": "01f753631e6d89c5b4f900af6b416a240b15d3ee0bb51a443d880172f6faf807",
+      "bb6096d": "01f753631e6d89c5b4f900af6b416a240b15d3ee0bb51a443d880172f6faf807"
+    },
+    "snapshot": {
+      "trace_lines": 1407,
+      "sha": "7f3a604e9184a81a7d9ab3c39268e3044c83e2763afcd75789e4b9f71d4756fa",
+      "identical_databases": 95,
+      "file_list_digest": "d0ed4a5c179096fd02c253f415470d9823c4d812bcc04c0d8a80c4299acdc9ef"
+    },
+    "structure": {
+      "control": [
+        "flat-reopen syncs=2 canonical=Some(2) draft=None state=Synchronized counters=[3, 3, 1]"
+      ],
+      "h2": [
+        "flat-reopen syncs=1 canonical=Some(1) draft=None state=Synchronized counters=[2, 2, 1]"
+      ],
+      "revision": [
+        "H3: saved_revision=1 restored_revision=3 actual_dirty=false revision_only_dirty=true"
+      ],
+      "control_keep": [
+        "radius=36 presented_differs=false kept=true formal_preserved=false attempt_retained=false",
+        "radius=75 presented_differs=true kept=false formal_preserved=true attempt_retained=true"
+      ],
+      "h6_keep": [
+        "radius=36 presented_differs=false kept=true formal_preserved=false attempt_retained=false",
+        "radius=75 presented_differs=true kept=true formal_preserved=false attempt_retained=false"
+      ]
+    },
+    "butterfly": [
+      "transport outcome=received http_status=200 curl_exit=0 response_bytes=3468 elapsed_ms=5456",
+      "worker reply_bytes=3001",
+      "publication outcome=preview",
+      "The desktop offers Keep attempt for the returned creation",
+      "no native composite: None"
+    ]
+  }
+}
