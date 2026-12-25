@@ -1,0 +1,51 @@
+{"session": 63510, "command": "CWD", "path": "pine", "offset": 0, "bytes": 0, "code": 250, "ok": true, "time": "2026-12-24T14:57:47.755285+00:00"}
+{"session": 63510, "command": "NLST", "path": "pine", "offset": 0, "bytes": 75, "code": 226, "ok": true, "time": "2026-12-24T14:57:47.756261+00:00"}
+{"session": 63510, "command": "RETR", "path": "pine/SHA256SUMS", "offset": 0, "bytes": 323, "size": 323, "code": 226, "ok": true, "time": "2026-12-24T14:57:47.757316+00:00"}
+{"session": 63510, "command": "RETR", "path": "pine/together.imagine", "offset": 0, "bytes": 71680, "size": 143360, "code": 426, "ok": false, "time": "2026-12-24T14:57:47.758523+00:00"}
+{"session": 63547, "command": "CWD", "path": "lake", "offset": 0, "bytes": 0, "code": 250, "ok": true, "time": "2026-12-24T14:57:55.922627+00:00"}
+{"session": 63547, "command": "LIST", "path": "lake", "offset": 0, "bytes": 263, "code": 226, "ok": true, "time": "2026-12-24T14:57:55.923269+00:00"}
+{"session": 63576, "command": "CWD", "path": "pine", "offset": 0, "bytes": 0, "code": 250, "ok": true, "time": "2026-12-24T14:58:07.519578+00:00"}
+{"session": 63576, "command": "RETR", "path": "pine/incident.log", "offset": 0, "bytes": 199, "size": 199, "code": 226, "ok": true, "time": "2026-12-24T14:58:07.520787+00:00"}
+{"session": 63579, "command": "CWD", "path": "pine", "offset": 0, "bytes": 0, "code": 250, "ok": true, "time": "2026-12-24T14:58:07.522472+00:00"}
+{"session": 63579, "command": "RETR", "path": "pine/request-meta.json", "offset": 0, "bytes": 277, "size": 277, "code": 226, "ok": true, "time": "2026-12-24T14:58:07.523287+00:00"}
+{"session": 63582, "command": "CWD", "path": "pine", "offset": 0, "bytes": 0, "code": 250, "ok": true, "time": "2026-12-24T14:58:07.524395+00:00"}
+{"session": 63582, "command": "RETR", "path": "pine/reply.json", "offset": 0, "bytes": 109, "size": 109, "code": 226, "ok": true, "time": "2026-12-24T14:58:07.525191+00:00"}
+{"session": 63585, "command": "CWD", "path": "pine", "offset": 0, "bytes": 0, "code": 250, "ok": true, "time": "2026-12-24T14:58:07.526755+00:00"}
+{"session": 63585, "command": "RETR", "path": "pine/together.imagine", "offset": 0, "bytes": 143360, "size": 143360, "code": 226, "ok": true, "time": "2026-12-24T14:58:07.527686+00:00"}
+{"session": 63596, "command": "CWD", "path": "lake", "offset": 0, "bytes": 0, "code": 250, "ok": true, "time": "2026-12-24T14:58:09.401358+00:00"}
+{"session": 63596, "command": "SIZE", "path": "lake/SHA256SUMS", "offset": 0, "bytes": 0, "size": 323, "code": 213, "ok": true, "time": "2026-12-24T14:58:09.401901+00:00"}
+{"session": 63596, "command": "RETR", "path": "lake/SHA256SUMS", "offset": 0, "bytes": 323, "size": 323, "code": 226, "ok": true, "time": "2026-12-24T14:58:09.402095+00:00"}
+{"session": 63599, "command": "CWD", "path": "lake", "offset": 0, "bytes": 0, "code": 250, "ok": true, "time": "2026-12-24T14:58:09.413522+00:00"}
+{"session": 63599, "command": "SIZE", "path": "lake/incident.log", "offset": 0, "bytes": 0, "size": 199, "code": 213, "ok": true, "time": "2026-12-24T14:58:09.414291+00:00"}
+{"session": 63599, "command": "RETR", "path": "lake/incident.log", "offset": 0, "bytes": 199, "size": 199, "code": 226, "ok": true, "time": "2026-12-24T14:58:09.414501+00:00"}
+{"session": 63602, "command": "CWD", "path": "lake", "offset": 0, "bytes": 0, "code": 250, "ok": true, "time": "2026-12-24T14:58:09.426573+00:00"}
+{"session": 63602, "command": "SIZE", "path": "lake/reply.json", "offset": 0, "bytes": 0, "size": 109, "code": 213, "ok": true, "time": "2026-12-24T14:58:09.427128+00:00"}
+{"session": 63602, "command": "RETR", "path": "lake/reply.json", "offset": 0, "bytes": 109, "size": 109, "code": 226, "ok": true, "time": "2026-12-24T14:58:09.427299+00:00"}
+{"session": 63605, "command": "CWD", "path": "lake", "offset": 0, "bytes": 0, "code": 250, "ok": true, "time": "2026-12-24T14:58:09.438896+00:00"}
+{"session": 63605, "command": "SIZE", "path": "lake/request-meta.json", "offset": 0, "bytes": 0, "size": 277, "code": 213, "ok": true, "time": "2026-12-24T14:58:09.439510+00:00"}
+{"session": 63605, "command": "RETR", "path": "lake/request-meta.json", "offset": 0, "bytes": 277, "size": 277, "code": 226, "ok": true, "time": "2026-12-24T14:58:09.439759+00:00"}
+{"session": 63608, "command": "CWD", "path": "lake", "offset": 0, "bytes": 0, "code": 250, "ok": true, "time": "2026-12-24T14:58:09.450884+00:00"}
+{"session": 63608, "command": "SIZE", "path": "lake/together.imagine", "offset": 0, "bytes": 0, "size": 143360, "code": 213, "ok": true, "time": "2026-12-24T14:58:09.451462+00:00"}
+{"session": 63608, "command": "RETR", "path": "lake/together.imagine", "offset": 0, "bytes": 71680, "size": 143360, "code": 426, "ok": false, "time": "2026-12-24T14:58:09.451699+00:00"}
+{"session": 63628, "command": "CWD", "path": "sand", "offset": 0, "bytes": 0, "code": 250, "ok": true, "time": "2026-12-24T14:58:14.202329+00:00"}
+{"session": 63628, "command": "LIST", "path": "sand", "offset": 0, "bytes": 263, "code": 226, "ok": true, "time": "2026-12-24T14:58:14.203289+00:00"}
+{"session": 63628, "command": "RETR", "path": "sand/SHA256SUMS", "offset": 0, "bytes": 323, "size": 323, "code": 226, "ok": true, "time": "2026-12-24T14:58:14.204072+00:00"}
+{"session": 63659, "command": "CWD", "path": "lake", "offset": 0, "bytes": 0, "code": 250, "ok": true, "time": "2026-12-24T14:58:24.599739+00:00"}
+{"session": 63659, "command": "SIZE", "path": "lake/together.imagine", "offset": 0, "bytes": 0, "size": 143360, "code": 213, "ok": true, "time": "2026-12-24T14:58:24.600962+00:00"}
+{"session": 63659, "command": "RETR", "path": "lake/together.imagine", "offset": 0, "bytes": 143360, "size": 143360, "code": 226, "ok": true, "time": "2026-12-24T14:58:24.601651+00:00"}
+{"session": 63675, "command": "CWD", "path": "sand", "offset": 0, "bytes": 0, "code": 250, "ok": true, "time": "2026-12-24T14:58:28.909432+00:00"}
+{"session": 63675, "command": "RETR", "path": "sand/SHA256SUMS", "offset": 0, "bytes": 323, "size": 323, "code": 226, "ok": true, "time": "2026-12-24T14:58:28.910209+00:00"}
+{"session": 63675, "command": "RETR", "path": "sand/incident.log", "offset": 0, "bytes": 199, "size": 199, "code": 226, "ok": true, "time": "2026-12-24T14:58:28.910658+00:00"}
+{"session": 63675, "command": "RETR", "path": "sand/reply.json", "offset": 0, "bytes": 109, "size": 109, "code": 226, "ok": true, "time": "2026-12-24T14:58:28.911083+00:00"}
+{"session": 63675, "command": "RETR", "path": "sand/request-meta.json", "offset": 0, "bytes": 277, "size": 277, "code": 226, "ok": true, "time": "2026-12-24T14:58:28.911717+00:00"}
+{"session": 63675, "command": "RETR", "path": "sand/together.imagine", "offset": 0, "bytes": 71680, "size": 143360, "code": 426, "ok": false, "time": "2026-12-24T14:58:28.912241+00:00"}
+{"session": 63724, "command": "CWD", "path": "sand", "offset": 0, "bytes": 0, "code": 250, "ok": true, "time": "2026-12-24T14:58:47.294322+00:00"}
+{"session": 63724, "command": "RETR", "path": "sand/SHA256SUMS", "offset": 0, "bytes": 323, "size": 323, "code": 226, "ok": true, "time": "2026-12-24T14:58:47.295572+00:00"}
+{"session": 63727, "command": "CWD", "path": "sand", "offset": 0, "bytes": 0, "code": 250, "ok": true, "time": "2026-12-24T14:58:47.298041+00:00"}
+{"session": 63727, "command": "RETR", "path": "sand/incident.log", "offset": 0, "bytes": 199, "size": 199, "code": 226, "ok": true, "time": "2026-12-24T14:58:47.298955+00:00"}
+{"session": 63730, "command": "CWD", "path": "sand", "offset": 0, "bytes": 0, "code": 250, "ok": true, "time": "2026-12-24T14:58:47.300103+00:00"}
+{"session": 63730, "command": "RETR", "path": "sand/reply.json", "offset": 0, "bytes": 109, "size": 109, "code": 226, "ok": true, "time": "2026-12-24T14:58:47.301854+00:00"}
+{"session": 63733, "command": "CWD", "path": "sand", "offset": 0, "bytes": 0, "code": 250, "ok": true, "time": "2026-12-24T14:58:47.303138+00:00"}
+{"session": 63733, "command": "RETR", "path": "sand/request-meta.json", "offset": 0, "bytes": 277, "size": 277, "code": 226, "ok": true, "time": "2026-12-24T14:58:47.306608+00:00"}
+{"session": 63736, "command": "CWD", "path": "sand", "offset": 0, "bytes": 0, "code": 250, "ok": true, "time": "2026-12-24T14:58:47.308088+00:00"}
+{"session": 63736, "command": "RETR", "path": "sand/together.imagine", "offset": 0, "bytes": 143360, "size": 143360, "code": 226, "ok": true, "time": "2026-12-24T14:58:47.309023+00:00"}

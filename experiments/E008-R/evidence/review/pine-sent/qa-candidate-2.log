@@ -1,0 +1,10 @@
+   Compiling imagine-application v0.1.0 (E008-R/local/review-pine-sent/qa/crates/application)
+    Finished `test` profile [unoptimized] target(s) in 0.51s
+     Running tests/creation_failure_diagnostic.rs (target/debug/deps/creation_failure_diagnostic-7284aa4e0f56f2de)
+
+running 2 tests
+test stop_with_null_content_explains_the_malformed_message_not_a_length_limit ... ok
+test truncated_chat_reply_explains_the_output_length_limit ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+

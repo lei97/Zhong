@@ -1,0 +1,17 @@
+{
+  "patch": "83a6efb94e01395b2b40f88d04dc6224200c1dadc9390b1245acdd0bd68e29b3",
+  "replay": "7d012c044957868805aa68cc8b64e572a04a518c225c7aee8b9cfbbe1559a8e2",
+  "same_as_fixed": true,
+  "exit": 0,
+  "log": "84c7b129aa13e738af3ed696e619296f92a1cf93d1f3de9168d154be851c351b",
+  "output": [
+    "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s",
+    "request_bytes=44657",
+    "QA-POLL Some(Failed(\"模型回复达到输出长度上限，内容被截断。当前作品已保留，请将修改拆成几次请求。（MODEL_RESPONSE_INVALID）\")) result=Err(SessionError { diagnostics: [Diagnostic { severity: Warning, domain: Agent, code: DiagnosticCode(\"CREATION_REQUEST\"), message: \"模型回复达到输出长度上限，内容被截断。当前作品已保留，请将修改拆成几次请求。（MODEL_RESPONSE_INVALID）\", target: Some(Document) }] })",
+    "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s",
+    "QA-01 OK request_bytes=44657 request_sha256=f720c4f8a25c5186fa6bf5eed9d229bc7fa2ee11c79393c0d018269215d6f803",
+    "QA-02 OK request_bytes=44657 request_sha256=f720c4f8a25c5186fa6bf5eed9d229bc7fa2ee11c79393c0d018269215d6f803"
+  ],
+  "unchanged_inputs": true,
+  "new": []
+}

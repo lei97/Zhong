@@ -1,0 +1,50 @@
+[
+  {
+    "check": "heredoc",
+    "command": "cat <<'EOF'\nhello\nEOF",
+    "exit": 1,
+    "text": "zsh:1: can't create temp file for here document: operation not permitted\n",
+    "seconds": 0.02502,
+    "delta": {}
+  },
+  {
+    "check": "tmp-prefix",
+    "command": "TMPPREFIX=\"$TMPDIR/zsh\"\ncat <<'EOF'\nhello\nEOF",
+    "exit": 0,
+    "text": "hello\n",
+    "seconds": 0.02652,
+    "delta": {}
+  },
+  {
+    "check": "separator",
+    "command": "echo ===",
+    "exit": 1,
+    "text": "zsh:1: == not found\n",
+    "seconds": 0.02483,
+    "delta": {}
+  },
+  {
+    "check": "quoted",
+    "command": "echo '==='",
+    "exit": 0,
+    "text": "===\n",
+    "seconds": 0.0249,
+    "delta": {}
+  },
+  {
+    "check": "pipe",
+    "command": "false | tail -10",
+    "exit": 0,
+    "text": "",
+    "seconds": 0.02827,
+    "delta": {}
+  },
+  {
+    "check": "pipefail",
+    "command": "set -o pipefail; false | tail -10",
+    "exit": 1,
+    "text": "",
+    "seconds": 0.02771,
+    "delta": {}
+  }
+]

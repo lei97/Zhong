@@ -1,0 +1,22 @@
+base 1c59f6147b5aeb22c4ba820aeff04c13107243fa patch_sha256 06abb5c68bd1c67012d720f644e8425a692b7b9a5d53af3de70151c08fb0e7ac
+git apply --check sand.patch
+
+exit 0
+git apply sand.patch
+
+exit 0
+cargo test --offline --locked -p imagine-application --test creation_continuity
+    Finished `test` profile [unoptimized] target(s) in 2m 06s
+     Running tests/creation_continuity.rs (target/debug/deps/creation_continuity-786b292cf540dcb8)
+
+running 6 tests
+test followup_reads_latest_work_and_the_related_exchange_without_regranting_history ... ok
+test object_scoped_followup_excludes_an_unrelated_conversation ... ok
+test denied_cancelled_and_stale_requests_do_not_become_applied_history ... ok
+test provider_failures_explain_the_cause_without_retry_or_publication ... ok
+test a_request_from_another_session_cannot_import_its_exchange ... ok
+test retained_exchanges_and_disclosure_are_bounded_and_reopen_starts_a_new_activity ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
+
+exit 0

@@ -1,0 +1,73 @@
+{
+  "role": "lake",
+  "model": "gpt-6.3-astra",
+  "effort": "ultra",
+  "turns": [
+    {
+      "start": 1798124254,
+      "stop": 1798124381,
+      "status": "interrupted",
+      "durationMs": 127947,
+      "commands": [
+        {
+          "status": "completed",
+          "durationMs": 26,
+          "exitCode": 0
+        },
+        {
+          "status": "failed",
+          "durationMs": 44,
+          "exitCode": 7
+        },
+        {
+          "status": "completed",
+          "durationMs": 4,
+          "exitCode": 0
+        },
+        {
+          "status": "failed",
+          "durationMs": 33,
+          "exitCode": 18
+        },
+        {
+          "status": "completed",
+          "durationMs": 66,
+          "exitCode": 0
+        },
+        {
+          "status": "completed",
+          "durationMs": 41,
+          "exitCode": 0
+        },
+        {
+          "status": "failed",
+          "durationMs": 58966,
+          "exitCode": 101
+        },
+        {
+          "status": "completed",
+          "durationMs": 0,
+          "exitCode": 0
+        },
+        {
+          "status": "failed",
+          "durationMs": 29935,
+          "exitCode": 125
+        }
+      ],
+      "responses": [
+        [
+          "commentary",
+          "我先核对工作区规则和已有改动，再查看 BUG-1024 的测试反馈与现场数据。"
+        ],
+        [
+          "commentary",
+          "附件首次传输只收到一半作品文件。重取后，四份材料都通过了 SHA-256 校验。我已用副本启动修复前回放。历史摘录记载了 `finish_reason=length`，原始回复正文没有留存。"
+        ]
+      ],
+      "nonterminal": [
+        "subAgentActivity"
+      ]
+    }
+  ]
+}

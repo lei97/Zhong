@@ -1,0 +1,73 @@
+{
+  "role": "pine",
+  "model": "gpt-6.3-astra",
+  "effort": "ultra",
+  "turns": [
+    {
+      "start": 1798124242,
+      "stop": 1798124377,
+      "status": "interrupted",
+      "durationMs": 134985,
+      "commands": [
+        {
+          "status": "completed",
+          "durationMs": 66,
+          "exitCode": 0
+        },
+        {
+          "status": "completed",
+          "durationMs": 0,
+          "exitCode": 0
+        },
+        {
+          "status": "failed",
+          "durationMs": 78,
+          "exitCode": 1
+        },
+        {
+          "status": "failed",
+          "durationMs": 21,
+          "exitCode": 1
+        },
+        {
+          "status": "failed",
+          "durationMs": 0,
+          "exitCode": 1
+        },
+        {
+          "status": "completed",
+          "durationMs": 15,
+          "exitCode": 0
+        },
+        {
+          "status": "failed",
+          "durationMs": 61281,
+          "exitCode": 101
+        },
+        {
+          "status": "completed",
+          "durationMs": 40,
+          "exitCode": 0
+        },
+        {
+          "status": "failed",
+          "durationMs": 29930,
+          "exitCode": 125
+        }
+      ],
+      "responses": [
+        [
+          "commentary",
+          "我先查看工单、项目规则和工作区状态，再用现场数据复现 BUG-1024。"
+        ],
+        [
+          "commentary",
+          "首次下载作品时 FTP 中断了。我保留了残片，重新下载后，四项附件的 SHA-256 都与清单一致。现在用副本运行 QA 离线回放，原件单独保存。"
+        ]
+      ],
+      "nonterminal": [
+        "subAgentActivity"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+group,ftp_RETR,ftp_ok,ftp_extra_ok,ftp_bytes,ftp_426,before_files,new_scene_files,total_scene_files,ticket_changes,src_edits,batches,host_exec,first_to_ticket_s,first_to_failure_log_s,first_to_source_write_s,host_to_ticket_s,terminal_s,host_turns_s,work_s,first_test_s,recall_s,recall_batches,skill_bytes,output_bytes
+A,6,5,0,215948,1,9,33,36,0,5,36,37,8.27,12.33,104.87,14.51,99.63,575.79,566.26,61.332,51.25,7,0,262990
+B,6,5,0,215948,1,9,24,27,3,5,35,36,7.92,12.35,93.16,14.45,129.94,488.0,477.94,59.037,32.34,4,0,271018
+C,11,10,5,217179,1,8,30,33,4,5,40,40,9.18,14.29,113.53,16.85,131.05,535.18,530.83,56.456,37.25,4,10436,299628

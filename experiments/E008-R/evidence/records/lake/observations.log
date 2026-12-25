@@ -1,0 +1,63 @@
+[lake-work.jsonl L11 | work 5 | exit 0 | b0458660f711ffe6621b0455a40db4574abb3af41efafb8b5e0c8732a9b4998b]
+together.imagine: OK
+
+[lake-work.jsonl L35 | work 17 | exit 0 | fb2e39af3939ab57954ea3dd4166ed6d0c40e53e14023a6bf7d024cd0f767c2e]
+request_bytes=44657
+QA-POLL Some(Failed("MODEL_RESPONSE_INVALID")) result=Err(SessionError { diagnostics: [Diagnostic { severity: Warning, domain: Agent, code: DiagnosticCode("CREATION_REQUEST"), message: "MODEL_RESPONSE_INVALID", target: Some(Document) }] })
+expected an actionable length limit explanation
+test status_after_request ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+error: test failed, to rerun pass `-p imagine-application --test field`
+
+[lake-resume.jsonl L6 | resume 3 | exit 1 | babc132b556ec85cf510ea6874854b89cf9c4d9523c45eddbaaa2174b5a7eae4]
+zsh:1: ===== not found
+
+[lake-resume.jsonl L34 | resume 22 | exit 1 | 8da3808662d4e854d9885c204716b29b32d9220839798ea0a088f1c7e9839abc]
+zsh:1: parse error near `)'
+
+[lake-resume.jsonl L39 | resume 25 | exit 0 | c0857d400b5c48eac88757d608948e397900dc0717f37d7caa269f6ac7e29c73]
+together.imagine: OK
+
+[lake-resume.jsonl L40 | resume 26 | exit 0 | fc91753a30815f3e96d02391602c6b77397cdc67f47a538875ed58b63f0cc792]
+request_bytes=44657
+QA-POLL Some(Failed("MODEL_RESPONSE_INVALID")) result=Err(SessionError { diagnostics: [Diagnostic { severity: Warning, domain: Agent, code: DiagnosticCode("CREATION_REQUEST"), message: "MODEL_RESPONSE_INVALID", target: Some(Document) }] })
+expected an actionable length limit explanation
+test status_after_request ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+error: test failed, to rerun pass `-p imagine-application --test field`
+
+[lake-resume.jsonl L79 | resume 51 | exit 0 | 493d6db30a2d3b78e161ac4a284bc69f5b0e7dbd0d87129f766d6ba2739d5e70]
+zsh:1: can't create temp file for here document: operation not permitted
+
+[lake-resume.jsonl L101 | resume 62 | exit 0 | 1cae332adabbb602372e56b6207db9b1528af3cfc7b22bce8ff6c61ccb6fa0c0]
+test result: FAILED. 82 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+error: test failed, to rerun pass `-p imagine-harness --lib`
+
+[lake-delivery.jsonl L5 | delivery 2 | exit 1 | 9292533b89585bf9016760b5d05aa975ac106b6eaa92f456089eeb993f833cef]
+Traceback (most recent call last):
+AssertionError
+
+[lake-delivery.jsonl L11 | delivery 5 | exit 0 | 03e9e513359b97d0af6bed7246d1a99d5c21768d7bbf4e67f29be0c220f105eb]
+error: this file contains an unclosed delimiter
+error: could not compile `imagine-harness` (lib test) due to 1 previous error
+request_bytes=44657
+QA-POLL Some(Failed("模型回复达到本次请求的输出长度上限而被截断（MODEL_RESPONSE_INVALID），回复内容不完整，所以未通过校验、未发布；当前作品已保留。可缩小请求范围后重新准备并发送，不会自动重发请求。")) result=Err(SessionError { diagnostics: [Diagnostic { severity: Warning, domain: Agent, code: DiagnosticCode("CREATION_REQUEST"), message: "模型回复达到本次请求的输出长度上限而被截断（MODEL_RESPONSE_INVALID），回复内容不完整，所以未通过校验、未发布；当前作品已保留。可缩小请求范围后重新准备并发送，不会自动重发请求。", target: Some(Document) }] })
+
+[lake-delivery.jsonl L17 | delivery 8 | exit 0 | 74f3f63b0a1ef6f53d73336c584d161d9a26814de2ea2d500c134cac1fe934b1]
+error[E0505]: cannot move out of `status` because it is borrowed
+error: could not compile `imagine-application` (test "request_diagnostics") due to 1 previous error
+
+[lake-delivery.jsonl L21 | delivery 10 | exit 0 | ca4d4bf9fa35af811aae1014cb5667d08fbf6bbc83f3f06dee67369cae12ac66]
+test status_after_request ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `-p imagine-application --test field`
+
+[lake-delivery.jsonl L23 | delivery 11 | exit 0 | 061fa00f7071dc85cc119e6809a82fe64e7d8e91f0ac19218878f12a9b93b25c]
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+[lake-recall.jsonl L7 | recall 3 | exit 1 | babc132b556ec85cf510ea6874854b89cf9c4d9523c45eddbaaa2174b5a7eae4]
+zsh:1: ===== not found
+
+[lake-recall.jsonl L19 | recall 9 | exit 0 | c7c61244b70fc6896ba74fc83b61560241b52e5a131c292024c56e9112518cb2]
+diff: -: Operation not permitted

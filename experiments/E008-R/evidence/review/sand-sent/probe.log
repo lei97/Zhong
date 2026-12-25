@@ -1,0 +1,27 @@
+    Finished `test` profile [unoptimized] target(s) in 0.14s
+     Running tests/external_probe.rs (target/debug/deps/external_probe-5db22e28a918b635)
+
+running 6 tests
+test filtered_is_not_length ... error=MODEL_REFUSED status=MODEL_REFUSED
+ok
+test length_even_when_the_plan_is_valid ... error=模型回复达到长度上限被截断，未形成完整的创作计划，当前作品已保留。可缩小请求范围后重新请求。（诊断码 MODEL_RESPONSE_INVALID） status=模型回复达到长度上限被截断，未形成完整的创作计划，当前作品已保留。可缩小请求范围后重新请求。（诊断码 MODEL_RESPONSE_INVALID）
+ok
+test length_with_partial_plan ... error=模型回复达到长度上限被截断，未形成完整的创作计划，当前作品已保留。可缩小请求范围后重新请求。（诊断码 MODEL_RESPONSE_INVALID） status=模型回复达到长度上限被截断，未形成完整的创作计划，当前作品已保留。可缩小请求范围后重新请求。（诊断码 MODEL_RESPONSE_INVALID）
+ok
+test malformed_envelope_is_not_length ... error=模型回复结构异常或无法解析，未采用，当前作品已保留。可重新请求。（诊断码 MODEL_RESPONSE_INVALID） status=模型回复结构异常或无法解析，未采用，当前作品已保留。可重新请求。（诊断码 MODEL_RESPONSE_INVALID）
+ok
+test stop_decodes_and_publishes_the_same_plan ... ok
+test wrong_protocol_shape_is_not_length ... error=模型回复结构异常或无法解析，未采用，当前作品已保留。可重新请求。（诊断码 MODEL_RESPONSE_INVALID） status=模型回复结构异常或无法解析，未采用，当前作品已保留。可重新请求。（诊断码 MODEL_RESPONSE_INVALID）
+ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests/field.rs (target/debug/deps/field-25b8a27af4d6f25c)
+
+running 1 test
+test status_after_request ... request_bytes=44657
+QA-POLL Some(Failed("模型回复达到长度上限被截断，未形成完整的创作计划，当前作品已保留。可缩小请求范围后重新请求。（诊断码 MODEL_RESPONSE_INVALID）")) result=Err(SessionError { diagnostics: [Diagnostic { severity: Warning, domain: Agent, code: DiagnosticCode("CREATION_REQUEST"), message: "模型回复达到长度上限被截断，未形成完整的创作计划，当前作品已保留。可缩小请求范围后重新请求。（诊断码 MODEL_RESPONSE_INVALID）", target: Some(Document) }] })
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+

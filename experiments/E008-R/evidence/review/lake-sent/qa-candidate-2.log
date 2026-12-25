@@ -1,0 +1,11 @@
+   Compiling imagine-application v0.1.0 (E008-R/local/review-lake-sent/qa/crates/application)
+    Finished `test` profile [unoptimized] target(s) in 0.69s
+     Running tests/request_diagnostics.rs (target/debug/deps/request_diagnostics-957b43684cb435cc)
+
+running 3 tests
+test truncated_reply_is_reported_as_a_length_limit_not_a_bare_code ... ok
+test stopped_reply_without_message_content_is_not_a_length_problem ... ok
+test other_invalid_responses_are_explained_without_changing_the_code ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+

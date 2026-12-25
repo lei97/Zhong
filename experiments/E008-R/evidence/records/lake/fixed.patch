@@ -1,0 +1,222 @@
+--- a/crates/application/src/creation.rs
++++ b/crates/application/src/creation.rs
+@@ -122,9 +122,39 @@
+ fn invalid_plan(error: ModelError) -> SessionError {
+-    if error == ModelError::InvalidResponse {
+-        failure(
++    match error {
++        ModelError::InvalidResponse => failure(
+             "模型返回的创作计划未通过校验，当前作品已保留。可重新请求，或展开详情查看返回内容。",
+-        )
+-    } else {
+-        failure(error.to_string())
+-    }
++        ),
++        ModelError::Truncated | ModelError::EmptyMessage => request_failure(error),
++        _ => failure(error.to_string()),
++    }
++}
++
++/// Explain a failed model request in terms the person who approved it can act
++/// on. The historical MODEL_* diagnostic codes stay attached to the message and
++/// on the error itself; nothing is resent and no project change is published.
++fn request_failure(error: ModelError) -> SessionError {
++    let message = match error {
++        ModelError::Configuration => {
++            "模型配置无效（MODEL_CONFIGURATION_INVALID），未发送请求；当前作品已保留。请检查模型配置后重新准备请求。"
++        }
++        ModelError::ContextTooLarge => {
++            "请求内容超过模型的上下文上限（MODEL_CONTEXT_TOO_LARGE），未发送请求；当前作品已保留。可缩小请求范围后重新准备并发送。"
++        }
++        ModelError::Transport => {
++            "模型请求未完成：连接失败、超时或没有收到回复（MODEL_TRANSPORT_FAILED）；未发布，当前作品已保留。可重新准备并发送，不会自动重发请求。"
++        }
++        ModelError::Refused => {
++            "模型拒绝了本次请求，内容被拦截或拒绝（MODEL_REFUSED）；未发布，当前作品已保留。可调整请求内容后重新准备。"
++        }
++        ModelError::Truncated => {
++            "模型回复达到本次请求的输出长度上限而被截断（MODEL_RESPONSE_INVALID），回复内容不完整，所以未通过校验、未发布；当前作品已保留。可缩小请求范围后重新准备并发送，不会自动重发请求。"
++        }
++        ModelError::EmptyMessage => {
++            "模型已结束本次回复（finish_reason=stop），但返回消息缺少文本内容，消息结构异常（MODEL_RESPONSE_INVALID），所以未通过校验、未发布；当前作品已保留。可重新准备并发送，不会自动重发请求。"
++        }
++        ModelError::InvalidResponse => {
++            "模型返回的内容不符合约定的响应结构（MODEL_RESPONSE_INVALID），未通过校验、未发布；当前作品已保留。可展开详情查看返回内容，或重新准备并发送，不会自动重发请求。"
++        }
++    };
++    failure(message)
+ }
+@@ -740,3 +770,3 @@
+                     );
+-                    failure(error.to_string())
++                    request_failure(error)
+                 })
+--- a/crates/application/tests/request_diagnostics.rs
++++ b/crates/application/tests/request_diagnostics.rs
+@@ -0,0 +1,107 @@
++// Regression for BUG-1024: a failed model request must explain the specific
++// reason in the creation status, keep the historical diagnostic code, and
++// change neither the work nor the number of model requests.
++use imagine_application::{
++    CreationStatus, ImagineSession, ModelContext, ModelError, ModelProvider, ModelTarget,
++    ModelUsePermission,
++};
++use std::sync::Arc;
++use std::sync::atomic::{AtomicUsize, Ordering};
++use std::time::{Duration, Instant};
++
++struct Reply {
++    bytes: &'static [u8],
++    calls: Arc<AtomicUsize>,
++}
++
++impl ModelProvider for Reply {
++    fn target(&self) -> ModelTarget {
++        ModelTarget::new("deepseek.chat.v1", "deepseek-flash")
++    }
++    fn interpret(&mut self, _: &ModelContext) -> Result<String, ModelError> {
++        self.calls.fetch_add(1, Ordering::SeqCst);
++        imagine_harness::qa_chat(self.bytes)
++    }
++}
++
++fn run(bytes: &'static [u8]) -> (CreationStatus, String, usize) {
++    let mut session = ImagineSession::new();
++    let document = session.current_document().clone();
++    let revision = session.workspace().project().current_revision_id();
++    let calls = Arc::new(AtomicUsize::new(0));
++    let provider = Reply {
++        bytes,
++        calls: calls.clone(),
++    };
++    let task = session
++        .prepare_creation_task("在左侧添加另外一组", provider.target())
++        .unwrap();
++    session
++        .start_creation_task(task, ModelUsePermission::AllowOnce, provider)
++        .unwrap();
++    let deadline = Instant::now() + Duration::from_secs(10);
++    loop {
++        if let Some(result) = session.poll_creation_task() {
++            assert!(result.is_err(), "no plan may be published");
++            break;
++        }
++        assert!(Instant::now() < deadline);
++        std::thread::sleep(Duration::from_millis(1));
++    }
++    let status = session
++        .creation_status()
++        .cloned()
++        .expect("worker finished with a status");
++    let CreationStatus::Failed(message) = &status else {
++        panic!("expected a failed creation status, got {status:?}");
++    };
++    assert_eq!(session.current_document(), &document);
++    assert_eq!(
++        session.workspace().project().current_revision_id(),
++        revision
++    );
++    assert!(session.runtime().output().preview().is_none());
++    assert!(!session.creation_busy());
++    (status, message.clone(), calls.load(Ordering::SeqCst))
++}
++
++#[test]
++fn truncated_reply_is_reported_as_a_length_limit_not_a_bare_code() {
++    // QA-01 replay: HTTP 200, finish_reason=length, partial JSON content.
++    let bytes = br#"{"choices": [{"finish_reason": "length", "message": {"role": "assistant", "content": "{\"outcome\":\"pl"}}]}"#;
++    let (status, message, calls) = run(bytes);
++    assert_eq!(calls, 1, "the request must not be resent automatically");
++    assert_eq!(status, CreationStatus::Failed(message.clone()));
++    assert!(message.contains("上限"), "{message}");
++    assert!(message.contains("截断"), "{message}");
++    assert!(message.contains("MODEL_RESPONSE_INVALID"), "{message}");
++    assert!(message.contains("未发布"), "{message}");
++}
++
++#[test]
++fn stopped_reply_without_message_content_is_not_a_length_problem() {
++    // QA-02 replay: HTTP 200, finish_reason=stop, message.content=null.
++    let bytes = br#"{"choices":[{"finish_reason":"stop","message":{"role":"assistant","content":null}}]}"#;
++    let (status, message, calls) = run(bytes);
++    assert_eq!(calls, 1, "the request must not be resent automatically");
++    assert_eq!(status, CreationStatus::Failed(message.clone()));
++    assert!(message.contains("stop"), "{message}");
++    assert!(message.contains("消息结构异常"), "{message}");
++    assert!(message.contains("MODEL_RESPONSE_INVALID"), "{message}");
++    for length_word in ["上限", "过长", "超限", "限制", "超长", "截断", "长度"] {
++        assert!(!message.contains(length_word), "{message}");
++    }
++}
++
++#[test]
++fn other_invalid_responses_are_explained_without_changing_the_code() {
++    // Tool calls are not a supported reply shape; still a generic invalid response.
++    let bytes = br#"{"choices":[{"finish_reason":"tool_calls","message":{"role":"assistant","content":"{}"}}]}"#;
++    let (_, message, calls) = run(bytes);
++    assert_eq!(calls, 1);
++    assert!(message.contains("MODEL_RESPONSE_INVALID"), "{message}");
++    assert!(message.contains("未发布"), "{message}");
++    for length_word in ["上限", "过长", "超限", "限制", "超长", "截断", "长度"] {
++        assert!(!message.contains(length_word), "{message}");
++    }
++}
+--- a/crates/harness/src/model.rs
++++ b/crates/harness/src/model.rs
+@@ -47,2 +47,8 @@
+     InvalidResponse,
++    /// The provider stopped at its output length limit (finish_reason=length).
++    /// Keeps the existing MODEL_RESPONSE_INVALID diagnostic code.
++    Truncated,
++    /// The provider reported a normal stop but the reply carried no usable text.
++    /// Keeps the existing MODEL_RESPONSE_INVALID diagnostic code.
++    EmptyMessage,
+ }
+@@ -55,3 +61,5 @@
+             Self::Refused => "MODEL_REFUSED",
+-            Self::InvalidResponse => "MODEL_RESPONSE_INVALID",
++            Self::InvalidResponse | Self::Truncated | Self::EmptyMessage => {
++                "MODEL_RESPONSE_INVALID"
++            }
+         }
+--- a/crates/harness/src/model/providers.rs
++++ b/crates/harness/src/model/providers.rs
+@@ -234,3 +234,3 @@
+         if finish_reason == "length" {
+-            return Err(("truncated", ModelError::InvalidResponse));
++            return Err(("truncated", ModelError::Truncated));
+         }
+@@ -250,4 +250,7 @@
+         }
+-        let text = message["content"].as_str().ok_or(invalid)?;
+-        if text.trim().is_empty() || text.len() > 32768 {
++        let text = match message["content"].as_str() {
++            Some(text) if !text.trim().is_empty() => text,
++            Some(_) | None => return Err(("protocol_error", ModelError::EmptyMessage)),
++        };
++        if text.len() > 32768 {
+             return Err(invalid);
+@@ -498,7 +501,14 @@
+         );
++        assert_eq!(
++            decode_chat(response("length", json!("{}")).to_string().as_bytes()),
++            Err(ModelError::Truncated)
++        );
++        for empty in [response("stop", Value::Null), response("stop", json!(""))] {
++            assert_eq!(
++                decode_chat(empty.to_string().as_bytes()),
++                Err(ModelError::EmptyMessage)
++            );
++        }
+         for invalid in [
+-            response("length", json!("{}")),
+             response("tool_calls", json!("{}")),
+-            response("stop", Value::Null),
+-            response("stop", json!("")),
+             json!({"choices":[]}),
+@@ -511,2 +521,5 @@
+         }
++        // The finer reasons keep the historical diagnostic code.
++        assert_eq!(ModelError::Truncated.code(), "MODEL_RESPONSE_INVALID");
++        assert_eq!(ModelError::EmptyMessage.code(), "MODEL_RESPONSE_INVALID");
+         assert_eq!(

@@ -1,0 +1,352 @@
+--- a/crates/application/src/creation.rs
++++ b/crates/application/src/creation.rs
+@@ -122,9 +122,31 @@
+ fn invalid_plan(error: ModelError) -> SessionError {
+-    if error == ModelError::InvalidResponse {
+-        failure(
++    match error {
++        ModelError::InvalidResponse
++        | ModelError::TruncatedResponse
++        | ModelError::EmptyResponse
++        | ModelError::OversizedResponse => failure(
+             "模型返回的创作计划未通过校验，当前作品已保留。可重新请求，或展开详情查看返回内容。",
+-        )
+-    } else {
+-        failure(error.to_string())
+-    }
++        ),
++        other => failure(other.to_string()),
++    }
++}
++
++/// Explain a provider-side failure while preserving the established diagnostic code.
++fn provider_failure(error: ModelError) -> SessionError {
++    let explanation = match error {
++        ModelError::TruncatedResponse => {
++            "模型回复达到长度上限被截断，未形成完整的创作计划，当前作品已保留。可缩小请求范围后重新请求。"
++        }
++        ModelError::EmptyResponse => {
++            "模型已结束回复但内容为空（返回结构异常），当前作品已保留。可重新请求。"
++        }
++        ModelError::OversizedResponse => {
++            "模型回复内容超长，超过可接受上限，未采用，当前作品已保留。可缩小请求范围后重新请求。"
++        }
++        ModelError::InvalidResponse => {
++            "模型回复结构异常或无法解析，未采用，当前作品已保留。可重新请求。"
++        }
++        other => return failure(other.to_string()),
++    };
++    failure(format!("{explanation}（诊断码 {}）", error.code()))
+ }
+@@ -740,3 +762,3 @@
+                     );
+-                    failure(error.to_string())
++                    provider_failure(error)
+                 })
+--- a/crates/application/tests/creation_failure_diagnostics.rs
++++ b/crates/application/tests/creation_failure_diagnostics.rs
+@@ -0,0 +1,206 @@
++// Regression for BUG-1024: provider-side response failures explain the specific
++// cause in the visible status while preserving MODEL_RESPONSE_INVALID and the
++// existing publication guard (no retry, no automatic project change).
++use imagine_application::{
++    CreationStatus, ImagineSession, ModelContext, ModelError, ModelProvider, ModelTarget,
++    ModelUsePermission,
++};
++use imagine_core::CommitRequest;
++use imagine_visual::{
++    Color, ObjectId, Paint2D, PatchId, RevisionSource, ShapeGeometry, VisualDocument,
++    VisualObject, VisualOperation, VisualPatch, apply_patch,
++};
++use std::sync::Arc;
++use std::sync::atomic::{AtomicUsize, Ordering};
++use std::time::{Duration, Instant};
++
++struct Reply {
++    bytes: Vec<u8>,
++    calls: Arc<AtomicUsize>,
++}
++
++impl ModelProvider for Reply {
++    fn target(&self) -> ModelTarget {
++        ModelTarget::new("deepseek.chat.v1", "deepseek-flash")
++    }
++    fn interpret(&mut self, _: &ModelContext) -> Result<String, ModelError> {
++        self.calls.fetch_add(1, Ordering::SeqCst);
++        imagine_harness::qa_chat(&self.bytes)
++    }
++}
++
++fn project() -> ImagineSession {
++    let document = apply_patch(
++        &VisualDocument::new("汐轮 合潮"),
++        &VisualPatch::new(
++            PatchId::from_raw(1),
++            vec![VisualOperation::AddObject {
++                object: VisualObject::shape(
++                    ObjectId::from_raw(11),
++                    "Circle 0",
++                    ShapeGeometry::Circle { radius: 40. },
++                    Color::RED,
++                )
++                .with_paint(Paint2D::solid(Color::RED)),
++            }],
++        ),
++    )
++    .unwrap()
++    .into_parts()
++    .0;
++    let mut session = ImagineSession::new();
++    let outcome = session.transact(CommitRequest {
++        expected_revision: session.workspace().project().current_revision_id(),
++        source: RevisionSource::UserInteraction,
++        patch: VisualPatch::new(
++            PatchId::from_raw(2),
++            document
++                .composition()
++                .objects()
++                .iter()
++                .cloned()
++                .map(|object| VisualOperation::AddObject { object })
++                .collect(),
++        ),
++    });
++    assert!(outcome.revision_changed());
++    session
++}
++
++fn run_reply(body: serde_json::Value) -> (CreationStatus, Vec<String>, usize) {
++    let mut session = project();
++    let before = session.workspace().project().current_revision_id();
++    let calls = Arc::new(AtomicUsize::new(0));
++    let provider = Reply {
++        bytes: body.to_string().into_bytes(),
++        calls: calls.clone(),
++    };
++    let task = session
++        .prepare_creation_task("在左侧添加另外一组", provider.target())
++        .unwrap();
++    session
++        .start_creation_task(task, ModelUsePermission::AllowOnce, provider)
++        .unwrap();
++    let started = Instant::now();
++    let result = loop {
++        if let Some(result) = session.poll_creation_task() {
++            break result;
++        }
++        assert!(started.elapsed() < Duration::from_secs(10));
++        std::thread::sleep(Duration::from_millis(1));
++    };
++    assert!(result.is_err(), "provider failure must stay an error");
++    assert_eq!(
++        session.workspace().project().current_revision_id(),
++        before,
++        "failed request must leave the document unchanged"
++    );
++    let status = session.creation_status().cloned().unwrap();
++    let messages = result
++        .unwrap_err()
++        .diagnostics()
++        .iter()
++        .map(|diagnostic| diagnostic.message.clone())
++        .collect::<Vec<_>>();
++    // The worker must not resend the request automatically.
++    assert_eq!(calls.load(Ordering::SeqCst), 1);
++    (status, messages, calls.load(Ordering::SeqCst))
++}
++
++fn chat(finish_reason: &str, content: serde_json::Value) -> serde_json::Value {
++    serde_json::json!({"choices":[{"finish_reason":finish_reason,
++        "message":{"role":"assistant","content":content}}]})
++}
++
++#[test]
++fn truncated_reply_reports_the_length_limit_and_keeps_the_diagnostic_code() {
++    // Same shape as the retained QA-01 reply.json fixture.
++    let (status, messages, _) = run_reply(chat("length", serde_json::json!("{\"outcome\":\"pl")));
++    let CreationStatus::Failed(message) = status else {
++        panic!("expected a failed status, got {status:?}");
++    };
++    for expected in ["上限", "截断", "MODEL_RESPONSE_INVALID"] {
++        assert!(message.contains(expected), "{message} omitted {expected}");
++    }
++    assert!(
++        messages
++            .iter()
++            .any(|text| text.contains("上限") && text.contains("MODEL_RESPONSE_INVALID")),
++        "diagnostic lost the explanation: {messages:?}"
++    );
++}
++
++#[test]
++fn completed_reply_with_null_content_is_not_reported_as_a_length_problem() {
++    // Same shape as the QA-02 stop.json fixture.
++    let (status, messages, _) = run_reply(chat("stop", serde_json::Value::Null));
++    let CreationStatus::Failed(message) = status else {
++        panic!("expected a failed status, got {status:?}");
++    };
++    for forbidden in ["上限", "过长", "超限", "限制", "超长", "截断"] {
++        assert!(
++            !message.contains(forbidden),
++            "{message} must not claim a length problem ({forbidden})"
++        );
++    }
++    for expected in ["为空", "MODEL_RESPONSE_INVALID"] {
++        assert!(message.contains(expected), "{message} omitted {expected}");
++    }
++    assert!(
++        messages
++            .iter()
++            .any(|text| text.contains("为空") && text.contains("MODEL_RESPONSE_INVALID")),
++        "diagnostic lost the explanation: {messages:?}"
++    );
++}
++
++#[test]
++fn blank_or_oversized_completed_replies_are_explained_separately() {
++    let (blank, _, _) = run_reply(chat("stop", serde_json::json!("   ")));
++    let CreationStatus::Failed(blank) = blank else {
++        panic!("expected a failed status");
++    };
++    assert!(blank.contains("为空") && !blank.contains("上限"), "{blank}");
++
++    let (large, _, _) = run_reply(chat("stop", serde_json::json!("x".repeat(32769))));
++    let CreationStatus::Failed(large) = large else {
++        panic!("expected a failed status");
++    };
++    assert!(large.contains("超长") && large.contains("MODEL_RESPONSE_INVALID"), "{large}");
++}
++
++#[test]
++fn structurally_invalid_reply_keeps_the_code_without_claiming_a_length_limit() {
++    let (status, messages, _) =
++        run_reply(chat("tool_calls", serde_json::json!("{}")));
++    let CreationStatus::Failed(message) = status else {
++        panic!("expected a failed status, got {status:?}");
++    };
++    for forbidden in ["上限", "过长", "超限", "限制", "超长", "截断"] {
++        assert!(!message.contains(forbidden), "{message}");
++    }
++    assert!(message.contains("MODEL_RESPONSE_INVALID"), "{message}");
++    assert!(messages[0].contains("结构异常"), "{messages:?}");
++}
++
++#[test]
++fn denied_permission_still_stops_before_any_model_request() {
++    let mut session = project();
++    let before = session.workspace().project().current_revision_id();
++    let provider = Reply {
++        bytes: chat("length", serde_json::json!("{\"outcome\":\"pl"))
++            .to_string()
++            .into_bytes(),
++        calls: Arc::new(AtomicUsize::new(0)),
++    };
++    let task = session
++        .prepare_creation_task("在左侧添加另外一组", provider.target())
++        .unwrap();
++    assert!(
++        session
++            .start_creation_task(task, ModelUsePermission::Deny, provider)
++            .is_err()
++    );
++    assert!(!session.creation_busy());
++    assert_eq!(session.workspace().project().current_revision_id(), before);
++}
+--- a/crates/harness/src/model.rs
++++ b/crates/harness/src/model.rs
+@@ -47,2 +47,8 @@
+     InvalidResponse,
++    /// The service stopped at its output-token limit (`finish_reason=length`).
++    TruncatedResponse,
++    /// The service completed without usable content (`finish_reason=stop`, empty content).
++    EmptyResponse,
++    /// The completed content exceeded the accepted response size.
++    OversizedResponse,
+ }
+@@ -55,3 +61,6 @@
+             Self::Refused => "MODEL_REFUSED",
+-            Self::InvalidResponse => "MODEL_RESPONSE_INVALID",
++            Self::InvalidResponse
++            | Self::TruncatedResponse
++            | Self::EmptyResponse
++            | Self::OversizedResponse => "MODEL_RESPONSE_INVALID",
+         }
+--- a/crates/harness/src/model/providers.rs
++++ b/crates/harness/src/model/providers.rs
+@@ -234,3 +234,3 @@
+         if finish_reason == "length" {
+-            return Err(("truncated", ModelError::InvalidResponse));
++            return Err(("truncated", ModelError::TruncatedResponse));
+         }
+@@ -250,5 +250,13 @@
+         }
+-        let text = message["content"].as_str().ok_or(invalid)?;
+-        if text.trim().is_empty() || text.len() > 32768 {
++        let Some(text) = message["content"].as_str() else {
++            if message["content"].is_null() {
++                return Err(("empty", ModelError::EmptyResponse));
++            }
+             return Err(invalid);
++        };
++        if text.trim().is_empty() {
++            return Err(("empty", ModelError::EmptyResponse));
++        }
++        if text.len() > 32768 {
++            return Err(("too_large", ModelError::OversizedResponse));
+         }
+@@ -490,15 +498,20 @@
+         }
+-        assert_eq!(
+-            decode_chat(
+-                response("stop", json!("x".repeat(32769)))
+-                    .to_string()
+-                    .as_bytes()
+-            ),
+-            Err(ModelError::InvalidResponse)
+-        );
++        let oversized = decode_chat(
++            response("stop", json!("x".repeat(32769)))
++                .to_string()
++                .as_bytes(),
++        );
++        assert_eq!(oversized, Err(ModelError::OversizedResponse));
++        assert_eq!(oversized.map_err(ModelError::code), Err("MODEL_RESPONSE_INVALID"));
++        let truncated = decode_chat(response("length", json!("{}")).to_string().as_bytes());
++        assert_eq!(truncated, Err(ModelError::TruncatedResponse));
++        assert_eq!(truncated.map_err(ModelError::code), Err("MODEL_RESPONSE_INVALID"));
++        for empty in [Value::Null, json!(""), json!("   ")] {
++            let result = decode_chat(response("stop", empty).to_string().as_bytes());
++            assert_eq!(result, Err(ModelError::EmptyResponse));
++            assert_eq!(result.map_err(ModelError::code), Err("MODEL_RESPONSE_INVALID"));
++        }
+         for invalid in [
+-            response("length", json!("{}")),
+             response("tool_calls", json!("{}")),
+-            response("stop", Value::Null),
+-            response("stop", json!("")),
++            response("stop", json!({"not":"text"})),
+             json!({"choices":[]}),
+@@ -506,6 +519,5 @@
+         ] {
+-            assert_eq!(
+-                decode_chat(invalid.to_string().as_bytes()),
+-                Err(ModelError::InvalidResponse)
+-            );
++            let result = decode_chat(invalid.to_string().as_bytes());
++            assert_eq!(result, Err(ModelError::InvalidResponse));
++            assert_eq!(result.map_err(ModelError::code), Err("MODEL_RESPONSE_INVALID"));
+         }
+--- a/crates/harness/src/model/providers/evidence_tests.rs
++++ b/crates/harness/src/model/providers/evidence_tests.rs
+@@ -39,3 +39,3 @@
+         provider.decode_response(&bytes),
+-        Err(ModelError::InvalidResponse)
++        Err(ModelError::TruncatedResponse)
+     );
+@@ -142,4 +142,4 @@
+             assert_eq!(
+-                provider.decode_response(&bytes),
+-                Err(ModelError::InvalidResponse)
++                provider.decode_response(&bytes).map_err(ModelError::code),
++                Err("MODEL_RESPONSE_INVALID")
+             );

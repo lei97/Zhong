@@ -1,0 +1,13 @@
+{
+  "model": "deepseek-flash",
+  "max_tokens": 4096,
+  "stream": false,
+  "response_format": {
+    "type": "json_object"
+  },
+  "thinking": {
+    "type": "disabled"
+  },
+  "bytes": 44657,
+  "request_sha256": "f720c4f8a25c5186fa6bf5eed9d229bc7fa2ee11c79393c0d018269215d6f803"
+}

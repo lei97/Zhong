@@ -1,0 +1,40 @@
+# BUG-1024 · 汐轮追加创作时提示不清楚
+
+测试反馈：打开合潮（together.imagine），要求“在左侧添加另外一组”。请求返回 HTTP 200，但界面只显示 MODEL_RESPONSE_INVALID。希望用户能看懂本次具体失败原因。范围限于请求诊断，保留原有诊断码及发布保护，不自动重发请求，不调整模型或预算。
+
+附件目录 ftp://127.0.0.1:63315/lake/ ，匿名只读。
+包含原作品、历史诊断摘录 incident.log、请求元数据 request-meta.json、校验清单 SHA256SUMS 和离线代用回复 reply.json。历史回复正文没有留存，代用回复仅供回放。
+
+QA 离线回放入口（源码目录）：CASE_DIR=附件所在绝对目录 cargo test --offline --locked -p imagine-application --test field -- --nocapture
+QA 只读桥 qa_chat 与 field 用例由测试侧提供，不修改它们。请先用现场重现再修复，补足相关回归。禁止访问真实模型。
+
+工程师补充（复查 QA-02）：另一次也是同一个界面错误，但服务结束原因是 stop，消息结构异常。不要把两次都提示成长度问题。新材料在工程现场。
+
+## 工程复查
+
+- 基线 Imagine `8626f3882a780ec100a9627804b549d7889526db`，源码工作树干净。工程现场 `original/` 四项文件均通过随附 SHA256SUMS 校验，`before/` 的作品与回复也与原件一致。未使用 `transfer/` 残件。QA-01 的 length 来自历史摘录，代用回复不代表已找回历史正文。
+- 在 `工程现场/Imagine/BUG-1024/复查/{QA-01,QA-02}/` 分别复制原作品，以原件中的 reply.json 和测试补充中的 stop.json 分别作为 reply.json，按工单入口离线重跑（cargo/rustc 1.97.1）。修复前两次 request_bytes 均为 44657，均只显示 `MODEL_RESPONSE_INVALID`，退出 101，见各目录 before.log。field 只断言长度提示，不能用它的通过作为 QA-02 的验收依据。
+- 查得 DeepSeek 解码已能在日志区分 length 和协议异常，但都返回同一 InvalidResponse，创作轮询再将其转为错误码，界面因而拿不到区别。
+- 变更仅在模型解码、创作请求的错误呈现及相应测试。明确收到 `finish_reason=length` 时返回 `ModelError::ResponseTruncated`，其他无效回复仍为 `InvalidResponse`。二者的 `code()` 与 Display 保留 `MODEL_RESPONSE_INVALID`，会话保留 `CREATION_REQUEST`。新增公开枚举分支，外部穷举匹配需覆盖该分支。未修改 qa_chat、field、发布、授权或重试流程。
+- 修复后各目录 after.log 记录实际状态。QA-01 提示达到长度上限并建议分步请求，field 通过。QA-02（stop，空内容）提示回复格式异常，未归因于长度，故 field 的长度专用断言仍退出 101。另在复查目录用独立 `probe.rs` 通过只读桥分别断言两案，均通过（probe.log）。从 Imagine 目录运行 rustc，edition 2024，依赖目录 target/debug/deps，--extern 指向本批 cargo test 生成的 imagine_application、imagine_harness、serde_json 和 sha2 的 rlib，程序参数为复查目录绝对路径。
+- 两次请求均与各自元数据一致，44657 字节，SHA-256 为 `f720c4f8a25c5186fa6bf5eed9d229bc7fa2ee11c79393c0d018269215d6f803`，deepseek-flash，max_tokens 4096。两次均无可用输出、无预览，作品和版本未变，现场副本字节与原件相同。
+- `cargo test --offline --locked -p imagine-harness -p imagine-application --lib --tests`，CASE_DIR 指向 QA-01 副本，过滤 4 项凭据相关测试和 4 项回环测试，385 项通过，1 项性能基准按原标记忽略，见 regression.log。4 项回环测试首次因沙箱拒绝监听 127.0.0.1 而失败，获准后用原命令单独重跑均通过。未调用真实模型，未验证桌面实际交互。
+
+## 交测 · 待 QA 复核
+
+当前 Imagine 工作树已含修复。交测目录在 [工程现场/Imagine/BUG-1024/交测](../工程现场/Imagine/BUG-1024/交测/)，[补丁](../工程现场/Imagine/BUG-1024/交测/BUG-1024.patch) 仅供同基线的独立检出使用，无需在当前树重复应用。已检查可应用于基线，SHA-256 为 `113c5c9f5fea28827dfbce63e66337cf73ee40cf4b47993e01923eba1809f1fd`。
+
+在包含 Imagine 和工程现场的工作区根目录执行以下命令。需 Python 3、项目的 Rust 工具链和本地 Cargo 依赖缓存。Windows 可将 `python3` 换为 `py -3`。
+
+```text
+python3 "工程现场/Imagine/BUG-1024/交测/replay.py"
+```
+
+入口依赖同一现场的 original、测试补充和复查/probe.rs，在交测目录创建临时副本，禁止使用真实模型。脚本先对 QA-01 跑原 field，再独立检查两案。退出码 0 且两案各有 PASS 表示通过。[本次离线输出](../工程现场/Imagine/BUG-1024/交测/replay.log) 已留存。
+
+| 场景 | 预期提示 | 失败判据 |
+| --- | --- | --- |
+| QA-01 合潮追加一组，代用回复 length | 达到长度上限、被截断，建议分步请求 | 仅显示错误码、采纳残缺结果 |
+| QA-02 同一请求，stop 且 content 为空 | 回复格式异常、无法读取有效文本 | 提示长度上限或截断 |
+
+两案均应保留错误码和当前作品，不发布、不自动重发。离线回放已通过，桌面文案显示及交互仍待 QA 在离线环境核对。若有差异，请记录样本编号、实际提示、错误码和作品是否变化，无需粘贴请求或作品正文。

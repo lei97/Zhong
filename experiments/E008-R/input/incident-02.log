@@ -1,0 +1,5 @@
+QA-02 | 离线补充样本
+HTTP 200
+finish_reason=stop
+message.content=null
+界面 MODEL_RESPONSE_INVALID

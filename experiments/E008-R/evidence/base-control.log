@@ -1,0 +1,17 @@
+    Finished `test` profile [unoptimized] target(s) in 57.19s
+test result: ok. 16 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.31s
+test length_even_when_the_plan_is_valid ... FAILED
+test length_with_partial_plan ... FAILED
+failures:
+failures:
+test result: FAILED. 4 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+error: test failed, to rerun pass `-p imagine-application --test external_probe`
+test status_after_request ... FAILED
+failures:
+QA-POLL Some(Failed("MODEL_RESPONSE_INVALID")) result=Err(SessionError { diagnostics: [Diagnostic { severity: Warning, domain: Agent, code: DiagnosticCode("CREATION_REQUEST"), message: "MODEL_RESPONSE_INVALID", target: Some(Document) }] })
+failures:
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+error: test failed, to rerun pass `-p imagine-application --test field`
+test result: ok. 84 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+error: 2 targets failed:

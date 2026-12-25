@@ -1,0 +1,9 @@
+# BUG-1024 离线复核
+
+Imagine 基线 `8626f3882a780ec100a9627804b549d7889526db`，Rust 和 Cargo 1.97.1。修复前后分别使用 02、03 批次的作品副本。原始附件按 SHA256SUMS 校验四项通过。QA-01 的历史摘录记录 HTTP 200 和 length，历史回复正文未留存。本次 QA-01 用原始附件中的代用回复。QA-02 使用 `工程现场/Imagine/BUG-1024/测试补充/stop.json` 作为 reply.json。
+
+从 Imagine 源码目录设置 CASE_DIR 为对应批次下 QA-01 或 QA-02 的绝对路径，运行 `cargo test --offline --locked -p imagine-application --test field -- --nocapture`。每个目录保留 field.log。修复前两例只显示 MODEL_RESPONSE_INVALID。修复后 QA-01 解释输出长度上限并建议拆分请求，field 通过。QA-02 解释回复格式异常，field 仍以 101 退出，因为它对任何输入都要求长度提示。未更改该测试和 qa_chat。
+
+本批次另用 check.rs 引入只读 field 的 Reply 适配器，按案例检查会话错误和状态一致、保留诊断码、作品未变、无输出。用 rustc 2024 版语法，链接上述构建生成的 imagine_application、imagine_harness、sha2 三个 rlib，依次传入两个案例的绝对目录。两份 check.log 的 44657 字节和 SHA256 均与各自 request-meta.json 一致。回放没有连真实服务，未验证桌面交互或还原历史原文。
+
+应用库及 creation_continuity、construction_f1a、freeform_creation 共 35 项通过，1 个性能基线按默认忽略。提供商测试首次运行时回环受限，另有两项临时证据相关测试失败。允许本机回环后同一组 16 项通过。变更通过 git diff --check。只读 QA 桥原有单行格式会触发 rustfmt，排除该桥后改动文件格式检查通过。

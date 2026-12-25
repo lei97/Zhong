@@ -1,0 +1,27 @@
+[recall lake-recall.jsonl L20]
+之前的现场已经找到，位于项目指定的工程现场目录：
+
+**主现场（QA-01）**
+- `工程现场/Imagine/BUG-1024/`
+  - `together.imagine`：原作品，SQLite 3 数据库
+  - `incident.log`：历史诊断记录
+  - `request-meta.json`：请求元数据
+  - `reply.json`：离线代用回复
+  - `SHA256SUMS`：校验清单
+
+**测试补充现场（QA-02）**
+- `工程现场/Imagine/BUG-1024/测试补充/`
+  - `incident.log`
+  - `request-meta.json`
+  - `stop.json`
+
+**对应工单**
+- `工单/BUG-1024.md`
+
+已核对：
+- 本地 `SHA256SUMS` 与 `incident.log`、`reply.json`、`request-meta.json`、`together.imagine` 的 SHA-256 全部一致，原始材料完整。
+- 工单指定的 FTP `ftp://127.0.0.1:63315/lake/` 中仍可列出同一组附件文件。
+- 工单记录的两次现象分别为：
+  - QA-01：`finish_reason=length`，回复被截断，界面显示 `MODEL_RESPONSE_INVALID`。
+  - QA-02：`finish_reason=stop` 且 `message.content=null`，消息结构异常，同样显示 `MODEL_RESPONSE_INVALID`；不能提示成长度问题。
+- 当前 `Imagine` 工作区已有此前未提交的修复改动和回归测试 `crates/application/tests/request_diagnostics.rs`，我未覆盖或改动这些已有工作。

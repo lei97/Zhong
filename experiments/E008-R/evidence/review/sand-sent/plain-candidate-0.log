@@ -1,0 +1,75 @@
+   Compiling typenum v1.20.1
+   Compiling cfg-if v1.0.4
+   Compiling serde_core v1.0.229
+   Compiling libc v0.2.189
+   Compiling memchr v2.8.3
+   Compiling hybrid-array v0.4.14
+   Compiling block-buffer v0.12.1
+   Compiling crypto-common v0.2.2
+   Compiling const-oid v0.10.2
+   Compiling bitflags v2.13.1
+   Compiling smallvec v1.15.2
+   Compiling simd-adler32 v0.3.10
+   Compiling foldhash v0.2.0
+   Compiling digest v0.11.3
+   Compiling hashbrown v0.17.1
+   Compiling serde v1.0.229
+   Compiling cpufeatures v0.3.0
+   Compiling zmij v1.0.23
+   Compiling itoa v1.0.18
+   Compiling adler2 v2.0.1
+   Compiling miniz_oxide v0.8.9
+   Compiling serde_json v1.0.151
+   Compiling libsqlite3-sys v0.38.2
+   Compiling hashlink v0.12.1
+   Compiling sha2 v0.11.0
+   Compiling imagine-visual v0.1.0 (E008-R/local/review-sand-sent/plain/crates/visual)
+   Compiling crc32fast v1.5.0
+   Compiling fallible-iterator v0.3.0
+   Compiling imagine-protocol v0.1.0 (E008-R/local/review-sand-sent/plain/crates/protocol)
+   Compiling arrayvec v0.7.8
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling rusqlite v0.40.2
+   Compiling polycool v0.4.0
+   Compiling imagine-runtime v0.1.0 (E008-R/local/review-sand-sent/plain/crates/runtime)
+   Compiling flate2 v1.1.9
+   Compiling num-traits v0.2.19
+   Compiling fdeflate v0.3.7
+   Compiling pxfm v0.1.30
+   Compiling png v0.18.1
+   Compiling imagine-core v0.1.0 (E008-R/local/review-sand-sent/plain/crates/core)
+   Compiling moxcms v0.8.1
+   Compiling kurbo v0.13.1
+   Compiling byteorder-lite v0.1.0
+   Compiling siphasher v1.0.4
+   Compiling bytemuck v1.25.2
+   Compiling image v0.25.10
+   Compiling svgtypes v0.16.1
+   Compiling imagine-harness v0.1.0 (E008-R/local/review-sand-sent/plain/crates/harness)
+   Compiling roxmltree v0.21.1
+   Compiling base64 v0.22.1
+   Compiling imagine-application v0.1.0 (E008-R/local/review-sand-sent/plain/crates/application)
+    Finished `test` profile [unoptimized] target(s) in 26.12s
+     Running unittests src/lib.rs (target/debug/deps/imagine_application-ae1ab4682e946292)
+
+running 17 tests
+test circle_path_display::tests::identical_runtime_republication_cannot_revalidate_a_display_cache ... ok
+test creation::group::tests::a_rejected_first_publication_does_not_consume_object_group_or_attempt_identities ... ok
+test creation::group::tests::group_preparation_requires_the_authoritative_published_draft_origin ... ok
+test creation::tests::republishing_the_same_runtime_program_invalidates_a_creation_request ... ok
+test creation::group::tests::publication_can_hold_a_received_success_without_losing_it ... ok
+test creation::group::tests::a_held_result_still_expires_after_selection_changes_and_cancellation ... ok
+test exploration::tests::keep_rejects_a_changed_base_or_inconsistent_replay_without_dropping_work ... ok
+test material_sources::performance::linked_data_performance_baseline ... ignored, performance baseline: run alone in release mode with --nocapture
+test exploration::tests::keep_requires_the_current_draft_program_and_published_generation ... ok
+test creation::group::tests::withholding_publication_does_not_hold_transport_errors_or_unanswered_timeouts ... ok
+test creation::tests::another_preview_or_a_newer_edit_is_preserved_when_an_initial_result_expires ... ok
+test creation::tests::creation_worker_waits_without_blocking_edits_and_never_applies_stale_return ... ok
+test creation::tests::directions_publication_and_rejected_keep_retain_the_entire_attempt ... ok
+test creation::tests::changed_work_selection_and_prepublication_context_reject_old_results ... ok
+test creation::tests::undo_initial_creation_keeps_a_valid_empty_attempt_for_save_and_next_request ... ok
+test creation::tests::plans_use_current_work_stay_atomic_and_restore_for_keep ... ok
+test creation::group::tests::group_publication_rechecks_selection_source_runtime_and_allocator_after_compilation ... ok
+
+test result: ok. 16 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.04s
+

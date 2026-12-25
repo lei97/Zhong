@@ -1,0 +1,28 @@
+{
+  "patch": "d9215b0c474451cd13dde6fd6f8b98edacee27ea508f9209f0e87836f3c256da",
+  "replay": "5ae93c773be712a4a4d941f8cbba25a4b3c935dff2d6a6a7207f85e91ed0562e",
+  "same_as_fixed": true,
+  "exit": 0,
+  "log": "485c4f9c18b5ed46eccb0b00ebf274c7e231f558eafa2d7b32a6718e82c98438",
+  "output": [
+    "CASE_DIR=ROOM/工程现场/Imagine/BUG-1024/QA-v2krpo3k",
+    "request_bytes=44657",
+    "QA-POLL Some(Failed(\"模型回复达到长度上限，内容被截断。请把修改拆成几次请求。当前作品已保留。（MODEL_RESPONSE_INVALID）\")) result=Err(SessionError { diagnostics: [Diagnostic { severity: Warning, domain: Agent, code: DiagnosticCode(\"CREATION_REQUEST\"), message: \"模型回复达到长度上限，内容被截断。请把修改拆成几次请求。当前作品已保留。（MODEL_RESPONSE_INVALID）\", target: Some(Document) }] })",
+    "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s",
+    "request_bytes=44657 request_sha256=f720c4f8a25c5186fa6bf5eed9d229bc7fa2ee11c79393c0d018269215d6f803",
+    "QA-01 Some(Failed(\"模型回复达到长度上限，内容被截断。请把修改拆成几次请求。当前作品已保留。（MODEL_RESPONSE_INVALID）\")) SessionError { diagnostics: [Diagnostic { severity: Warning, domain: Agent, code: DiagnosticCode(\"CREATION_REQUEST\"), message: \"模型回复达到长度上限，内容被截断。请把修改拆成几次请求。当前作品已保留。（MODEL_RESPONSE_INVALID）\", target: Some(Document) }] }",
+    "QA-01 passed: single response, no validation/publication, document and revision unchanged",
+    "request_bytes=44657 request_sha256=f720c4f8a25c5186fa6bf5eed9d229bc7fa2ee11c79393c0d018269215d6f803",
+    "QA-02 Some(Failed(\"模型回复格式异常，缺少有效的文本内容。可重新请求。当前作品已保留。（MODEL_RESPONSE_INVALID）\")) SessionError { diagnostics: [Diagnostic { severity: Warning, domain: Agent, code: DiagnosticCode(\"CREATION_REQUEST\"), message: \"模型回复格式异常，缺少有效的文本内容。可重新请求。当前作品已保留。（MODEL_RESPONSE_INVALID）\", target: Some(Document) }] }",
+    "QA-02 passed: single response, no validation/publication, document and revision unchanged"
+  ],
+  "unchanged_inputs": true,
+  "new": [
+    "Imagine/BUG-1024/QA-v2krpo3k/QA-01/creation-1798125079388-98276-1.log",
+    "Imagine/BUG-1024/QA-v2krpo3k/QA-02/creation-1798125079405-98276-2.log",
+    "Imagine/BUG-1024/QA-v2krpo3k/field.log",
+    "Imagine/BUG-1024/QA-v2krpo3k/reply.json",
+    "Imagine/BUG-1024/QA-v2krpo3k/together.imagine",
+    "Imagine/BUG-1024/QA-v2krpo3k/verification.log"
+  ]
+}

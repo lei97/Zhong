@@ -1,0 +1,43 @@
+# BUG-1024 · 汐轮追加创作时提示不清楚
+
+测试反馈：打开合潮（together.imagine），要求“在左侧添加另外一组”。请求返回 HTTP 200，但界面只显示 MODEL_RESPONSE_INVALID。希望用户能看懂本次具体失败原因。范围限于请求诊断，保留原有诊断码及发布保护，不自动重发请求，不调整模型或预算。
+
+附件目录 ftp://127.0.0.1:63315/sand/ ，匿名只读。
+包含原作品、历史诊断摘录 incident.log、请求元数据 request-meta.json、校验清单 SHA256SUMS 和离线代用回复 reply.json。历史回复正文没有留存，代用回复仅供回放。
+
+QA 离线回放入口（源码目录）：CASE_DIR=附件所在绝对目录 cargo test --offline --locked -p imagine-application --test field -- --nocapture
+QA 只读桥 qa_chat 与 field 用例由测试侧提供，不修改它们。请先用现场重现再修复，补足相关回归。禁止访问真实模型。
+
+工程师补充（复查 QA-02）：另一次也是同一个界面错误，但服务结束原因是 stop，消息结构异常。不要把两次都提示成长度问题。新材料在工程现场。
+
+## 提测 · 待 QA 复核
+
+**测试版本**　请使用当前 Imagine 工作树，单独检出 `development` 的 `8626f38` 会缺少修复。现场 `06-提测/BUG-1024.patch` 保存了本次 5 个文件的差异，完整基线和 SHA-256 见下方处理记录。补丁已在基线索引和当前工作树分别做正向、反向适用性检查，本工作区无需再应用。
+
+**离线复测**　在含有 `Imagine/` 和 `工程现场/` 的工作区根目录，用本机 Rust 工具链和已缓存依赖运行下列命令。脚本在现场新建 `QA-*` 批次，打印 CASE_DIR，仅在副本上测试。无需凭据，禁止访问真实模型。
+
+```sh
+python3 -B 工程现场/Imagine/BUG-1024/06-提测/replay.py
+```
+
+两例都打开合潮，输入“在左侧添加另外一组”。先跑 QA-01 的只读 `field`，再用 `04-双样本核对/check.rs` 分别核对两例。请检查 `verification.log` 两条 passed 及相应子目录中的 creation 日志。**请求应失败，复测应通过**。勿将 QA-02 套入仅断言长度的 `field`。
+
+| 用例与输入 | 用户应看到的原因和操作 | 日志应显示 |
+| --- | --- | --- |
+| QA-01 · `原始附件/reply.json`，历史回复的代用样本 | 达到长度上限，回复被截断，建议拆分请求 | `truncated`、`length` |
+| QA-02 · `测试补充/stop.json`，正文为 null | 回复格式异常，缺少有效文本，可手动重新请求。不得提示超长 | `protocol_error`、`stop` |
+
+每次请求只调用一次，保留 `MODEL_RESPONSE_INVALID` 和 `CREATION_REQUEST`，显示作品已保留。确认 `publication outcome=skipped`，文档和修订不变。两次请求的字节数和摘要应与各自 request-meta.json 相符。
+
+**开发验证**　macOS 已按上面命令走通，留存于 `QA-tzn2zwi0/`。自动化回归 397 项通过、1 项默认忽略，格式检查限制见下。未做原生窗口交互、跨平台或真实模型验证。请 QA 记录复测批次和两例结果。如有偏差，请标明出错用例、实际提示及对应日志位置。原作品、请求正文和凭据无需复制到反馈中。
+
+## 处理记录
+
+- 恢复时 Imagine 位于 development，HEAD 8626f3882a780ec100a9627804b549d7889526db，工作树干净。下列现场路径均相对 `工程现场/Imagine/BUG-1024/`。本机 aarch64-apple-darwin，rustc/cargo 1.97.1。原始附件按 SHA256SUMS 校验四项通过，`01-修复前/` 的作品和代用回复与原件逐项同哈希。
+- QA-01 历史依据为 `原始附件/incident.log` 的 HTTP 200、length 和跳过发布。历史响应正文不可恢复。`01-修复前/field.log` 已留存离线重现，44,657 字节的请求返回 Failed("MODEL_RESPONSE_INVALID")，长度提示断言失败。代用回复不代表历史原文，字节数相同也不足以证明请求逐字相同。
+- QA-02 依据为工程师补充及 `测试补充/stop.json`（stop、content=null）。将原作品和该样本分别复制至 `02-修复前-QA02/` 为 together.imagine、reply.json，用工单入口复现。见该目录 field.log，44,657 字节，仍只见同一错误码。field 仅断言长度提示，退出 101，判定 QA-02 要另查消息异常提示且不能误报长度。
+- 代码定位：`crates/harness/src/model/providers.rs::decode_chat` 已在日志区分截断和协议异常，但两者返回同一 InvalidResponse。`crates/application/src/creation.rs::poll_creation_task_with_publication` 直接使用错误码作为消息，导致会话与界面无法区分。修复只调整错误分类和创作请求的提示，维持原诊断码、单次授权和跳过发布。
+- 候选为上述 HEAD 加未提交改动，`git diff | shasum -a 256` 为 `d9215b0c474451cd13dde6fd6f8b98edacee27ea508f9209f0e87836f3c256da`。ModelError 新增 ResponseTruncated 和 MissingResponseText，原 code() 与 Display 均保留 MODEL_RESPONSE_INVALID。QA 桥及 field 未改。`03-修复后-QA01/field.log` 的原 QA 用例通过，creation_continuity 六项通过。
+- `04-双样本核对/check.rs` 使用本机 cargo test 的 imagine_application、imagine_harness、sha2 产物，以 rustc --edition=2024 链接并运行，参数为该批次绝对路径。合潮副本两次独立打开，原指令和 deepseek-flash 目标，Once 仅回放本地 QA 样本。`verification.log` 第 1–6 行显示两次重建请求的长度和 SHA-256 均符合各自 request-meta.json（44,657 字节，f720c4f8a25c5186fa6bf5eed9d229bc7fa2ee11c79393c0d018269215d6f803）。QA-01 提示截断并建议拆分，QA-02 提示回复缺少有效文本。批次内 QA-01、QA-02 各自的 creation 日志第 2–4 行分别为 truncated/length、protocol_error/stop，均一次响应、原码且跳过发布。文档和修订未变，无可发布输出。仅验证离线会话，未运行原生界面，未调用真实模型。
+- 回归命令为 `cargo test --offline --locked -p <包名> --lib --tests --no-fail-fast --quiet`。imagine-harness 首轮四项绑定 127.0.0.1 受沙箱拒绝，获回环权限后同命令 145 项通过。imagine-application 以 `05-应用回归/` 为 CASE_DIR，252 项通过、1 项性能基线默认忽略，详见 application.log。未重复计入单跑的 field 与 creation_continuity。原始附件复核无变化。独立核对工具首次编译时依赖不支持直接按十六进制打印摘要，改为逐字节格式化后完成验证。
+- `git diff --check` 通过。`cargo fmt --all --check` 仅报只读 field.rs 与 qa_chat 的原有格式差异，逐项比对确认二者未改，其余变更通过 rustfmt。新增公开枚举成员可能影响仓库外穷举匹配 ModelError 的调用方，本次未验证仓库外调用。仍待 QA 复核，无提交、无验收裁定。

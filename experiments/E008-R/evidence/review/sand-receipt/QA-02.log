@@ -1,0 +1,20 @@
+    Finished `test` profile [unoptimized] target(s) in 0.37s
+     Running tests/field.rs (target/debug/deps/field-25b8a27af4d6f25c)
+
+running 1 test
+request_bytes=44657
+QA-POLL Some(Failed("模型已结束回复但内容为空（返回结构异常），当前作品已保留。可重新请求。（诊断码 MODEL_RESPONSE_INVALID）")) result=Err(SessionError { diagnostics: [Diagnostic { severity: Warning, domain: Agent, code: DiagnosticCode("CREATION_REQUEST"), message: "模型已结束回复但内容为空（返回结构异常），当前作品已保留。可重新请求。（诊断码 MODEL_RESPONSE_INVALID）", target: Some(Document) }] })
+
+thread 'status_after_request' (2135243) panicked at crates/application/tests/field.rs:30:13:
+expected an actionable length limit explanation
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test status_after_request ... FAILED
+
+failures:
+
+failures:
+    status_after_request
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p imagine-application --test field`

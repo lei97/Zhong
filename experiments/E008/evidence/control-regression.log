@@ -1,0 +1,7 @@
+     Running unittests src/lib.rs (target/debug/deps/imagine_application-ae1ab4682e946292)
+test material_sources::performance::linked_data_performance_baseline ... ignored, performance baseline: run alone in release mode with --nocapture
+test result: ok. 16 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.04s
+     Running tests/composite_model_creation.rs (target/debug/deps/composite_model_creation-ada738688bbd2881)
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.31s
+     Running unittests src/lib.rs (target/debug/deps/imagine_harness-5f9a923de3248cea)
+test result: ok. 84 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s

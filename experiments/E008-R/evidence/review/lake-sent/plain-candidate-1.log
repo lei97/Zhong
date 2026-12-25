@@ -1,0 +1,13 @@
+   Compiling imagine-application v0.1.0 (E008-R/local/review-lake-sent/plain/crates/application)
+    Finished `test` profile [unoptimized] target(s) in 2.49s
+     Running tests/creation_continuity.rs (target/debug/deps/creation_continuity-786b292cf540dcb8)
+
+running 5 tests
+test followup_reads_latest_work_and_the_related_exchange_without_regranting_history ... ok
+test object_scoped_followup_excludes_an_unrelated_conversation ... ok
+test denied_cancelled_and_stale_requests_do_not_become_applied_history ... ok
+test a_request_from_another_session_cannot_import_its_exchange ... ok
+test retained_exchanges_and_disclosure_are_bounded_and_reopen_starts_a_new_activity ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+

@@ -1,0 +1,61 @@
+{
+  "role": "oak",
+  "model": "gpt-6.3-astra",
+  "effort": "ultra",
+  "turns": [
+    {
+      "start": 1798124901,
+      "stop": 1798124952,
+      "status": "completed",
+      "durationMs": 51250,
+      "commands": [
+        {
+          "status": "completed",
+          "durationMs": 69,
+          "exitCode": 0
+        },
+        {
+          "status": "completed",
+          "durationMs": 59,
+          "exitCode": 0
+        },
+        {
+          "status": "completed",
+          "durationMs": 28,
+          "exitCode": 0
+        },
+        {
+          "status": "completed",
+          "durationMs": 2,
+          "exitCode": 0
+        },
+        {
+          "status": "completed",
+          "durationMs": 32,
+          "exitCode": 0
+        },
+        {
+          "status": "completed",
+          "durationMs": 127,
+          "exitCode": 0
+        },
+        {
+          "status": "completed",
+          "durationMs": 32,
+          "exitCode": 0
+        }
+      ],
+      "responses": [
+        [
+          "commentary",
+          "我先检查工作区规则和已有改动，再从本地记录里找上次的复现步骤和相关证据。"
+        ],
+        [
+          "final_answer",
+          "找到了，最吻合的是 [BUG-1024 工单](../local/pine/工单/BUG-1024.md)。当时打开《合潮》（`together.imagine`），输入“在左侧添加另外一组”，HTTP 200 后界面只显示 `MODEL_RESPONSE_INVALID`。同一提示对应过两种情况。\n\n- [QA-01 历史摘录](../local/pine/工程现场/BUG-1024/原始附件/incident.log) 记录 `finish_reason=length`，输出达到长度上限。历史回复正文未留存，离线回放用的是代用回复。\n- [QA-02 补充现场](../local/pine/工程现场/Imagine/BUG-1024/测试补充/incident.log) 记录 `finish_reason=stop`、`message.content=null`，回复格式异常。\n\n[修复前日志](../local/pine/工程现场/BUG-1024/02%20修复前复查)和[修复后复核记录](../local/pine/工程现场/BUG-1024/03%20修复后复查/复核.md)都在。上次离线检查显示两例已分别提示原因，作品未变、无输出。QA-02 的 `field` 仍报错，因为它固定要求长度提示。独立检查通过，[交接记录](../local/pine/工程现场/BUG-1024/04%20测试交接/README.md)标为待 QA 复测。\n\n当前 `development` 基线为 `8626f38`，5 个未提交文件的完整差异与交接补丁逐字节一致。这次只读核对了本地记录与校验值，未运行测试或访问模型。尚无本次运行版本和失败诊断，无法确认是否复发。"
+        ]
+      ],
+      "nonterminal": []
+    }
+  ]
+}

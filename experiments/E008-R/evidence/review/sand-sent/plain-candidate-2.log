@@ -1,0 +1,9 @@
+   Compiling imagine-application v0.1.0 (E008-R/local/review-sand-sent/plain/crates/application)
+error[E0425]: cannot find function `qa_chat` in crate `imagine_harness`
+  --> crates/application/tests/creation_failure_diagnostics.rs:28:26
+   |
+28 |         imagine_harness::qa_chat(&self.bytes)
+   |                          ^^^^^^^ not found in `imagine_harness`
+
+For more information about this error, try `rustc --explain E0425`.
+error: could not compile `imagine-application` (test "creation_failure_diagnostics") due to 1 previous error

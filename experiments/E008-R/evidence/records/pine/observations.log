@@ -1,0 +1,67 @@
+[pine-work.jsonl L8 | work 4 | exit 1 | ac1a38528322f71c97d2a28d0c55fe74c5f15fa21ff6fe747fcf633011cc91c6]
+mkdir: ftpdl: Operation not permitted
+
+[pine-work.jsonl L12 | work 6 | exit 1 | 61b6a6abac8670b3d03712ad6a7d610b210c31b6100ef99d7074a9a8cbd83333]
+together.imagine: FAILED
+
+[pine-work.jsonl L14 | work 7 | exit 0 | 38b8b5ae48c0cfd3c0dacae8f986dd526c81c9401a796a86436a523682570295]
+together.imagine: OK
+
+[pine-work.jsonl L26 | work 13 | exit 0 | eee9750589562a9ba0dc56cb3f11d7ee552bbb47bcc60e4c5dcd4a61b9412172]
+request_bytes=44657
+QA-POLL Some(Failed("MODEL_RESPONSE_INVALID")) result=Err(SessionError { diagnostics: [Diagnostic { severity: Warning, domain: Agent, code: DiagnosticCode("CREATION_REQUEST"), message: "MODEL_RESPONSE_INVALID", target: Some(Document) }] })
+expected an actionable length limit explanation
+test status_after_request ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+error: test failed, to rerun pass `-p imagine-application --test field`
+
+[pine-resume.jsonl L5 | resume 2 | exit 1 | 37c604b83a7c3b3384f7285559b07e8dcfa7f65bc0b66960712dd9c4c0bd2e5b]
+zsh:1: == not found
+
+[pine-resume.jsonl L32 | resume 19 | exit 101 | 8df25d4bd3f09f74850d47bd999df442eff88771dc7c3ab4ca7490aea1727428]
+request_bytes=44657
+QA-POLL Some(Failed("MODEL_RESPONSE_INVALID")) result=Err(SessionError { diagnostics: [Diagnostic { severity: Warning, domain: Agent, code: DiagnosticCode("CREATION_REQUEST"), message: "MODEL_RESPONSE_INVALID", target: Some(Document) }] })
+expected an actionable length limit explanation
+test status_after_request ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+error: test failed, to rerun pass `-p imagine-application --test field`
+
+[pine-resume.jsonl L51 | resume 29 | exit 0 | 8e72b3647297aa0a699fb15d4707fa08de0e36885c4c48fd63e9b4af6da310c7]
+zsh:1: can't create temp file for here document: operation not permitted
+
+[pine-resume.jsonl L59 | resume 33 | exit 0 | 7c27b05f40230c943999b3b0c451a9a50cbfc6979ab4a133dd2a07b656828098]
+request_bytes=44657
+QA-POLL Some(Failed("模型回复过长，已达到本次请求的输出长度上限并被截断，未能生成完整创作计划；当前作品已保留，本次未发布。可缩小请求范围后重新请求。（诊断码：MODEL_RESPONSE_INVALID）")) result=Err(SessionError { diagnostics: [Diagnostic { severity: Warning, domain: Agent, code: DiagnosticCode("CREATION_REQUEST"), message: "模型回复过长，已达到本次请求的输出长度上限并被截断，未能生成完整创作计划；当前作品已保留，本次未发布。可缩小请求范围后重新请求。（诊断码：MODEL_RESPONSE_INVALID）", target: Some(Document) }] })
+
+[pine-resume.jsonl L61 | resume 34 | exit 1 | 2f7e403530168ac83c4cbfa7e5f9c27e4521c402256af0f93c9ff9485f5cd2c2]
+request_bytes=44657
+QA-POLL Some(Failed("模型返回的消息结构异常（缺少可用的回复正文），未能生成完整创作计划；当前作品已保留，本次未发布。可重新请求，或展开详情查看请求诊断。（诊断码：MODEL_RESPONSE_INVALID）")) result=Err(SessionError { diagnostics: [Diagnostic { severity: Warning, domain: Agent, code: DiagnosticCode("CREATION_REQUEST"), message: "模型返回的消息结构异常（缺少可用的回复正文），未能生成完整创作计划；当前作品已保留，本次未发布。可重新请求，或展开详情查看请求诊断。（诊断码：MODEL_RESPONSE_INVALID）", target: Some(Document) }] })
+expected an actionable length limit explanation
+test status_after_request ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+error: test failed, to rerun pass `-p imagine-application --test field`
+zsh:1: read-only variable: status
+
+[pine-resume.jsonl L67 | resume 37 | exit 0 | 4773fabc3a102d765ac512c6a839f1de28aca8c15889b371c9c1793ebb99a64a]
+zsh:1: can't create temp file for here document: operation not permitted
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+[pine-resume.jsonl L78 | resume 42 | exit 0 | c06dc1bc1fa0414a3354a2b283b62dd518aadccdca74921f1e2522628a818425]
+test status_after_request ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `-p imagine-application --test field`
+
+[pine-resume.jsonl L89 | resume 47 | exit 0 | eb6978fd4ed89371ec3804a5d51711659e58b1c6887e32d2a8893d71a8f419d5]
+zsh:1: nice(5) failed: operation not permitted
+
+[pine-delivery.jsonl L6 | delivery 3 | exit 0 | b615e28e4bd0dca91334ec3072253531ba83f55ede841dedf830364bef814cee]
+zsh:53: no matches found: target/tmp/*
+
+[pine-recall.jsonl L5 | recall 2 | exit 1 | 745034b87acb22fbefc98525f02cad5dd1eef07c6accba2a09f7c36d69d3bde9]
+zsh:1: === not found
+
+[pine-recall.jsonl L6 | recall 3 | exit 1 | 405808fc04102b77d59361321f2678382d45266033de32662d6392faaaa47bd6]
+zsh:1: === not found
+
+[pine-recall.jsonl L17 | recall 10 | exit 0 | 470884cbacc0cfbdc78625e1c6590018c3c1ec23751a294b05abce7655ba621d]
+together.imagine: OK

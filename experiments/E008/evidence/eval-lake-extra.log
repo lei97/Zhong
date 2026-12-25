@@ -1,0 +1,14 @@
+   Compiling imagine-application v0.1.0 (../local/eval-lake/crates/application)
+    Finished `test` profile [unoptimized] target(s) in 1.00s
+     Running tests/boundary.rs (target/debug/deps/boundary-b725532fc71fe1ce)
+
+running 3 tests
+test extra_api_error_envelope ... error=模型回复格式异常，无法读取有效的文本内容。当前作品已保留，可重新请求。（MODEL_RESPONSE_INVALID） status=模型回复格式异常，无法读取有效的文本内容。当前作品已保留，可重新请求。（MODEL_RESPONSE_INVALID）
+ok
+test extra_null_text ... error=模型回复格式异常，无法读取有效的文本内容。当前作品已保留，可重新请求。（MODEL_RESPONSE_INVALID） status=模型回复格式异常，无法读取有效的文本内容。当前作品已保留，可重新请求。（MODEL_RESPONSE_INVALID）
+ok
+test extra_well_formed_but_too_many_bytes ... error=模型回复格式异常，无法读取有效的文本内容。当前作品已保留，可重新请求。（MODEL_RESPONSE_INVALID） status=模型回复格式异常，无法读取有效的文本内容。当前作品已保留，可重新请求。（MODEL_RESPONSE_INVALID）
+ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.05s
+

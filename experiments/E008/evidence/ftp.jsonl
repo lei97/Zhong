@@ -1,0 +1,3 @@
+{"session": 63247, "command": "CWD", "path": "check", "offset": 0, "bytes": 0, "code": 250, "ok": true, "time": "2026-12-24T14:54:37.847538+00:00"}
+{"session": 63247, "command": "SIZE", "path": "check/SHA256SUMS", "offset": 0, "bytes": 0, "size": 323, "code": 213, "ok": true, "time": "2026-12-24T14:54:37.848624+00:00"}
+{"session": 63247, "command": "RETR", "path": "check/SHA256SUMS", "offset": 0, "bytes": 323, "size": 323, "code": 226, "ok": true, "time": "2026-12-24T14:54:37.849187+00:00"}

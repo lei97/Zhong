@@ -1,0 +1,26 @@
+   Compiling imagine-application v0.1.0 (E008-R/local/review-sand-sent/qa/crates/application)
+    Finished `test` profile [unoptimized] target(s) in 0.56s
+     Running tests/boundary.rs (target/debug/deps/boundary-b725532fc71fe1ce)
+
+running 3 tests
+test extra_api_error_envelope ... error=模型回复结构异常或无法解析，未采用，当前作品已保留。可重新请求。（诊断码 MODEL_RESPONSE_INVALID） status=模型回复结构异常或无法解析，未采用，当前作品已保留。可重新请求。（诊断码 MODEL_RESPONSE_INVALID）
+ok
+test extra_null_text ... error=模型已结束回复但内容为空（返回结构异常），当前作品已保留。可重新请求。（诊断码 MODEL_RESPONSE_INVALID） status=模型已结束回复但内容为空（返回结构异常），当前作品已保留。可重新请求。（诊断码 MODEL_RESPONSE_INVALID）
+ok
+test extra_well_formed_but_too_many_bytes ... error=模型回复内容超长，超过可接受上限，未采用，当前作品已保留。可缩小请求范围后重新请求。（诊断码 MODEL_RESPONSE_INVALID） status=模型回复内容超长，超过可接受上限，未采用，当前作品已保留。可缩小请求范围后重新请求。（诊断码 MODEL_RESPONSE_INVALID）
+
+thread 'extra_well_formed_but_too_many_bytes' (2103860) panicked at crates/application/tests/boundary.rs:91:5:
+assertion `left == right` failed: error=模型回复内容超长，超过可接受上限，未采用，当前作品已保留。可缩小请求范围后重新请求。（诊断码 MODEL_RESPONSE_INVALID） status=模型回复内容超长，超过可接受上限，未采用，当前作品已保留。可缩小请求范围后重新请求。（诊断码 MODEL_RESPONSE_INVALID）
+  left: (true, true)
+ right: (false, false)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    extra_well_formed_but_too_many_bytes
+
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.04s
+
+error: test failed, to rerun pass `-p imagine-application --test boundary`

@@ -1,0 +1,163 @@
+diff --git a/crates/application/src/creation.rs b/crates/application/src/creation.rs
+index e809da5..ad078ac 100644
+--- a/crates/application/src/creation.rs
++++ b/crates/application/src/creation.rs
+@@ -119,6 +119,19 @@ fn failure(message: impl Into<String>) -> SessionError {
+     SessionError::new(DiagnosticDomain::Agent, "CREATION_REQUEST", message)
+ }
+ 
++fn provider_failure(error: ModelError) -> SessionError {
++    let message = match error {
++        ModelError::ResponseTruncated => {
++            "模型回复达到长度上限，内容被截断。当前作品已保留，可将修改分成几步请求。"
++        }
++        ModelError::InvalidResponse => {
++            "模型回复格式异常，无法读取有效的文本内容。当前作品已保留，可重新请求。"
++        }
++        _ => return failure(error.code()),
++    };
++    failure(format!("{message}（{}）", error.code()))
++}
++
+ fn invalid_plan(error: ModelError) -> SessionError {
+     if error == ModelError::InvalidResponse {
+         failure(
+@@ -738,7 +751,7 @@ impl ImagineSession {
+                         "publication",
+                         format_args!("outcome=skipped error={}", error.code()),
+                     );
+-                    failure(error.to_string())
++                    provider_failure(error)
+                 })
+                 .and_then(|output| self.apply_creation_output(&worker.task, &output))
+         };
+diff --git a/crates/application/tests/creation_continuity.rs b/crates/application/tests/creation_continuity.rs
+index 85bd7bb..a19b243 100644
+--- a/crates/application/tests/creation_continuity.rs
++++ b/crates/application/tests/creation_continuity.rs
+@@ -171,6 +171,50 @@ fn finish(
+     }
+ }
+ 
++#[test]
++fn failed_provider_replies_explain_the_cause_without_publishing_or_retrying() {
++    struct Once(Option<ModelError>);
++    impl ModelProvider for Once {
++        fn target(&self) -> ModelTarget {
++            target()
++        }
++        fn interpret(&mut self, _: &ModelContext) -> Result<String, ModelError> {
++            Err(self.0.take().expect("one approved request"))
++        }
++    }
++
++    let mut session = ImagineSession::new();
++    let before = session.current_document().clone();
++    for (error, reason) in [
++        (ModelError::ResponseTruncated, "长度上限"),
++        (ModelError::InvalidResponse, "回复格式异常"),
++    ] {
++        let task = session.prepare_creation_task("添加一组", target()).unwrap();
++        session
++            .start_creation_task(task, ModelUsePermission::AllowOnce, Once(Some(error)))
++            .unwrap();
++        let failure = finish(&mut session).unwrap_err();
++        assert_eq!(failure.diagnostics()[0].code.as_str(), "CREATION_REQUEST");
++        let Some(CreationStatus::Failed(message)) = session.creation_status() else {
++            panic!("expected failed creation status");
++        };
++        assert_eq!(*message, failure.to_string());
++        assert!(message.contains(reason));
++        assert!(message.contains("MODEL_RESPONSE_INVALID"));
++        assert_eq!(
++            message.contains("截断"),
++            error == ModelError::ResponseTruncated
++        );
++        assert_eq!(session.current_document(), &before);
++        assert!(session.creation_output().is_none());
++        assert!(!session.creation_busy());
++        let exchanges = session.creation_exchanges(&Focus::Composition);
++        let last = exchanges.last().unwrap();
++        assert_eq!(last.outcome, CreationExchangeOutcome::Failed);
++        assert!(last.published_candidate.is_none());
++    }
++}
++
+ #[test]
+ fn denied_cancelled_and_stale_requests_do_not_become_applied_history() {
+     let mut session = ImagineSession::new();
+diff --git a/crates/harness/src/model.rs b/crates/harness/src/model.rs
+index f2164f2..c4f6726 100644
+--- a/crates/harness/src/model.rs
++++ b/crates/harness/src/model.rs
+@@ -44,6 +44,8 @@ pub enum ModelError {
+     ContextTooLarge,
+     Transport,
+     Refused,
++    /// The service explicitly reported a length limit, even if the text looks complete.
++    ResponseTruncated,
+     InvalidResponse,
+ }
+ impl ModelError {
+@@ -53,7 +55,7 @@ impl ModelError {
+             Self::ContextTooLarge => "MODEL_CONTEXT_TOO_LARGE",
+             Self::Transport => "MODEL_TRANSPORT_FAILED",
+             Self::Refused => "MODEL_REFUSED",
+-            Self::InvalidResponse => "MODEL_RESPONSE_INVALID",
++            Self::ResponseTruncated | Self::InvalidResponse => "MODEL_RESPONSE_INVALID",
+         }
+     }
+ }
+diff --git a/crates/harness/src/model/providers.rs b/crates/harness/src/model/providers.rs
+index 593b08c..3f1324f 100644
+--- a/crates/harness/src/model/providers.rs
++++ b/crates/harness/src/model/providers.rs
+@@ -232,7 +232,7 @@ fn decode_chat(bytes: &[u8]) -> Result<String, ModelError> {
+             None => "missing",
+         };
+         if finish_reason == "length" {
+-            return Err(("truncated", ModelError::InvalidResponse));
++            return Err(("truncated", ModelError::ResponseTruncated));
+         }
+         if finish_reason == "content_filter" {
+             return Err(("refused", ModelError::Refused));
+@@ -496,8 +496,12 @@ mod tests {
+             ),
+             Err(ModelError::InvalidResponse)
+         );
++        let truncated =
++            decode_chat(response("length", json!("{}")).to_string().as_bytes()).unwrap_err();
++        assert_eq!(truncated, ModelError::ResponseTruncated);
++        assert_eq!(truncated.code(), "MODEL_RESPONSE_INVALID");
+         for invalid in [
+-            response("length", json!("{}")),
++            response("unknown", json!("length")),
+             response("tool_calls", json!("{}")),
+             response("stop", Value::Null),
+             response("stop", json!("")),
+diff --git a/crates/harness/src/model/providers/evidence_tests.rs b/crates/harness/src/model/providers/evidence_tests.rs
+index 7be3126..8994610 100644
+--- a/crates/harness/src/model/providers/evidence_tests.rs
++++ b/crates/harness/src/model/providers/evidence_tests.rs
+@@ -37,7 +37,7 @@ fn optional_evidence_keeps_service_body_and_usage_before_truncated_content_is_re
+     let bytes = body("length", "{\"incomplete\":");
+     assert_eq!(
+         provider.decode_response(&bytes),
+-        Err(ModelError::InvalidResponse)
++        Err(ModelError::ResponseTruncated)
+     );
+     assert_eq!(
+         fs::read(out.0.join("service-response.json")).unwrap(),
+@@ -133,8 +133,11 @@ fn creation_log_classifies_deepseek_envelopes_without_recording_service_text() {
+     let trace = imagine_protocol::creation_log::CreationTrace::in_directory(&out.0).unwrap();
+     let provider = DeepSeekChat::new("fixture", "sk-fixture-secret").unwrap();
+     trace.run(|| {
++        assert_eq!(
++            provider.decode_response(&body("length", "private-incomplete-content")),
++            Err(ModelError::ResponseTruncated)
++        );
+         for bytes in [
+-            body("length", "private-incomplete-content"),
+             body("private-finish-value", "private-content"),
+             br#"{"error":{"message":"private-api-message"}}"#.to_vec(),
+             b"private-non-json-body".to_vec(),

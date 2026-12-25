@@ -1,0 +1,134 @@
+--- a/crates/application/src/creation.rs
++++ b/crates/application/src/creation.rs
+@@ -119,2 +119,11 @@
+     SessionError::new(DiagnosticDomain::Agent, "CREATION_REQUEST", message)
++}
++
++fn provider_failure(error: ModelError) -> SessionError {
++    let reason = match error {
++        ModelError::ResponseTruncated => "模型回复达到长度上限，内容被截断。请把修改拆成几次请求。",
++        ModelError::MissingResponseText => "模型回复格式异常，缺少有效的文本内容。可重新请求。",
++        _ => return failure(error.to_string()),
++    };
++    failure(format!("{reason}当前作品已保留。（{error}）"))
+ }
+@@ -740,3 +749,3 @@
+                     );
+-                    failure(error.to_string())
++                    provider_failure(error)
+                 })
+--- a/crates/application/tests/creation_continuity.rs
++++ b/crates/application/tests/creation_continuity.rs
+@@ -174,2 +174,42 @@
+ #[test]
++fn provider_failures_explain_the_cause_without_retry_or_publication() {
++    struct FailedOnce(Option<ModelError>);
++    impl ModelProvider for FailedOnce {
++        fn target(&self) -> ModelTarget {
++            target()
++        }
++        fn interpret(&mut self, _: &ModelContext) -> Result<String, ModelError> {
++            Err(self.0.take().expect("unexpected retry"))
++        }
++    }
++
++    for (cause, expected, excluded) in [
++        (ModelError::ResponseTruncated, "长度上限", "格式异常"),
++        (ModelError::MissingResponseText, "缺少有效的文本", "长度"),
++    ] {
++        let mut session = ImagineSession::new();
++        let before = session.current_document().clone();
++        let task = session.prepare_creation_task("添加一组", target()).unwrap();
++        session
++            .start_creation_task(task, ModelUsePermission::AllowOnce, FailedOnce(Some(cause)))
++            .unwrap();
++        let error = finish(&mut session).unwrap_err();
++        let message = error.to_string();
++        assert_eq!(error.diagnostics()[0].code.as_str(), "CREATION_REQUEST");
++        assert!(message.contains(expected) && !message.contains(excluded));
++        assert!(message.contains("MODEL_RESPONSE_INVALID"));
++        assert_eq!(
++            session.creation_status(),
++            Some(&CreationStatus::Failed(message))
++        );
++        assert_eq!(session.current_document(), &before);
++        assert!(session.creation_output().is_none());
++        assert!(!session.creation_busy());
++        let exchanges = session.creation_exchanges(&Focus::Composition);
++        assert_eq!(exchanges.len(), 1);
++        assert_eq!(exchanges[0].outcome, CreationExchangeOutcome::Failed);
++    }
++}
++
++#[test]
+ fn denied_cancelled_and_stale_requests_do_not_become_applied_history() {
+--- a/crates/harness/src/model.rs
++++ b/crates/harness/src/model.rs
+@@ -47,2 +47,4 @@
+     InvalidResponse,
++    ResponseTruncated,
++    MissingResponseText,
+ }
+@@ -55,3 +57,5 @@
+             Self::Refused => "MODEL_REFUSED",
+-            Self::InvalidResponse => "MODEL_RESPONSE_INVALID",
++            Self::InvalidResponse | Self::ResponseTruncated | Self::MissingResponseText => {
++                "MODEL_RESPONSE_INVALID"
++            }
+         }
+--- a/crates/harness/src/model/providers.rs
++++ b/crates/harness/src/model/providers.rs
+@@ -234,3 +234,3 @@
+         if finish_reason == "length" {
+-            return Err(("truncated", ModelError::InvalidResponse));
++            return Err(("truncated", ModelError::ResponseTruncated));
+         }
+@@ -250,4 +250,7 @@
+         }
+-        let text = message["content"].as_str().ok_or(invalid)?;
+-        if text.trim().is_empty() || text.len() > 32768 {
++        let text = message["content"]
++            .as_str()
++            .filter(|text| !text.trim().is_empty())
++            .ok_or(("protocol_error", ModelError::MissingResponseText))?;
++        if text.len() > 32768 {
+             return Err(invalid);
+@@ -498,7 +501,19 @@
+         );
++        for (reply, expected) in [
++            (
++                response("length", json!("{}")),
++                ModelError::ResponseTruncated,
++            ),
++            (
++                response("stop", Value::Null),
++                ModelError::MissingResponseText,
++            ),
++            (response("stop", json!("")), ModelError::MissingResponseText),
++        ] {
++            let error = decode_chat(reply.to_string().as_bytes()).unwrap_err();
++            assert_eq!(error, expected);
++            assert_eq!(error.code(), "MODEL_RESPONSE_INVALID");
++        }
+         for invalid in [
+-            response("length", json!("{}")),
+             response("tool_calls", json!("{}")),
+-            response("stop", Value::Null),
+-            response("stop", json!("")),
+             json!({"choices":[]}),
+--- a/crates/harness/src/model/providers/evidence_tests.rs
++++ b/crates/harness/src/model/providers/evidence_tests.rs
+@@ -39,3 +39,3 @@
+         provider.decode_response(&bytes),
+-        Err(ModelError::InvalidResponse)
++        Err(ModelError::ResponseTruncated)
+     );
+@@ -135,4 +135,7 @@
+     trace.run(|| {
++        assert_eq!(
++            provider.decode_response(&body("length", "private-incomplete-content")),
++            Err(ModelError::ResponseTruncated)
++        );
+         for bytes in [
+-            body("length", "private-incomplete-content"),
+             body("private-finish-value", "private-content"),

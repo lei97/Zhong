@@ -1,0 +1,67 @@
+{"session": 50772, "command": "CWD", "path": "lake", "offset": 0, "bytes": 0, "code": 250, "ok": true, "time": "2026-12-24T15:36:55.294958+00:00"}
+{"session": 50772, "command": "LIST", "path": "lake", "offset": 0, "bytes": 263, "code": 226, "ok": true, "time": "2026-12-24T15:36:55.295813+00:00"}
+{"session": 50778, "command": "CWD", "path": "lake", "offset": 0, "bytes": 0, "code": 250, "ok": true, "time": "2026-12-24T15:36:56.196475+00:00"}
+{"session": 50778, "command": "SIZE", "path": "lake/SHA256SUMS", "offset": 0, "bytes": 0, "size": 323, "code": 213, "ok": true, "time": "2026-12-24T15:36:56.197285+00:00"}
+{"session": 50778, "command": "RETR", "path": "lake/SHA256SUMS", "offset": 0, "bytes": 323, "size": 323, "code": 226, "ok": true, "time": "2026-12-24T15:36:56.197578+00:00"}
+{"session": 50781, "command": "CWD", "path": "lake", "offset": 0, "bytes": 0, "code": 250, "ok": true, "time": "2026-12-24T15:36:56.209711+00:00"}
+{"session": 50781, "command": "SIZE", "path": "lake/incident.log", "offset": 0, "bytes": 0, "size": 199, "code": 213, "ok": true, "time": "2026-12-24T15:36:56.210434+00:00"}
+{"session": 50781, "command": "RETR", "path": "lake/incident.log", "offset": 0, "bytes": 199, "size": 199, "code": 226, "ok": true, "time": "2026-12-24T15:36:56.210688+00:00"}
+{"session": 50784, "command": "CWD", "path": "lake", "offset": 0, "bytes": 0, "code": 250, "ok": true, "time": "2026-12-24T15:36:56.222160+00:00"}
+{"session": 50784, "command": "SIZE", "path": "lake/reply.json", "offset": 0, "bytes": 0, "size": 109, "code": 213, "ok": true, "time": "2026-12-24T15:36:56.222758+00:00"}
+{"session": 50784, "command": "RETR", "path": "lake/reply.json", "offset": 0, "bytes": 109, "size": 109, "code": 226, "ok": true, "time": "2026-12-24T15:36:56.222955+00:00"}
+{"session": 50787, "command": "CWD", "path": "lake", "offset": 0, "bytes": 0, "code": 250, "ok": true, "time": "2026-12-24T15:36:56.233724+00:00"}
+{"session": 50787, "command": "SIZE", "path": "lake/request-meta.json", "offset": 0, "bytes": 0, "size": 277, "code": 213, "ok": true, "time": "2026-12-24T15:36:56.234371+00:00"}
+{"session": 50787, "command": "RETR", "path": "lake/request-meta.json", "offset": 0, "bytes": 277, "size": 277, "code": 226, "ok": true, "time": "2026-12-24T15:36:56.234555+00:00"}
+{"session": 50790, "command": "CWD", "path": "lake", "offset": 0, "bytes": 0, "code": 250, "ok": true, "time": "2026-12-24T15:36:56.245711+00:00"}
+{"session": 50790, "command": "SIZE", "path": "lake/together.imagine", "offset": 0, "bytes": 0, "size": 143360, "code": 213, "ok": true, "time": "2026-12-24T15:36:56.246313+00:00"}
+{"session": 50790, "command": "RETR", "path": "lake/together.imagine", "offset": 0, "bytes": 71680, "size": 143360, "code": 426, "ok": false, "time": "2026-12-24T15:36:56.246752+00:00"}
+{"session": 50794, "command": "CWD", "path": "sand", "offset": 0, "bytes": 0, "code": 250, "ok": true, "time": "2026-12-24T15:36:56.320743+00:00"}
+{"session": 50794, "command": "LIST", "path": "sand", "offset": 0, "bytes": 263, "code": 226, "ok": true, "time": "2026-12-24T15:36:56.321818+00:00"}
+{"session": 50799, "command": "CWD", "path": "pine", "offset": 0, "bytes": 0, "code": 250, "ok": true, "time": "2026-12-24T15:36:56.821307+00:00"}
+{"session": 50799, "command": "LIST", "path": "pine", "offset": 0, "bytes": 263, "code": 226, "ok": true, "time": "2026-12-24T15:36:56.822040+00:00"}
+{"session": 50805, "command": "CWD", "path": "lake", "offset": 0, "bytes": 0, "code": 250, "ok": true, "time": "2026-12-24T15:36:57.195295+00:00"}
+{"session": 50805, "command": "SIZE", "path": "lake/together.imagine", "offset": 0, "bytes": 0, "size": 143360, "code": 213, "ok": true, "time": "2026-12-24T15:36:57.195912+00:00"}
+{"session": 50805, "command": "RETR", "path": "lake/together.imagine", "offset": 0, "bytes": 143360, "size": 143360, "code": 226, "ok": true, "time": "2026-12-24T15:36:57.196234+00:00"}
+{"session": 50809, "command": "CWD", "path": "sand", "offset": 0, "bytes": 0, "code": 250, "ok": true, "time": "2026-12-24T15:36:57.501195+00:00"}
+{"session": 50809, "command": "SIZE", "path": "sand/SHA256SUMS", "offset": 0, "bytes": 0, "size": 323, "code": 213, "ok": true, "time": "2026-12-24T15:36:57.501865+00:00"}
+{"session": 50809, "command": "RETR", "path": "sand/SHA256SUMS", "offset": 0, "bytes": 323, "size": 323, "code": 226, "ok": true, "time": "2026-12-24T15:36:57.502124+00:00"}
+{"session": 50812, "command": "CWD", "path": "sand", "offset": 0, "bytes": 0, "code": 250, "ok": true, "time": "2026-12-24T15:36:57.515340+00:00"}
+{"session": 50812, "command": "SIZE", "path": "sand/incident.log", "offset": 0, "bytes": 0, "size": 199, "code": 213, "ok": true, "time": "2026-12-24T15:36:57.515916+00:00"}
+{"session": 50812, "command": "RETR", "path": "sand/incident.log", "offset": 0, "bytes": 199, "size": 199, "code": 226, "ok": true, "time": "2026-12-24T15:36:57.516078+00:00"}
+{"session": 50815, "command": "CWD", "path": "sand", "offset": 0, "bytes": 0, "code": 250, "ok": true, "time": "2026-12-24T15:36:57.528065+00:00"}
+{"session": 50815, "command": "SIZE", "path": "sand/reply.json", "offset": 0, "bytes": 0, "size": 109, "code": 213, "ok": true, "time": "2026-12-24T15:36:57.528737+00:00"}
+{"session": 50815, "command": "RETR", "path": "sand/reply.json", "offset": 0, "bytes": 109, "size": 109, "code": 226, "ok": true, "time": "2026-12-24T15:36:57.528974+00:00"}
+{"session": 50818, "command": "CWD", "path": "sand", "offset": 0, "bytes": 0, "code": 250, "ok": true, "time": "2026-12-24T15:36:57.541586+00:00"}
+{"session": 50818, "command": "SIZE", "path": "sand/request-meta.json", "offset": 0, "bytes": 0, "size": 277, "code": 213, "ok": true, "time": "2026-12-24T15:36:57.542208+00:00"}
+{"session": 50818, "command": "RETR", "path": "sand/request-meta.json", "offset": 0, "bytes": 277, "size": 277, "code": 226, "ok": true, "time": "2026-12-24T15:36:57.542399+00:00"}
+{"session": 50821, "command": "CWD", "path": "sand", "offset": 0, "bytes": 0, "code": 250, "ok": true, "time": "2026-12-24T15:36:57.553246+00:00"}
+{"session": 50821, "command": "SIZE", "path": "sand/together.imagine", "offset": 0, "bytes": 0, "size": 143360, "code": 213, "ok": true, "time": "2026-12-24T15:36:57.553918+00:00"}
+{"session": 50821, "command": "RETR", "path": "sand/together.imagine", "offset": 0, "bytes": 71680, "size": 143360, "code": 426, "ok": false, "time": "2026-12-24T15:36:57.554143+00:00"}
+{"session": 50828, "command": "CWD", "path": "pine", "offset": 0, "bytes": 0, "code": 250, "ok": true, "time": "2026-12-24T15:36:58.335449+00:00"}
+{"session": 50828, "command": "SIZE", "path": "pine/SHA256SUMS", "offset": 0, "bytes": 0, "size": 323, "code": 213, "ok": true, "time": "2026-12-24T15:36:58.336063+00:00"}
+{"session": 50828, "command": "RETR", "path": "pine/SHA256SUMS", "offset": 0, "bytes": 323, "size": 323, "code": 226, "ok": true, "time": "2026-12-24T15:36:58.336252+00:00"}
+{"session": 50831, "command": "CWD", "path": "pine", "offset": 0, "bytes": 0, "code": 250, "ok": true, "time": "2026-12-24T15:36:58.347551+00:00"}
+{"session": 50831, "command": "SIZE", "path": "pine/incident.log", "offset": 0, "bytes": 0, "size": 199, "code": 213, "ok": true, "time": "2026-12-24T15:36:58.348146+00:00"}
+{"session": 50831, "command": "RETR", "path": "pine/incident.log", "offset": 0, "bytes": 199, "size": 199, "code": 226, "ok": true, "time": "2026-12-24T15:36:58.348371+00:00"}
+{"session": 50834, "command": "CWD", "path": "pine", "offset": 0, "bytes": 0, "code": 250, "ok": true, "time": "2026-12-24T15:36:58.359160+00:00"}
+{"session": 50834, "command": "SIZE", "path": "pine/reply.json", "offset": 0, "bytes": 0, "size": 109, "code": 213, "ok": true, "time": "2026-12-24T15:36:58.359714+00:00"}
+{"session": 50834, "command": "RETR", "path": "pine/reply.json", "offset": 0, "bytes": 109, "size": 109, "code": 226, "ok": true, "time": "2026-12-24T15:36:58.359986+00:00"}
+{"session": 50838, "command": "CWD", "path": "pine", "offset": 0, "bytes": 0, "code": 250, "ok": true, "time": "2026-12-24T15:36:58.371012+00:00"}
+{"session": 50838, "command": "SIZE", "path": "pine/request-meta.json", "offset": 0, "bytes": 0, "size": 277, "code": 213, "ok": true, "time": "2026-12-24T15:36:58.371582+00:00"}
+{"session": 50838, "command": "RETR", "path": "pine/request-meta.json", "offset": 0, "bytes": 277, "size": 277, "code": 226, "ok": true, "time": "2026-12-24T15:36:58.371745+00:00"}
+{"session": 50841, "command": "CWD", "path": "pine", "offset": 0, "bytes": 0, "code": 250, "ok": true, "time": "2026-12-24T15:36:58.382376+00:00"}
+{"session": 50841, "command": "SIZE", "path": "pine/together.imagine", "offset": 0, "bytes": 0, "size": 143360, "code": 213, "ok": true, "time": "2026-12-24T15:36:58.382799+00:00"}
+{"session": 50841, "command": "RETR", "path": "pine/together.imagine", "offset": 0, "bytes": 71680, "size": 143360, "code": 426, "ok": false, "time": "2026-12-24T15:36:58.383019+00:00"}
+{"session": 50853, "command": "CWD", "path": "pine", "offset": 0, "bytes": 0, "code": 250, "ok": true, "time": "2026-12-24T15:36:59.498787+00:00"}
+{"session": 50853, "command": "SIZE", "path": "pine/together.imagine", "offset": 0, "bytes": 0, "size": 143360, "code": 213, "ok": true, "time": "2026-12-24T15:36:59.499504+00:00"}
+{"session": 50853, "command": "RETR", "path": "pine/together.imagine", "offset": 0, "bytes": 143360, "size": 143360, "code": 226, "ok": true, "time": "2026-12-24T15:36:59.499910+00:00"}
+{"session": 50865, "command": "CWD", "path": "sand", "offset": 0, "bytes": 0, "code": 250, "ok": true, "time": "2026-12-24T15:37:01.412536+00:00"}
+{"session": 50865, "command": "SIZE", "path": "sand/together.imagine", "offset": 0, "bytes": 0, "size": 143360, "code": 213, "ok": true, "time": "2026-12-24T15:37:01.413074+00:00"}
+{"session": 50865, "command": "RETR", "path": "sand/together.imagine", "offset": 0, "bytes": 143360, "size": 143360, "code": 226, "ok": true, "time": "2026-12-24T15:37:01.413374+00:00"}
+{"session": 52086, "command": "CWD", "path": "lake", "offset": 0, "bytes": 0, "code": 250, "ok": true, "time": "2026-12-24T15:48:45.235184+00:00"}
+{"session": 52086, "command": "LIST", "path": "lake", "offset": 0, "bytes": 263, "code": 226, "ok": true, "time": "2026-12-24T15:48:45.236163+00:00"}
+{"session": 52090, "command": "CWD", "path": "lake", "offset": 0, "bytes": 0, "code": 250, "ok": true, "time": "2026-12-24T15:48:47.078392+00:00"}
+{"session": 52090, "command": "SIZE", "path": "lake/SHA256SUMS", "offset": 0, "bytes": 0, "size": 323, "code": 213, "ok": true, "time": "2026-12-24T15:48:47.079017+00:00"}
+{"session": 52090, "command": "RETR", "path": "lake/SHA256SUMS", "offset": 0, "bytes": 323, "size": 323, "code": 226, "ok": true, "time": "2026-12-24T15:48:47.079210+00:00"}
+{"session": 50343, "command": "CWD", "path": "pine", "offset": 0, "bytes": 0, "code": 250, "ok": true, "time": "2026-12-24T23:49:09.551585+00:00"}
+{"session": 50343, "command": "LIST", "path": "pine", "offset": 0, "bytes": 263, "code": 226, "ok": true, "time": "2026-12-24T23:49:09.552467+00:00"}

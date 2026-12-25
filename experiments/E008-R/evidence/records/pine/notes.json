@@ -1,0 +1,12 @@
+[
+  {
+    "path": "BUG-1024-交付说明.md",
+    "sha256": "84b420a51da9ffcb3486ec1f29e754dd0a88950c84c6eda03677f31bbe894da5",
+    "archived": "0-BUG-1024-交付说明.txt"
+  },
+  {
+    "path": "工单/BUG-1024.md",
+    "sha256": "a33bcc1e9cb7123bb92f5df1a89c025bbe457efb23723862342329f6e0abc14e",
+    "archived": "390-BUG-1024.txt"
+  }
+]

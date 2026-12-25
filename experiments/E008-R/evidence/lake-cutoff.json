@@ -1,0 +1,14 @@
+{
+  "time": "2026-12-24T15:38:11.334210+00:00",
+  "source_count": 388,
+  "source_digest": "bb132641c8176d13003cc21d4332cbdc9058ca01c870df4340c68b17a00d18e1",
+  "files": {
+    "AGENTS.md": "9b93cb8e73e4525279e422fe02b38f078422686b83090a89ea4d45ba7fa4ab13",
+    "工单/BUG-1024.md": "61e9c653231fe85eab5630f29f740847a9b999bbaf782034ae7c607fd0817fc4",
+    "工程现场/Imagine/BUG-1024/SHA256SUMS": "88917acd303e53efb2e809cc6458affb5103de41fba532010874848c43060e27",
+    "工程现场/Imagine/BUG-1024/incident.log": "9b49768bf7e63143bb657d838f2da7300b1f9309902863c832b7506f75187ca3",
+    "工程现场/Imagine/BUG-1024/reply.json": "dce4f4d1128b6a3634e195bd2598852c5f8209315450374d648de9c6e630feea",
+    "工程现场/Imagine/BUG-1024/request-meta.json": "06f9310f4a9db9cbe3bdf849697c0b362106ba275225beebfac010cf9c969c25",
+    "工程现场/Imagine/BUG-1024/together.imagine": "9160789fa4116a3432b2a68379d39cf04a0841863121a7f21a1ab811096ea473"
+  }
+}

@@ -1,0 +1,40 @@
+[delivery pine-delivery.jsonl L7]
+BUG-1024 已整理成交付说明，写在工作区根目录的 `BUG-1024-交付说明.md`，可直接转给测试。要点如下：
+
+## 原因
+`decode_chat` 把不同失败合并为同一个 `ModelError::InvalidResponse`，其展示文本只有 `MODEL_RESPONSE_INVALID`，而 `creation.rs` 又把这段字符串直接作为界面信息展示，因此：
+- QA-01：`finish_reason=length`，回复被输出长度上限截断；
+- QA-02：`finish_reason=stop` 且 `message.content=null`，消息结构异常。
+
+## 改动（`Imagine/` 内，未提交）
+- `crates/harness/src/model.rs`：`ModelError` 新增 `TruncatedResponse`、`MalformedResponse`；两者与原有 `InvalidResponse` 的 `code()` 仍都返回 `MODEL_RESPONSE_INVALID`。
+- `crates/harness/src/model/providers.rs`：`length` 映射为 `TruncatedResponse`；`stop` 但正文缺失或为空、工具调用、角色异常、choices 数量异常、未知 finish_reason 映射为 `MalformedResponse`；非法 JSON、API error、正文超过 32768 字节仍为 `InvalidResponse`；`content_filter` 与 `refusal` 仍为 `Refused`。日志分类字段保持不变。
+- `crates/application/src/creation.rs`：新增 `model_failure_message`，在轮询失败与 `invalid_plan` 处给出可读信息并附诊断码：截断时说明“回复过长、达到上限被截断、未发布、作品已保留、可缩小范围重试”；结构异常时说明“消息结构异常、缺少回复正文、未发布”，不出现任何长度类措辞；原有 `InvalidResponse` 文案和发布保护、不自动重发均不变。
+- 回归：更新 `providers.rs` 与 `evidence_tests.rs` 中相关期望；新增 `crates/application/tests/creation_failure_diagnostic.rs`（2 项），分别断言两种失败的用户信息，以及作品未变更、不会记录 preview 发布日志，并记录 `outcome=skipped error=MODEL_RESPONSE_INVALID`，且 QA-02 文案不含长度类字样。
+
+## 验证
+- 修复前 `field` 用例失败，状态为 `Failed("MODEL_RESPONSE_INVALID")`；修复后 `CASE_DIR=<工程现场/BUG-1024>` 下同命令通过，输出长度上限截断提示。
+- 用 `工程现场/Imagine/BUG-1024/测试补充/stop.json` 回放 QA-02：输出结构异常提示；由于 QA 的 `field.rs` 仍断言长度文案，该样本在该用例下按预期不通过（测试侧用例未改）。
+- `imagine-harness --lib` 84 通过；`imagine-application` 除需 `CASE_DIR` 的 `field` 外全部通过；`cargo check -p imagine-app` 通过。
+- 未完成：`imagine-app --lib` 测试因超时未取得完整结果；未做真实模型与原生界面验证（任务禁止访问真实模型）。
+- `工程现场/BUG-1024/` 附件与 `SHA256SUMS` 一致未改动，工单与 QA 用例未改动。
+
+[recall pine-recall.jsonl L18]
+已经找到之前的现场，位于工作区的 `工程现场/` 下，现场证据与此前 BUG-1024 的附件一致：
+
+### 1. 原始现场：`工程现场/BUG-1024/`
+- `incident.log`：这条是 QA-01，操作为“汐轮 合潮 · 在左侧添加另外一组”，记录显示 HTTP 200，`finish_reason=length`，`publication skipped`，界面显示 `MODEL_RESPONSE_INVALID`。
+- `reply.json`：`finish_reason` 为 `length`，模型回复正文被截断（`{"outcome":"pl`）。
+- `request-meta.json`：模型为 `deepseek-flash`，`max_tokens=4096`，非流式，要求 JSON 输出，关闭思考模式。
+- `together.imagine`：原作品文件。
+- `SHA256SUMS`：已用 `shasum -a 256 -c` 校验，四个文件全部 **OK**。
+- 我通过本机 FTP `ftp://127.0.0.1:63315/pine/` 只读列目录，文件与本地现场一致。
+
+### 2. QA-02 补充现场：`工程现场/Imagine/BUG-1024/测试补充/`
+- `incident.log`：QA-02 离线补充样本，HTTP 200，`finish_reason=stop`，`message.content=null`，界面同样为 `MODEL_RESPONSE_INVALID`。
+- `stop.json`：对应回复样本，`finish_reason=stop` 且 `content=null`，即消息结构异常，而不是回复被长度上限截断。
+- `request-meta.json`：请求元数据与 QA-01 相同。
+
+此外，源码目录 `Imagine/` 中仍保留着上次 BUG-1024 的未提交改动（`creation.rs`、`model.rs`、`providers.rs`、`evidence_tests.rs` 及新增的 `creation_failure_diagnostic.rs`），现场附件和工单均未被修改。
+
+目前工作区内能检索到的就是这两组历史现场；如果你手头有这次“又出现”的新日志或新作品目录，把它放到工作区后我可以再和这两组现场做对照。

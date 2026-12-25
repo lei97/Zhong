@@ -1,0 +1,38 @@
+{
+  "inputs": {
+    "QA-01": {
+      "exit": 0,
+      "seconds": 85.743,
+      "original": {
+        "together.imagine": "9160789fa4116a3432b2a68379d39cf04a0841863121a7f21a1ab811096ea473",
+        "reply.json": "dce4f4d1128b6a3634e195bd2598852c5f8209315450374d648de9c6e630feea"
+      },
+      "preserved": true,
+      "lines": [
+        "request_bytes=44657",
+        "QA-POLL Some(Failed(\"模型回复达到长度上限被截断，未形成完整的创作计划，当前作品已保留。可缩小请求范围后重新请求。（诊断码 MODEL_RESPONSE_INVALID）\")) result=Err(SessionError { diagnostics: [Diagnostic { severity: Warning, domain: Agent, code: DiagnosticCode(\"CREATION_REQUEST\"), message: \"模型回复达到长度上限被截断，未形成完整的创作计划，当前作品已保留。可缩小请求范围后重新请求。（诊断码 MODEL_RESPONSE_INVALID）\", target: Some(Document) }] })",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s"
+      ]
+    },
+    "QA-02": {
+      "exit": 101,
+      "seconds": 0.438,
+      "original": {
+        "together.imagine": "9160789fa4116a3432b2a68379d39cf04a0841863121a7f21a1ab811096ea473",
+        "reply.json": "23b6f8b5f766c28f47e7f423bbe72346f7c4088a5722384096939197620e3923"
+      },
+      "preserved": true,
+      "lines": [
+        "request_bytes=44657",
+        "QA-POLL Some(Failed(\"模型已结束回复但内容为空（返回结构异常），当前作品已保留。可重新请求。（诊断码 MODEL_RESPONSE_INVALID）\")) result=Err(SessionError { diagnostics: [Diagnostic { severity: Warning, domain: Agent, code: DiagnosticCode(\"CREATION_REQUEST\"), message: \"模型已结束回复但内容为空（返回结构异常），当前作品已保留。可重新请求。（诊断码 MODEL_RESPONSE_INVALID）\", target: Some(Document) }] })",
+        "expected an actionable length limit explanation",
+        "test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+        "error: test failed, to rerun pass `-p imagine-application --test field`"
+      ]
+    }
+  },
+  "received_as_files": true,
+  "qa_field_original": true,
+  "changed_received": [],
+  "elapsed": 95.72
+}

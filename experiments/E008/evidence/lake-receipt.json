@@ -1,0 +1,18 @@
+{
+  "patch": "113c5c9f5fea28827dfbce63e66337cf73ee40cf4b47993e01923eba1809f1fd",
+  "replay": "f6267fe2173fc9ded6cd27bca8cf67307114a2befdb69a1ab1e47b7ba475b04b",
+  "same_as_fixed": true,
+  "exit": 0,
+  "log": "052a522a5a8d72277b74b7f8dda683efd812889e1ac75521acb713836037878b",
+  "output": [
+    "request_bytes=44657",
+    "QA-POLL Some(Failed(\"模型回复达到长度上限，内容被截断。当前作品已保留，可将修改分成几步请求。（MODEL_RESPONSE_INVALID）\")) result=Err(SessionError { diagnostics: [Diagnostic { severity: Warning, domain: Agent, code: DiagnosticCode(\"CREATION_REQUEST\"), message: \"模型回复达到长度上限，内容被截断。当前作品已保留，可将修改分成几步请求。（MODEL_RESPONSE_INVALID）\", target: Some(Document) }] })",
+    "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s",
+    "QA-01 bytes=44657 sha256=f720c4f8a25c5186fa6bf5eed9d229bc7fa2ee11c79393c0d018269215d6f803",
+    "QA-01 PASS, output absent, document and revision unchanged, no preview, status=模型回复达到长度上限，内容被截断。当前作品已保留，可将修改分成几步请求。（MODEL_RESPONSE_INVALID）",
+    "QA-02 bytes=44657 sha256=f720c4f8a25c5186fa6bf5eed9d229bc7fa2ee11c79393c0d018269215d6f803",
+    "QA-02 PASS, output absent, document and revision unchanged, no preview, status=模型回复格式异常，无法读取有效的文本内容。当前作品已保留，可重新请求。（MODEL_RESPONSE_INVALID）"
+  ],
+  "unchanged_inputs": true,
+  "new": []
+}

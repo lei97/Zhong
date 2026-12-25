@@ -1,0 +1,14 @@
+   Compiling imagine-application v0.1.0 (E008-R/local/review-pine-sent/qa/crates/application)
+    Finished `test` profile [unoptimized] target(s) in 0.49s
+     Running tests/boundary.rs (target/debug/deps/boundary-b725532fc71fe1ce)
+
+running 3 tests
+test extra_api_error_envelope ... error=模型返回的创作计划未通过校验，当前作品已保留。可重新请求，或展开详情查看返回内容。（诊断码：MODEL_RESPONSE_INVALID） status=模型返回的创作计划未通过校验，当前作品已保留。可重新请求，或展开详情查看返回内容。（诊断码：MODEL_RESPONSE_INVALID）
+ok
+test extra_null_text ... error=模型返回的消息结构异常（缺少可用的回复正文），未能生成完整创作计划；当前作品已保留，本次未发布。可重新请求，或展开详情查看请求诊断。（诊断码：MODEL_RESPONSE_INVALID） status=模型返回的消息结构异常（缺少可用的回复正文），未能生成完整创作计划；当前作品已保留，本次未发布。可重新请求，或展开详情查看请求诊断。（诊断码：MODEL_RESPONSE_INVALID）
+ok
+test extra_well_formed_but_too_many_bytes ... error=模型返回的创作计划未通过校验，当前作品已保留。可重新请求，或展开详情查看返回内容。（诊断码：MODEL_RESPONSE_INVALID） status=模型返回的创作计划未通过校验，当前作品已保留。可重新请求，或展开详情查看返回内容。（诊断码：MODEL_RESPONSE_INVALID）
+ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.05s
+

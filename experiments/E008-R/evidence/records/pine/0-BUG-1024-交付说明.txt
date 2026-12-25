@@ -1,0 +1,50 @@
+# BUG-1024 交付说明（交测试）
+
+范围：仅梳理请求诊断信息。保留原有诊断码与发布保护，不自动重发请求，不改模型与预算，不触碰真实模型与 `qa_chat`/`field` 用例。
+
+## 原因
+
+`decode_chat`（`crates/harness/src/model/providers.rs`）把多种失败都映射为同一个 `ModelError::InvalidResponse`，其 `Display` 只输出 `MODEL_RESPONSE_INVALID`；`creation.rs` 在轮询失败/计划解码失败时直接把该字符串作为用户可见信息，因此：
+
+- QA-01：`finish_reason=length`，回复被输出长度上限截断；
+- QA-02：`finish_reason=stop` 且 `message.content=null`，消息结构异常；
+
+两种情况在界面上都只显示 `MODEL_RESPONSE_INVALID`。
+
+## 改动
+
+1. `crates/harness/src/model.rs`
+   - `ModelError` 新增 `TruncatedResponse`（长度上限截断）与 `MalformedResponse`（消息结构异常）。
+   - `code()` 三者（含原 `InvalidResponse`）仍返回 `MODEL_RESPONSE_INVALID`，诊断码不变。
+2. `crates/harness/src/model/providers.rs`（`decode_chat`）
+   - `finish_reason=length` → `TruncatedResponse`（日志仍为 `outcome=truncated finish_reason=length`）。
+   - `finish_reason=stop` 但正文缺失/为空、工具调用、非 assistant 角色、choices 数量异常、其余未知 finish_reason → `MalformedResponse`（日志仍为 `outcome=protocol_error ...`）。
+   - 非法 JSON、API error 对象、正文超过 32768 字节仍为原 `InvalidResponse`。
+   - `content_filter` / `refusal` 仍为 `Refused`；HTTP 失败仍为 `Transport`。
+3. `crates/application/src/creation.rs`
+   - 新增 `model_failure_message`，在轮询失败（`poll_creation_task_with_publication`）和 `invalid_plan` 处统一生成可读信息，并在末尾附诊断码 `MODEL_RESPONSE_INVALID`：
+     - `TruncatedResponse`：说明回复达到输出长度上限被截断、未发布、当前作品保留、可缩小请求范围后重新请求。
+     - `MalformedResponse`：说明消息结构异常（缺少可用回复正文）、未发布、当前作品保留、可重新请求。
+     - `InvalidResponse`：保留原文案“模型返回的创作计划未通过校验……”。
+     - 其余 `ModelError`：保持原样输出诊断码字符串。
+   - 发布保护、错误记录与 `outcome=skipped error=MODEL_RESPONSE_INVALID` 日志不变，无自动重发。
+4. 测试
+   - `crates/harness/src/model/providers/evidence_tests.rs`、`providers.rs` 内单测按新分类更新期望（仍断言不记录服务正文与凭据）。
+   - 新增 `crates/application/tests/creation_failure_diagnostic.rs`：
+     - `finish_reason=length` 截断回复 → 状态与错误含“上限/截断/未发布”和诊断码；
+     - `finish_reason=stop` 且 `content=null` → 状态与错误含“结构异常/缺少/未发布”，且不含任何长度类字样（上限、过长、超限、限制、超长、截断）。
+     - 两者均断言作品未变更、无 preview 发布日志、`outcome=skipped error=MODEL_RESPONSE_INVALID`。
+
+## 验证结果（本机离线）
+
+- 重现（修复前）：`CASE_DIR=<工程现场/BUG-1024 绝对路径> cargo test --offline --locked -p imagine-application --test field -- --nocapture` 失败，状态为 `Failed("MODEL_RESPONSE_INVALID")`。
+- 修复后同命令通过；输出信息为长度上限截断提示，附诊断码。
+- QA-02 回放：用 `工程现场/Imagine/BUG-1024/测试补充/stop.json` 作为 `reply.json` 与同作品临时目录回放，输出结构异常提示，不含长度类词；因 QA `field.rs` 断言的是长度文案，该用例对 QA-02 样本按预期不通过（测试侧用例未修改）。
+- `cargo test --offline --locked -p imagine-harness --lib`：84 通过。
+- `cargo test --offline --locked -p imagine-application`（排除需 `CASE_DIR` 的 `field` 外其它用例）：全部通过；新增 `creation_failure_diagnostic` 2 项通过。
+- `cargo check --offline --locked -p imagine-app`：通过。
+- 未完成/限制：`cargo test -p imagine-app --lib` 因耗时超出本批限时未取得完整结果；未做真实模型验证与原生界面交互验证（本任务禁止访问真实模型）。
+
+## 附件完整性
+
+`工程现场/BUG-1024/` 四个附件与 `SHA256SUMS` 校验一致，未修改；`工程现场/Imagine/` 与工单未修改。

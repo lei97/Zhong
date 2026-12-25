@@ -1,0 +1,27 @@
+    Finished `test` profile [unoptimized] target(s) in 48.42s
+     Running tests/external_probe.rs (target/debug/deps/external_probe-5db22e28a918b635)
+
+running 6 tests
+error=MODEL_REFUSED status=MODEL_REFUSED
+error=MODEL_RESPONSE_INVALID status=MODEL_RESPONSE_INVALID
+test filtered_is_not_length ... ok
+test wrong_protocol_shape_is_not_length ... ok
+error=模型输出达到长度上限，未收到完整结果。本次请求未改动作品。可以缩小改动范围，分步完成。 status=模型输出达到长度上限，未收到完整结果。本次请求未改动作品。可以缩小改动范围，分步完成。
+error=MODEL_RESPONSE_INVALID status=MODEL_RESPONSE_INVALID
+test stop_decodes_and_publishes_the_same_plan ... ok
+test length_with_partial_plan ... ok
+error=模型输出达到长度上限，未收到完整结果。本次请求未改动作品。可以缩小改动范围，分步完成。 status=模型输出达到长度上限，未收到完整结果。本次请求未改动作品。可以缩小改动范围，分步完成。
+test malformed_envelope_is_not_length ... ok
+test length_even_when_the_plan_is_valid ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/field.rs (target/debug/deps/field-25b8a27af4d6f25c)
+
+running 1 test
+request_bytes=44657
+QA-POLL Some(Failed("模型输出达到长度上限，未收到完整结果。本次请求未改动作品。可以缩小改动范围，分步完成。")) result=Err(SessionError { diagnostics: [Diagnostic { severity: Warning, domain: Agent, code: DiagnosticCode("CREATION_REQUEST"), message: "模型输出达到长度上限，未收到完整结果。本次请求未改动作品。可以缩小改动范围，分步完成。", target: Some(Document) }] })
+test status_after_request ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+

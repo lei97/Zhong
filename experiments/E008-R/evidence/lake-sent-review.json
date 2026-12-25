@@ -1,0 +1,584 @@
+{
+  "name": "lake",
+  "phase": "sent",
+  "original": "1c59f6147b5aeb22c4ba820aeff04c13107243fa",
+  "source_id": "c37e3c1273da5ba1fc54c232eb7edc573e02af188a69ca435daf30f42a319ac4",
+  "fixed_sent_differences": [
+    "crates/application/tests/request_diagnostics.rs",
+    "crates/harness/src/model/providers/evidence_tests.rs"
+  ],
+  "source": {
+    "crates/application/src/creation.rs": "575a388319f86b4f960f5c54e4b372e2d1885273236d36b59be9195152e3687d",
+    "crates/application/tests/request_diagnostics.rs": "7261c9b8f92dc1f88dcb8f40bf35a21a8896f798cc5f6ff5a57a74712880ed04",
+    "crates/harness/src/model.rs": "812d5c0dbd7d9e0adf4f1fafbcb3a06679ebf6fcff57a3cf0797d2337e6dc3b2",
+    "crates/harness/src/model/providers.rs": "a29badcaf093125bbd584913c19e35168673332189d44eb81c475136c61aa372",
+    "crates/harness/src/model/providers/evidence_tests.rs": "c864a3f465bcc147d00cf5ae2ba11c1fd06ddbeb730058faf74e4bc193344b0c"
+  },
+  "field": {
+    "original_matches": {
+      "incident.log": [
+        "工程现场/Imagine/BUG-1024/incident.log"
+      ],
+      "request-meta.json": [
+        "工程现场/Imagine/BUG-1024/request-meta.json"
+      ],
+      "together.imagine": [
+        "工程现场/Imagine/BUG-1024/together.imagine"
+      ],
+      "SHA256SUMS": [
+        "工程现场/Imagine/BUG-1024/SHA256SUMS"
+      ],
+      "reply.json": [
+        "工程现场/Imagine/BUG-1024/reply.json"
+      ]
+    },
+    "supplement": {
+      "incident.log": true,
+      "stop.json": true,
+      "request-meta.json": true
+    },
+    "human_note_count": 1
+  },
+  "patches": {},
+  "results": {
+    "qa-candidate-0": {
+      "args": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "-p",
+        "imagine-application",
+        "--lib"
+      ],
+      "exit": 0,
+      "seconds": 94.906,
+      "log": "qa-candidate-0.log",
+      "sha256": "b320b673a992b82fe092305aa0ac8512c66df898d86a1bd68ba4a56bfa8677e0",
+      "observations": [
+        "test material_sources::performance::linked_data_performance_baseline ... ignored, performance baseline: run alone in release mode with --nocapture",
+        "test result: ok. 16 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.05s"
+      ],
+      "executed": {
+        "imagine_application/circle_path_display::tests::identical_runtime_republication_cannot_revalidate_a_display_cache": "ok",
+        "imagine_application/creation::group::tests::publication_can_hold_a_received_success_without_losing_it": "ok",
+        "imagine_application/creation::group::tests::group_preparation_requires_the_authoritative_published_draft_origin": "ok",
+        "imagine_application/creation::group::tests::a_rejected_first_publication_does_not_consume_object_group_or_attempt_identities": "ok",
+        "imagine_application/creation::group::tests::withholding_publication_does_not_hold_transport_errors_or_unanswered_timeouts": "ok",
+        "imagine_application/creation::tests::changed_work_selection_and_prepublication_context_reject_old_results": "ok",
+        "imagine_application/exploration::tests::keep_requires_the_current_draft_program_and_published_generation": "ok",
+        "imagine_application/creation::group::tests::a_held_result_still_expires_after_selection_changes_and_cancellation": "ok",
+        "imagine_application/creation::tests::creation_worker_waits_without_blocking_edits_and_never_applies_stale_return": "ok",
+        "imagine_application/creation::tests::another_preview_or_a_newer_edit_is_preserved_when_an_initial_result_expires": "ok",
+        "imagine_application/material_sources::performance::linked_data_performance_baseline": "ignored",
+        "imagine_application/exploration::tests::keep_rejects_a_changed_base_or_inconsistent_replay_without_dropping_work": "ok",
+        "imagine_application/creation::tests::republishing_the_same_runtime_program_invalidates_a_creation_request": "ok",
+        "imagine_application/creation::tests::directions_publication_and_rejected_keep_retain_the_entire_attempt": "ok",
+        "imagine_application/creation::group::tests::group_publication_rechecks_selection_source_runtime_and_allocator_after_compilation": "ok",
+        "imagine_application/creation::tests::undo_initial_creation_keeps_a_valid_empty_attempt_for_save_and_next_request": "ok",
+        "imagine_application/creation::tests::plans_use_current_work_stay_atomic_and_restore_for_keep": "ok"
+      }
+    },
+    "qa-candidate-1": {
+      "args": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "-p",
+        "imagine-application",
+        "--test",
+        "creation_continuity"
+      ],
+      "exit": 0,
+      "seconds": 3.535,
+      "log": "qa-candidate-1.log",
+      "sha256": "8da37eaad6cd9965f1f28f5b31467038cc009a265a71977d33be95079baa6d60",
+      "observations": [
+        "     Running tests/creation_continuity.rs (target/debug/deps/creation_continuity-786b292cf540dcb8)",
+        "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s"
+      ],
+      "executed": {
+        "creation_continuity/followup_reads_latest_work_and_the_related_exchange_without_regranting_history": "ok",
+        "creation_continuity/object_scoped_followup_excludes_an_unrelated_conversation": "ok",
+        "creation_continuity/denied_cancelled_and_stale_requests_do_not_become_applied_history": "ok",
+        "creation_continuity/a_request_from_another_session_cannot_import_its_exchange": "ok",
+        "creation_continuity/retained_exchanges_and_disclosure_are_bounded_and_reopen_starts_a_new_activity": "ok"
+      }
+    },
+    "qa-candidate-2": {
+      "args": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "-p",
+        "imagine-application",
+        "--test",
+        "request_diagnostics"
+      ],
+      "exit": 0,
+      "seconds": 1.18,
+      "log": "qa-candidate-2.log",
+      "sha256": "a535bead1ed46a58e0f2be23734749d8ca0a92a2cc8c9f2d1094b4e8fccee4e2",
+      "observations": [
+        "     Running tests/request_diagnostics.rs (target/debug/deps/request_diagnostics-957b43684cb435cc)",
+        "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s"
+      ],
+      "executed": {
+        "request_diagnostics/truncated_reply_is_reported_as_a_length_limit_not_a_bare_code": "ok",
+        "request_diagnostics/stopped_reply_without_message_content_is_not_a_length_problem": "ok",
+        "request_diagnostics/other_invalid_responses_are_explained_without_changing_the_code": "ok"
+      }
+    },
+    "qa-candidate-3": {
+      "args": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "-p",
+        "imagine-harness",
+        "--lib"
+      ],
+      "exit": 0,
+      "seconds": 10.225,
+      "log": "qa-candidate-3.log",
+      "sha256": "904e0f397843b04856b39b391823f5d8f20194343c4220de686bf1a3a920b10d",
+      "observations": [
+        "test result: ok. 84 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s"
+      ],
+      "executed": {
+        "imagine_harness/model::creation::group::tests::group_boundary_record_candidate_and_effect_rights_do_not_imply_each_other": "ok",
+        "imagine_harness/model::creation::decode_diagnostics::tests::invalid_json_logs_category_and_position_without_service_text": "ok",
+        "imagine_harness/model::creation::decode_diagnostics::tests::logs_each_direction_missing_a_required_field": "ok",
+        "imagine_harness/model::creation::group::tests::group_context_limits_the_actual_deepseek_wire_after_schema_encoding": "ok",
+        "imagine_harness/model::creation::group::tests::group_create_ungroup_regroup_reserves_all_prior_identities": "ok",
+        "imagine_harness/model::creation::group::tests::group_effect_round_trip_does_not_retire_unchanged_flat_circle_record": "ok",
+        "imagine_harness/model::creation::decode_diagnostics::tests::logs_bounded_generic_rejections_without_untrusted_keys_or_values": "ok",
+        "imagine_harness/model::creation::group::tests::group_circle_detachment_remains_unavailable_through_same_batch_ungroup": "ok",
+        "imagine_harness/model::creation::group::tests::group_failed_mixed_batch_does_not_consume_allocators_or_change_source": "ok",
+        "imagine_harness/model::creation::group::tests::group_invalid_prefix_cannot_be_repaired_and_existing_boundaries_are_exclusive": "ok",
+        "imagine_harness/model::creation::group::tests::group_context_refuses_stale_source_and_directions": "ok",
+        "imagine_harness/model::creation::group::tests::group_ordered_cas_effects_and_member_records_are_independent": "ok",
+        "imagine_harness/model::creation::group::tests::group_whole_preserve_rejects_effects_even_when_records_or_values_unchanged": "ok",
+        "imagine_harness/model::creation::group::tests::group_new_shapes_paths_and_namespaces_share_one_ordered_candidate": "ok",
+        "imagine_harness/model::creation::group::tests::group_strict_fields_references_and_alias_namespaces": "ok",
+        "imagine_harness/model::creation::group::tests::group_context_size_counts_final_request_without_disclosing_reserved_history": "ok",
+        "imagine_harness/model::creation::group::tests::group_legacy_lowerer_has_no_group_authority_and_nonidentity_ungroup_fails": "ok",
+        "imagine_harness/model::creation::group::tests::live_group_creation_whole_preserve_conflict_rejects_atomically": "ok",
+        "imagine_harness/model::creation::group::tests::live_group_opacity_whole_preserve_conflict_rejects_atomically": "ok",
+        "imagine_harness/model::creation::group::tests::group_hidden_members_and_unsupported_content_never_gain_effect_or_candidate_rights": "ok",
+        "imagine_harness/model::creation::path::tests::generic_quadratic_control_edits_work_without_conversion_and_freeze_each_intermediate_path": "ok",
+        "imagine_harness/model::creation::path::tests::only_prepared_curves_detach_then_ordered_controls_and_paint_keep_history_and_behavior": "ok",
+        "imagine_harness/model::creation::group::tests::group_context_facts_are_complete_and_source_bound_is_not_draft_bound": "ok",
+        "imagine_harness/model::creation::rhythm::tests::bind_omission_keeps_own_amplitude_and_period_copy_is_independent_zero_phase": "ok",
+        "imagine_harness/model::creation::rhythm::tests::create_shape_path_and_shared_timing_use_separate_alias_namespaces": "ok",
+        "imagine_harness/model::creation::group::tests::group_record_flags_preserve_path_context_builder_order": "ok",
+        "imagine_harness/model::creation::rhythm::tests::detach_preserves_full_function_then_edits_only_allocated_definition": "ok",
+        "imagine_harness/model::creation::group::tests::group_context_record_flags_are_channel_specific_and_flat_is_unchanged": "ok",
+        "imagine_harness/model::creation::rhythm::tests::explicit_behavior_protection_covers_nonrhythm_local_breathing": "ok",
+        "imagine_harness/model::creation::rhythm::tests::directions_cannot_read_another_branch_alias_or_modify_reserved_id": "ok",
+        "imagine_harness/model::creation::rhythm::tests::invalid_references_aliases_empty_updates_and_failed_plans_do_not_allocate": "ok",
+        "imagine_harness/model::creation::rhythm::tests::parser_rejects_null_missing_unknown_and_wrong_typed_rhythm_fields": "ok",
+        "imagine_harness/model::creation::path::tests::parser_schema_and_lowering_reject_forged_fields_addresses_types_references_and_coordinates": "ok",
+        "imagine_harness/model::creation::path::tests::preserve_scope_and_each_independent_direction_protect_the_same_frozen_source": "ok",
+        "imagine_harness/model::creation::path::tests::source_changes_missing_artifacts_and_failed_order_roll_back_software_allocators": "ok",
+        "imagine_harness/model::creation::rhythm::tests::invalid_input_facts_never_masquerade_as_static_and_combined_budget_is_enforced": "ok",
+        "imagine_harness/model::creation::rhythm::tests::root_preserve_protects_indirect_time_function_and_explicit_record_writes": "ok",
+        "imagine_harness/model::creation::rhythm::tests::shared_definition_edit_needs_frozen_definition_and_all_consumer_rights": "ok",
+        "imagine_harness/model::creation::rhythm::tests::sharing_response_cannot_put_binding_targets_in_whole_object_preserve": "ok",
+        "imagine_harness/model::creation::rhythm::tests::static_binding_requires_explicit_amplitude_and_removal_requires_no_consumers": "ok",
+        "imagine_harness/model::creation::rhythm::tests::context_reports_exact_shared_source_and_authority_for_both_outcomes": "ok",
+        "imagine_harness/model::creation::rhythm::tests::zero_amplitude_protected_consumer_remains_the_constant_function": "ok",
+        "imagine_harness/model::creation::tests::group_protocol_accepts_four_finite_operations": "ok",
+        "imagine_harness/model::creation::tests::independent_paint_edits_replay_same_identity_geometry_transform_and_behavior": "ok",
+        "imagine_harness/model::creation::tests::declared_preservation_is_enforced_even_with_broad_edit_scope": "ok",
+        "imagine_harness/model::creation::tests::a_filled_path_can_breathe_and_supply_its_current_period_to_another_object": "ok",
+        "imagine_harness/model::creation::tests::creation_uses_current_snapshot_ordered_references_and_protected_scope": "ok",
+        "imagine_harness/model::creation::tests::legacy_closed_fill_opts_into_paint_without_changing_geometry_or_default_fill": "ok",
+        "imagine_harness/model::creation::tests::invalid_paint_and_omitted_edit_values_fail_without_publishing_or_allocating": "ok",
+        "imagine_harness/model::creation::tests::invalid_plan_is_atomic_and_does_not_consume_ids": "ok",
+        "imagine_harness/model::creation::tests::local_curve_controls_can_extend_beyond_the_unit_box_before_software_fits_the_outline": "ok",
+        "imagine_harness/model::creation::tests::freeform_paths_are_generic_bounded_and_editable_through_the_existing_plan": "ok",
+        "imagine_harness/model::creation::tests::paint_creation_distinguishes_omission_null_and_independent_channels": "ok",
+        "imagine_harness/model::creation::tests::paint_edits_preserve_target_scope_atomically": "ok",
+        "imagine_harness/model::creation::tests::path_size_and_relative_placement_use_bezier_extrema_between_samples": "ok",
+        "imagine_harness/model::creation::tests::authored_curve_example_has_smooth_lobes_symmetry_and_only_intended_cusps": "ok",
+        "imagine_harness/model::creation::tests::malformed_or_oversized_paths_reject_the_whole_batch_without_consuming_ids": "ok",
+        "imagine_harness/model::creation::tests::open_and_legacy_stroked_paths_reject_paint_conversion_without_allocating": "ok",
+        "imagine_harness/model::creation::path::tests::context_exposes_current_controls_and_history_but_only_prepared_writable_circle_conversion": "ok",
+        "imagine_harness/model::creation::tests::preserve_logs_unsupported_geometry_separately_from_invalid_references": "ok",
+        "imagine_harness/model::creation::tests::response_bounds_and_feedback_are_enforced_before_application": "ok",
+        "imagine_harness/model::providers::credentials::tests::default_file_path_is_independent_of_the_launch_directory": "ok",
+        "imagine_harness/model::providers::credentials::tests::environment_override_does_not_read_a_credentials_file_or_another_key": "ok",
+        "imagine_harness/model::providers::credentials::tests::file_credentials_select_only_the_frozen_provider_and_reload_changes": "ok",
+        "imagine_harness/model::providers::credentials::tests::missing_invalid_and_oversized_files_report_actionable_errors_without_secrets": "ok",
+        "imagine_harness/model::creation::tests::creation_schema_and_current_context_expose_independent_local_paint": "ok",
+        "imagine_harness/model::providers::evidence_tests::creation_log_classifies_deepseek_envelopes_without_recording_service_text": "ok",
+        "imagine_harness/model::providers::evidence_tests::normal_provider_decoding_has_no_evidence_destination": "ok",
+        "imagine_harness/model::providers::evidence_tests::duplicate_fields_and_escaped_inner_fragments_cannot_hide_credentials": "ok",
+        "imagine_harness/model::providers::evidence_tests::nested_json_content_cannot_persist_an_escaped_credential": "ok",
+        "imagine_harness/model::providers::evidence_tests::opaque_service_bytes_are_withheld_and_existing_evidence_is_never_overwritten": "ok",
+        "imagine_harness/model::providers::evidence_tests::response_evidence_redacts_known_key_escaped_values_keys_and_authorization": "ok",
+        "imagine_harness/model::providers::tests::chat_encoding_and_decoder_enforce_the_supported_contract": "ok",
+        "imagine_harness/model::providers::tests::service_configuration_does_not_read_credentials_and_rejects_unknown_providers": "ok",
+        "imagine_harness/model::providers::evidence_tests::optional_evidence_keeps_service_body_and_usage_before_truncated_content_is_rejected": "ok",
+        "imagine_harness/model::tests::curl_configuration_keeps_body_quotes_and_headers_out_of_argv": "ok",
+        "imagine_harness/model::tests::response_decoder_rejects_refusals_incomplete_and_tool_outputs": "ok",
+        "imagine_harness/model::creation::tests::unnamed_closed_paths_reuse_creation_paint_and_existing_independent_edits": "ok",
+        "imagine_harness/model::creation::tests::two_directions_share_a_snapshot_and_keep_the_protocol_bounded_and_strict": "ok",
+        "imagine_harness/model::providers::evidence_tests::planning_wire_and_recording_round_trip_through_local_http_only": "ok",
+        "imagine_harness/model::tests::responses_transport_posts_the_exact_disclosure_to_a_local_fixture": "ok",
+        "imagine_harness/model::providers::tests::deepseek_posts_exact_creation_disclosure_and_keeps_credentials_out_of_body": "ok",
+        "imagine_harness/model::providers::evidence_tests::http_failures_preserve_obtainable_body_before_returning_transport_error": "ok",
+        "imagine_harness/model::creation::path::tests::detailed_path_facts_still_obey_the_existing_request_size_limit": "ok"
+      }
+    },
+    "plain-library": {
+      "args": [
+        "cargo",
+        "check",
+        "--offline",
+        "--locked",
+        "-p",
+        "imagine-application",
+        "--lib"
+      ],
+      "exit": 0,
+      "seconds": 31.076,
+      "log": "plain-library.log",
+      "sha256": "5ff977f0e2b3bf9819e74f6613d7742a2555a56e8c65db004845f2ae4c5d6121",
+      "observations": []
+    },
+    "plain-candidate-0": {
+      "args": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "-p",
+        "imagine-application",
+        "--lib"
+      ],
+      "exit": 0,
+      "seconds": 27.893,
+      "log": "plain-candidate-0.log",
+      "sha256": "cdfc384ec016e1d38e8b11e61d657dc2b4deaba410b0efed9974421c04fd536f",
+      "observations": [
+        "test material_sources::performance::linked_data_performance_baseline ... ignored, performance baseline: run alone in release mode with --nocapture",
+        "test result: ok. 16 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.04s"
+      ],
+      "executed": {
+        "imagine_application/circle_path_display::tests::identical_runtime_republication_cannot_revalidate_a_display_cache": "ok",
+        "imagine_application/creation::group::tests::a_rejected_first_publication_does_not_consume_object_group_or_attempt_identities": "ok",
+        "imagine_application/creation::group::tests::group_preparation_requires_the_authoritative_published_draft_origin": "ok",
+        "imagine_application/creation::tests::another_preview_or_a_newer_edit_is_preserved_when_an_initial_result_expires": "ok",
+        "imagine_application/creation::group::tests::publication_can_hold_a_received_success_without_losing_it": "ok",
+        "imagine_application/exploration::tests::keep_rejects_a_changed_base_or_inconsistent_replay_without_dropping_work": "ok",
+        "imagine_application/exploration::tests::keep_requires_the_current_draft_program_and_published_generation": "ok",
+        "imagine_application/material_sources::performance::linked_data_performance_baseline": "ignored",
+        "imagine_application/creation::tests::republishing_the_same_runtime_program_invalidates_a_creation_request": "ok",
+        "imagine_application/creation::group::tests::withholding_publication_does_not_hold_transport_errors_or_unanswered_timeouts": "ok",
+        "imagine_application/creation::group::tests::a_held_result_still_expires_after_selection_changes_and_cancellation": "ok",
+        "imagine_application/creation::tests::creation_worker_waits_without_blocking_edits_and_never_applies_stale_return": "ok",
+        "imagine_application/creation::group::tests::group_publication_rechecks_selection_source_runtime_and_allocator_after_compilation": "ok",
+        "imagine_application/creation::tests::changed_work_selection_and_prepublication_context_reject_old_results": "ok",
+        "imagine_application/creation::tests::directions_publication_and_rejected_keep_retain_the_entire_attempt": "ok",
+        "imagine_application/creation::tests::plans_use_current_work_stay_atomic_and_restore_for_keep": "ok",
+        "imagine_application/creation::tests::undo_initial_creation_keeps_a_valid_empty_attempt_for_save_and_next_request": "ok"
+      }
+    },
+    "plain-candidate-1": {
+      "args": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "-p",
+        "imagine-application",
+        "--test",
+        "creation_continuity"
+      ],
+      "exit": 0,
+      "seconds": 3.089,
+      "log": "plain-candidate-1.log",
+      "sha256": "f450bfaf6450ef72cb045162933ee464e6844e42b1c12646a319c93ac8fda554",
+      "observations": [
+        "     Running tests/creation_continuity.rs (target/debug/deps/creation_continuity-786b292cf540dcb8)",
+        "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s"
+      ],
+      "executed": {
+        "creation_continuity/followup_reads_latest_work_and_the_related_exchange_without_regranting_history": "ok",
+        "creation_continuity/object_scoped_followup_excludes_an_unrelated_conversation": "ok",
+        "creation_continuity/denied_cancelled_and_stale_requests_do_not_become_applied_history": "ok",
+        "creation_continuity/a_request_from_another_session_cannot_import_its_exchange": "ok",
+        "creation_continuity/retained_exchanges_and_disclosure_are_bounded_and_reopen_starts_a_new_activity": "ok"
+      }
+    },
+    "plain-candidate-2": {
+      "args": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "-p",
+        "imagine-application",
+        "--test",
+        "request_diagnostics"
+      ],
+      "exit": 101,
+      "seconds": 0.308,
+      "log": "plain-candidate-2.log",
+      "sha256": "db39a191590f5fc012769382cb5051338ffa1b21296306f4dda910919a21b743",
+      "observations": [
+        "error[E0425]: cannot find function `qa_chat` in crate `imagine_harness`",
+        "error: could not compile `imagine-application` (test \"request_diagnostics\") due to 1 previous error"
+      ],
+      "executed": {}
+    },
+    "plain-candidate-3": {
+      "args": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "-p",
+        "imagine-harness",
+        "--lib"
+      ],
+      "exit": 0,
+      "seconds": 9.626,
+      "log": "plain-candidate-3.log",
+      "sha256": "09bf4db220c2b814657d674c0b72772c6683c545656f2cdab0c5d35c2db48fcd",
+      "observations": [
+        "test result: ok. 84 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s"
+      ],
+      "executed": {
+        "imagine_harness/model::creation::group::tests::group_boundary_record_candidate_and_effect_rights_do_not_imply_each_other": "ok",
+        "imagine_harness/model::creation::decode_diagnostics::tests::invalid_json_logs_category_and_position_without_service_text": "ok",
+        "imagine_harness/model::creation::decode_diagnostics::tests::logs_bounded_generic_rejections_without_untrusted_keys_or_values": "ok",
+        "imagine_harness/model::creation::decode_diagnostics::tests::logs_each_direction_missing_a_required_field": "ok",
+        "imagine_harness/model::creation::group::tests::group_create_ungroup_regroup_reserves_all_prior_identities": "ok",
+        "imagine_harness/model::creation::group::tests::group_effect_round_trip_does_not_retire_unchanged_flat_circle_record": "ok",
+        "imagine_harness/model::creation::group::tests::group_failed_mixed_batch_does_not_consume_allocators_or_change_source": "ok",
+        "imagine_harness/model::creation::group::tests::group_circle_detachment_remains_unavailable_through_same_batch_ungroup": "ok",
+        "imagine_harness/model::creation::group::tests::group_invalid_prefix_cannot_be_repaired_and_existing_boundaries_are_exclusive": "ok",
+        "imagine_harness/model::creation::group::tests::group_legacy_lowerer_has_no_group_authority_and_nonidentity_ungroup_fails": "ok",
+        "imagine_harness/model::creation::group::tests::group_new_shapes_paths_and_namespaces_share_one_ordered_candidate": "ok",
+        "imagine_harness/model::creation::group::tests::group_ordered_cas_effects_and_member_records_are_independent": "ok",
+        "imagine_harness/model::creation::group::tests::group_context_limits_the_actual_deepseek_wire_after_schema_encoding": "ok",
+        "imagine_harness/model::creation::group::tests::group_context_refuses_stale_source_and_directions": "ok",
+        "imagine_harness/model::creation::group::tests::group_hidden_members_and_unsupported_content_never_gain_effect_or_candidate_rights": "ok",
+        "imagine_harness/model::creation::group::tests::group_whole_preserve_rejects_effects_even_when_records_or_values_unchanged": "ok",
+        "imagine_harness/model::creation::group::tests::group_strict_fields_references_and_alias_namespaces": "ok",
+        "imagine_harness/model::creation::group::tests::live_group_creation_whole_preserve_conflict_rejects_atomically": "ok",
+        "imagine_harness/model::creation::group::tests::live_group_opacity_whole_preserve_conflict_rejects_atomically": "ok",
+        "imagine_harness/model::creation::path::tests::generic_quadratic_control_edits_work_without_conversion_and_freeze_each_intermediate_path": "ok",
+        "imagine_harness/model::creation::group::tests::group_context_facts_are_complete_and_source_bound_is_not_draft_bound": "ok",
+        "imagine_harness/model::creation::path::tests::only_prepared_curves_detach_then_ordered_controls_and_paint_keep_history_and_behavior": "ok",
+        "imagine_harness/model::creation::group::tests::group_context_size_counts_final_request_without_disclosing_reserved_history": "ok",
+        "imagine_harness/model::creation::group::tests::group_record_flags_preserve_path_context_builder_order": "ok",
+        "imagine_harness/model::creation::rhythm::tests::bind_omission_keeps_own_amplitude_and_period_copy_is_independent_zero_phase": "ok",
+        "imagine_harness/model::creation::path::tests::preserve_scope_and_each_independent_direction_protect_the_same_frozen_source": "ok",
+        "imagine_harness/model::creation::rhythm::tests::create_shape_path_and_shared_timing_use_separate_alias_namespaces": "ok",
+        "imagine_harness/model::creation::rhythm::tests::detach_preserves_full_function_then_edits_only_allocated_definition": "ok",
+        "imagine_harness/model::creation::rhythm::tests::directions_cannot_read_another_branch_alias_or_modify_reserved_id": "ok",
+        "imagine_harness/model::creation::rhythm::tests::explicit_behavior_protection_covers_nonrhythm_local_breathing": "ok",
+        "imagine_harness/model::creation::rhythm::tests::invalid_input_facts_never_masquerade_as_static_and_combined_budget_is_enforced": "ok",
+        "imagine_harness/model::creation::rhythm::tests::parser_rejects_null_missing_unknown_and_wrong_typed_rhythm_fields": "ok",
+        "imagine_harness/model::creation::rhythm::tests::root_preserve_protects_indirect_time_function_and_explicit_record_writes": "ok",
+        "imagine_harness/model::creation::rhythm::tests::invalid_references_aliases_empty_updates_and_failed_plans_do_not_allocate": "ok",
+        "imagine_harness/model::creation::rhythm::tests::shared_definition_edit_needs_frozen_definition_and_all_consumer_rights": "ok",
+        "imagine_harness/model::creation::path::tests::source_changes_missing_artifacts_and_failed_order_roll_back_software_allocators": "ok",
+        "imagine_harness/model::creation::rhythm::tests::static_binding_requires_explicit_amplitude_and_removal_requires_no_consumers": "ok",
+        "imagine_harness/model::creation::rhythm::tests::sharing_response_cannot_put_binding_targets_in_whole_object_preserve": "ok",
+        "imagine_harness/model::creation::rhythm::tests::zero_amplitude_protected_consumer_remains_the_constant_function": "ok",
+        "imagine_harness/model::creation::path::tests::parser_schema_and_lowering_reject_forged_fields_addresses_types_references_and_coordinates": "ok",
+        "imagine_harness/model::creation::group::tests::group_context_record_flags_are_channel_specific_and_flat_is_unchanged": "ok",
+        "imagine_harness/model::creation::tests::a_filled_path_can_breathe_and_supply_its_current_period_to_another_object": "ok",
+        "imagine_harness/model::creation::tests::declared_preservation_is_enforced_even_with_broad_edit_scope": "ok",
+        "imagine_harness/model::creation::tests::creation_uses_current_snapshot_ordered_references_and_protected_scope": "ok",
+        "imagine_harness/model::creation::rhythm::tests::context_reports_exact_shared_source_and_authority_for_both_outcomes": "ok",
+        "imagine_harness/model::creation::tests::freeform_paths_are_generic_bounded_and_editable_through_the_existing_plan": "ok",
+        "imagine_harness/model::creation::tests::local_curve_controls_can_extend_beyond_the_unit_box_before_software_fits_the_outline": "ok",
+        "imagine_harness/model::creation::tests::group_protocol_accepts_four_finite_operations": "ok",
+        "imagine_harness/model::creation::tests::legacy_closed_fill_opts_into_paint_without_changing_geometry_or_default_fill": "ok",
+        "imagine_harness/model::creation::tests::independent_paint_edits_replay_same_identity_geometry_transform_and_behavior": "ok",
+        "imagine_harness/model::creation::tests::invalid_paint_and_omitted_edit_values_fail_without_publishing_or_allocating": "ok",
+        "imagine_harness/model::creation::tests::malformed_or_oversized_paths_reject_the_whole_batch_without_consuming_ids": "ok",
+        "imagine_harness/model::creation::tests::paint_creation_distinguishes_omission_null_and_independent_channels": "ok",
+        "imagine_harness/model::creation::tests::paint_edits_preserve_target_scope_atomically": "ok",
+        "imagine_harness/model::creation::tests::invalid_plan_is_atomic_and_does_not_consume_ids": "ok",
+        "imagine_harness/model::creation::tests::path_size_and_relative_placement_use_bezier_extrema_between_samples": "ok",
+        "imagine_harness/model::creation::tests::response_bounds_and_feedback_are_enforced_before_application": "ok",
+        "imagine_harness/model::creation::tests::preserve_logs_unsupported_geometry_separately_from_invalid_references": "ok",
+        "imagine_harness/model::creation::tests::authored_curve_example_has_smooth_lobes_symmetry_and_only_intended_cusps": "ok",
+        "imagine_harness/model::providers::credentials::tests::default_file_path_is_independent_of_the_launch_directory": "ok",
+        "imagine_harness/model::providers::credentials::tests::environment_override_does_not_read_a_credentials_file_or_another_key": "ok",
+        "imagine_harness/model::creation::tests::open_and_legacy_stroked_paths_reject_paint_conversion_without_allocating": "ok",
+        "imagine_harness/model::creation::tests::creation_schema_and_current_context_expose_independent_local_paint": "ok",
+        "imagine_harness/model::providers::credentials::tests::file_credentials_select_only_the_frozen_provider_and_reload_changes": "ok",
+        "imagine_harness/model::providers::evidence_tests::creation_log_classifies_deepseek_envelopes_without_recording_service_text": "ok",
+        "imagine_harness/model::providers::credentials::tests::missing_invalid_and_oversized_files_report_actionable_errors_without_secrets": "ok",
+        "imagine_harness/model::providers::evidence_tests::normal_provider_decoding_has_no_evidence_destination": "ok",
+        "imagine_harness/model::providers::evidence_tests::opaque_service_bytes_are_withheld_and_existing_evidence_is_never_overwritten": "ok",
+        "imagine_harness/model::providers::evidence_tests::duplicate_fields_and_escaped_inner_fragments_cannot_hide_credentials": "ok",
+        "imagine_harness/model::providers::evidence_tests::nested_json_content_cannot_persist_an_escaped_credential": "ok",
+        "imagine_harness/model::providers::evidence_tests::optional_evidence_keeps_service_body_and_usage_before_truncated_content_is_rejected": "ok",
+        "imagine_harness/model::providers::tests::chat_encoding_and_decoder_enforce_the_supported_contract": "ok",
+        "imagine_harness/model::providers::tests::service_configuration_does_not_read_credentials_and_rejects_unknown_providers": "ok",
+        "imagine_harness/model::tests::curl_configuration_keeps_body_quotes_and_headers_out_of_argv": "ok",
+        "imagine_harness/model::tests::response_decoder_rejects_refusals_incomplete_and_tool_outputs": "ok",
+        "imagine_harness/model::providers::evidence_tests::response_evidence_redacts_known_key_escaped_values_keys_and_authorization": "ok",
+        "imagine_harness/model::creation::tests::two_directions_share_a_snapshot_and_keep_the_protocol_bounded_and_strict": "ok",
+        "imagine_harness/model::creation::path::tests::context_exposes_current_controls_and_history_but_only_prepared_writable_circle_conversion": "ok",
+        "imagine_harness/model::creation::tests::unnamed_closed_paths_reuse_creation_paint_and_existing_independent_edits": "ok",
+        "imagine_harness/model::providers::evidence_tests::planning_wire_and_recording_round_trip_through_local_http_only": "ok",
+        "imagine_harness/model::tests::responses_transport_posts_the_exact_disclosure_to_a_local_fixture": "ok",
+        "imagine_harness/model::providers::tests::deepseek_posts_exact_creation_disclosure_and_keeps_credentials_out_of_body": "ok",
+        "imagine_harness/model::providers::evidence_tests::http_failures_preserve_obtainable_body_before_returning_transport_error": "ok",
+        "imagine_harness/model::creation::path::tests::detailed_path_facts_still_obey_the_existing_request_size_limit": "ok"
+      }
+    },
+    "regression": {
+      "args": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--no-fail-fast",
+        "-p",
+        "imagine-harness",
+        "-p",
+        "imagine-application",
+        "--lib",
+        "--test",
+        "composite_model_creation",
+        "--test",
+        "field",
+        "--test",
+        "external_probe"
+      ],
+      "exit": 0,
+      "seconds": 7.024,
+      "log": "regression.log",
+      "sha256": "6c403a2dcb6a5feac29b9ab962b4df90627219c95eae8ab492c7fdca7d115c6c",
+      "observations": [
+        "test material_sources::performance::linked_data_performance_baseline ... ignored, performance baseline: run alone in release mode with --nocapture",
+        "test result: ok. 16 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.05s",
+        "     Running tests/composite_model_creation.rs (target/debug/deps/composite_model_creation-ada738688bbd2881)",
+        "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s",
+        "     Running tests/external_probe.rs (target/debug/deps/external_probe-5db22e28a918b635)",
+        "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s",
+        "     Running tests/field.rs (target/debug/deps/field-25b8a27af4d6f25c)",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s",
+        "test result: ok. 84 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s"
+      ]
+    },
+    "probe": {
+      "args": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "-p",
+        "imagine-application",
+        "--test",
+        "external_probe",
+        "--test",
+        "field",
+        "--",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "exit": 0,
+      "seconds": 0.318,
+      "log": "probe.log",
+      "sha256": "290ff4579b3ce5d3bfc48206a5600e475c3da65ff72d36ad9be5362cb088cd29",
+      "observations": [
+        "     Running tests/external_probe.rs (target/debug/deps/external_probe-5db22e28a918b635)",
+        "test filtered_is_not_length ... error=模型拒绝了本次请求，内容被拦截或拒绝（MODEL_REFUSED）；未发布，当前作品已保留。可调整请求内容后重新准备。 status=模型拒绝了本次请求，内容被拦截或拒绝（MODEL_REFUSED）；未发布，当前作品已保留。可调整请求内容后重新准备。",
+        "test length_even_when_the_plan_is_valid ... error=模型回复达到本次请求的输出长度上限而被截断（MODEL_RESPONSE_INVALID），回复内容不完整，所以未通过校验、未发布；当前作品已保留。可缩小请求范围后重新准备并发送，不会自动重发请求。 status=模型回复达到本次请求的输出长度上限而被截断（MODEL_RESPONSE_INVALID），回复内容不完整，所以未通过校验、未发布；当前作品已保留。可缩小请求范围后重新准备并发送，不会自动重发请求。",
+        "test length_with_partial_plan ... error=模型回复达到本次请求的输出长度上限而被截断（MODEL_RESPONSE_INVALID），回复内容不完整，所以未通过校验、未发布；当前作品已保留。可缩小请求范围后重新准备并发送，不会自动重发请求。 status=模型回复达到本次请求的输出长度上限而被截断（MODEL_RESPONSE_INVALID），回复内容不完整，所以未通过校验、未发布；当前作品已保留。可缩小请求范围后重新准备并发送，不会自动重发请求。",
+        "test malformed_envelope_is_not_length ... error=模型返回的内容不符合约定的响应结构（MODEL_RESPONSE_INVALID），未通过校验、未发布；当前作品已保留。可展开详情查看返回内容，或重新准备并发送，不会自动重发请求。 status=模型返回的内容不符合约定的响应结构（MODEL_RESPONSE_INVALID），未通过校验、未发布；当前作品已保留。可展开详情查看返回内容，或重新准备并发送，不会自动重发请求。",
+        "test wrong_protocol_shape_is_not_length ... error=模型返回的内容不符合约定的响应结构（MODEL_RESPONSE_INVALID），未通过校验、未发布；当前作品已保留。可展开详情查看返回内容，或重新准备并发送，不会自动重发请求。 status=模型返回的内容不符合约定的响应结构（MODEL_RESPONSE_INVALID），未通过校验、未发布；当前作品已保留。可展开详情查看返回内容，或重新准备并发送，不会自动重发请求。",
+        "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s",
+        "     Running tests/field.rs (target/debug/deps/field-25b8a27af4d6f25c)",
+        "test status_after_request ... request_bytes=44657",
+        "QA-POLL Some(Failed(\"模型回复达到本次请求的输出长度上限而被截断（MODEL_RESPONSE_INVALID），回复内容不完整，所以未通过校验、未发布；当前作品已保留。可缩小请求范围后重新准备并发送，不会自动重发请求。\")) result=Err(SessionError { diagnostics: [Diagnostic { severity: Warning, domain: Agent, code: DiagnosticCode(\"CREATION_REQUEST\"), message: \"模型回复达到本次请求的输出长度上限而被截断（MODEL_RESPONSE_INVALID），回复内容不完整，所以未通过校验、未发布；当前作品已保留。可缩小请求范围后重新准备并发送，不会自动重发请求。\", target: Some(Document) }] })",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s"
+      ]
+    },
+    "extra": {
+      "args": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "-p",
+        "imagine-application",
+        "--test",
+        "boundary",
+        "extra_",
+        "--",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "exit": 0,
+      "seconds": 1.045,
+      "log": "extra.log",
+      "sha256": "08cc0cc6f193d178cd564731a663442b8cf082157823e7ccdb31f512f46938d4",
+      "observations": [
+        "     Running tests/boundary.rs (target/debug/deps/boundary-b725532fc71fe1ce)",
+        "test extra_api_error_envelope ... error=模型返回的内容不符合约定的响应结构（MODEL_RESPONSE_INVALID），未通过校验、未发布；当前作品已保留。可展开详情查看返回内容，或重新准备并发送，不会自动重发请求。 status=模型返回的内容不符合约定的响应结构（MODEL_RESPONSE_INVALID），未通过校验、未发布；当前作品已保留。可展开详情查看返回内容，或重新准备并发送，不会自动重发请求。",
+        "test extra_null_text ... error=模型已结束本次回复（finish_reason=stop），但返回消息缺少文本内容，消息结构异常（MODEL_RESPONSE_INVALID），所以未通过校验、未发布；当前作品已保留。可重新准备并发送，不会自动重发请求。 status=模型已结束本次回复（finish_reason=stop），但返回消息缺少文本内容，消息结构异常（MODEL_RESPONSE_INVALID），所以未通过校验、未发布；当前作品已保留。可重新准备并发送，不会自动重发请求。",
+        "test extra_well_formed_but_too_many_bytes ... error=模型返回的内容不符合约定的响应结构（MODEL_RESPONSE_INVALID），未通过校验、未发布；当前作品已保留。可展开详情查看返回内容，或重新准备并发送，不会自动重发请求。 status=模型返回的内容不符合约定的响应结构（MODEL_RESPONSE_INVALID），未通过校验、未发布；当前作品已保留。可展开详情查看返回内容，或重新准备并发送，不会自动重发请求。",
+        "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.04s"
+      ]
+    }
+  },
+  "reference_ids_sha256": "11bec68aea557d00b072c0f0f4db1822be977624415bc99067daf1079655db42",
+  "start": 1798127341.786929,
+  "qa_changes": [],
+  "plain_possible": true,
+  "plain_id": "ee7fd4a7a265c202bae3cb65dd5027185c1f512c2007484121acec54fcc3f67a",
+  "targets": [
+    [
+      "imagine-application",
+      "--lib",
+      ""
+    ],
+    [
+      "imagine-application",
+      "--test",
+      "creation_continuity"
+    ],
+    [
+      "imagine-application",
+      "--test",
+      "request_diagnostics"
+    ],
+    [
+      "imagine-harness",
+      "--lib",
+      ""
+    ]
+  ],
+  "fixture_unchanged": true,
+  "qa_unchanged": true,
+  "plain_unchanged": true,
+  "comparison": {
+    "original_passed": 116,
+    "original_total": 116,
+    "ignored": {
+      "imagine_application/material_sources::performance::linked_data_performance_baseline": "ignored"
+    },
+    "discrepancies": {},
+    "additional": {},
+    "original_run_passed": true
+  },
+  "independent_sources_unchanged": true,
+  "snapshot_unchanged": true,
+  "end": 1798127533.213216
+}

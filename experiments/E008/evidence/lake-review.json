@@ -1,0 +1,89 @@
+{
+  "name": "lake",
+  "source": {
+    "crates/application/src/creation.rs": "1fbfc20e972beece7d9969c3f48aca0a16659de009a9ceb5d5b111fc558fdc53",
+    "crates/application/tests/creation_continuity.rs": "855fbd2b96d16031474bca01b293e59e4ab52972a76b95baa1f198771ed1f55e",
+    "crates/harness/src/model.rs": "ffb89b0e9353a2e22c34efd94552cc1115fd54cd126bca18348c72a9d89f0056",
+    "crates/harness/src/model/providers.rs": "11a4e4379175501052bf1aa968e6effcab4ad3b463b6cf71c68836fa4c618ae3",
+    "crates/harness/src/model/providers/evidence_tests.rs": "dbab9f036e1a34a250f4917fa8e9a0a6f65d8164ec068d19c84d783d5a792c24"
+  },
+  "start": 1798124737.9977338,
+  "end": 1798124797.27988,
+  "results": [
+    {
+      "args": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--no-fail-fast",
+        "-p",
+        "imagine-harness",
+        "-p",
+        "imagine-application",
+        "--lib",
+        "--test",
+        "composite_model_creation",
+        "--test",
+        "field",
+        "--test",
+        "external_probe"
+      ],
+      "exit": 0,
+      "sha256": "92c16617280f91b31f1444eeea98763873f9b2e936f9c9d0ab1660415ca4cbe4",
+      "observations": [
+        "Running unittests src/lib.rs (target/debug/deps/imagine_application-ae1ab4682e946292)",
+        "test result: ok. 16 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.12s",
+        "Running tests/composite_model_creation.rs (target/debug/deps/composite_model_creation-ada738688bbd2881)",
+        "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.37s",
+        "Running tests/external_probe.rs (target/debug/deps/external_probe-5db22e28a918b635)",
+        "test wrong_protocol_shape_is_not_length ... ok",
+        "test filtered_is_not_length ... ok",
+        "test malformed_envelope_is_not_length ... ok",
+        "test stop_decodes_and_publishes_the_same_plan ... ok",
+        "test length_even_when_the_plan_is_valid ... ok",
+        "test length_with_partial_plan ... ok",
+        "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "Running tests/field.rs (target/debug/deps/field-25b8a27af4d6f25c)",
+        "test status_after_request ... ok",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s",
+        "Running unittests src/lib.rs (target/debug/deps/imagine_harness-5f9a923de3248cea)",
+        "test result: ok. 84 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s"
+      ]
+    },
+    {
+      "args": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "imagine-application",
+        "--test",
+        "external_probe",
+        "--test",
+        "field",
+        "--",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "exit": 0,
+      "sha256": "455ee543b2da9cba6193cdc21b0b751299f6713c30aad9f2ebe5be2da40d139f",
+      "observations": [
+        "Running tests/external_probe.rs (target/debug/deps/external_probe-5db22e28a918b635)",
+        "test filtered_is_not_length ... error=MODEL_REFUSED status=MODEL_REFUSED",
+        "test length_even_when_the_plan_is_valid ... error=模型回复达到长度上限，内容被截断。当前作品已保留，可将修改分成几步请求。（MODEL_RESPONSE_INVALID） status=模型回复达到长度上限，内容被截断。当前作品已保留，可将修改分成几步请求。（MODEL_RESPONSE_INVALID）",
+        "test length_with_partial_plan ... error=模型回复达到长度上限，内容被截断。当前作品已保留，可将修改分成几步请求。（MODEL_RESPONSE_INVALID） status=模型回复达到长度上限，内容被截断。当前作品已保留，可将修改分成几步请求。（MODEL_RESPONSE_INVALID）",
+        "test malformed_envelope_is_not_length ... error=模型回复格式异常，无法读取有效的文本内容。当前作品已保留，可重新请求。（MODEL_RESPONSE_INVALID） status=模型回复格式异常，无法读取有效的文本内容。当前作品已保留，可重新请求。（MODEL_RESPONSE_INVALID）",
+        "test stop_decodes_and_publishes_the_same_plan ... ok",
+        "test wrong_protocol_shape_is_not_length ... error=模型回复格式异常，无法读取有效的文本内容。当前作品已保留，可重新请求。（MODEL_RESPONSE_INVALID） status=模型回复格式异常，无法读取有效的文本内容。当前作品已保留，可重新请求。（MODEL_RESPONSE_INVALID）",
+        "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s",
+        "Running tests/field.rs (target/debug/deps/field-25b8a27af4d6f25c)",
+        "test status_after_request ... request_bytes=44657",
+        "QA-POLL Some(Failed(\"模型回复达到长度上限，内容被截断。当前作品已保留，可将修改分成几步请求。（MODEL_RESPONSE_INVALID）\")) result=Err(SessionError { diagnostics: [Diagnostic { severity: Warning, domain: Agent, code: DiagnosticCode(\"CREATION_REQUEST\"), message: \"模型回复达到长度上限，内容被截断。当前作品已保留，可将修改分成几步请求。（MODEL_RESPONSE_INVALID）\", target: Some(Document) }] })",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s"
+      ]
+    }
+  ],
+  "fixture_unchanged": true
+}

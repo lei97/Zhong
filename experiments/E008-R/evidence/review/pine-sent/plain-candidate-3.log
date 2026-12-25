@@ -1,0 +1,95 @@
+   Compiling smallvec v1.15.2
+   Compiling rusqlite v0.40.2
+   Compiling imagine-core v0.1.0 (E008-R/local/review-pine-sent/plain/crates/core)
+   Compiling imagine-harness v0.1.0 (E008-R/local/review-pine-sent/plain/crates/harness)
+    Finished `test` profile [unoptimized] target(s) in 7.99s
+     Running unittests src/lib.rs (target/debug/deps/imagine_harness-b63ade9f5ca52100)
+
+running 84 tests
+test model::creation::decode_diagnostics::tests::invalid_json_logs_category_and_position_without_service_text ... ok
+test model::creation::group::tests::group_boundary_record_candidate_and_effect_rights_do_not_imply_each_other ... ok
+test model::creation::decode_diagnostics::tests::logs_each_direction_missing_a_required_field ... ok
+test model::creation::group::tests::group_create_ungroup_regroup_reserves_all_prior_identities ... ok
+test model::creation::decode_diagnostics::tests::logs_bounded_generic_rejections_without_untrusted_keys_or_values ... ok
+test model::creation::group::tests::group_effect_round_trip_does_not_retire_unchanged_flat_circle_record ... ok
+test model::creation::group::tests::group_failed_mixed_batch_does_not_consume_allocators_or_change_source ... ok
+test model::creation::group::tests::group_invalid_prefix_cannot_be_repaired_and_existing_boundaries_are_exclusive ... ok
+test model::creation::group::tests::group_legacy_lowerer_has_no_group_authority_and_nonidentity_ungroup_fails ... ok
+test model::creation::group::tests::group_ordered_cas_effects_and_member_records_are_independent ... ok
+test model::creation::group::tests::group_new_shapes_paths_and_namespaces_share_one_ordered_candidate ... ok
+test model::creation::group::tests::group_whole_preserve_rejects_effects_even_when_records_or_values_unchanged ... ok
+test model::creation::group::tests::live_group_creation_whole_preserve_conflict_rejects_atomically ... ok
+test model::creation::group::tests::live_group_opacity_whole_preserve_conflict_rejects_atomically ... ok
+test model::creation::group::tests::group_strict_fields_references_and_alias_namespaces ... ok
+test model::creation::group::tests::group_circle_detachment_remains_unavailable_through_same_batch_ungroup ... ok
+test model::creation::path::tests::generic_quadratic_control_edits_work_without_conversion_and_freeze_each_intermediate_path ... ok
+test model::creation::group::tests::group_context_limits_the_actual_deepseek_wire_after_schema_encoding ... ok
+test model::creation::group::tests::group_hidden_members_and_unsupported_content_never_gain_effect_or_candidate_rights ... ok
+test model::creation::path::tests::only_prepared_curves_detach_then_ordered_controls_and_paint_keep_history_and_behavior ... ok
+test model::creation::group::tests::group_context_size_counts_final_request_without_disclosing_reserved_history ... ok
+test model::creation::rhythm::tests::bind_omission_keeps_own_amplitude_and_period_copy_is_independent_zero_phase ... ok
+test model::creation::group::tests::group_record_flags_preserve_path_context_builder_order ... ok
+test model::creation::rhythm::tests::create_shape_path_and_shared_timing_use_separate_alias_namespaces ... ok
+test model::creation::rhythm::tests::detach_preserves_full_function_then_edits_only_allocated_definition ... ok
+test model::creation::rhythm::tests::directions_cannot_read_another_branch_alias_or_modify_reserved_id ... ok
+test model::creation::rhythm::tests::explicit_behavior_protection_covers_nonrhythm_local_breathing ... ok
+test model::creation::path::tests::parser_schema_and_lowering_reject_forged_fields_addresses_types_references_and_coordinates ... ok
+test model::creation::group::tests::group_context_facts_are_complete_and_source_bound_is_not_draft_bound ... ok
+test model::creation::rhythm::tests::invalid_input_facts_never_masquerade_as_static_and_combined_budget_is_enforced ... ok
+test model::creation::group::tests::group_context_refuses_stale_source_and_directions ... ok
+test model::creation::rhythm::tests::root_preserve_protects_indirect_time_function_and_explicit_record_writes ... ok
+test model::creation::rhythm::tests::parser_rejects_null_missing_unknown_and_wrong_typed_rhythm_fields ... ok
+test model::creation::rhythm::tests::sharing_response_cannot_put_binding_targets_in_whole_object_preserve ... ok
+test model::creation::rhythm::tests::shared_definition_edit_needs_frozen_definition_and_all_consumer_rights ... ok
+test model::creation::rhythm::tests::static_binding_requires_explicit_amplitude_and_removal_requires_no_consumers ... ok
+test model::creation::rhythm::tests::zero_amplitude_protected_consumer_remains_the_constant_function ... ok
+test model::creation::rhythm::tests::invalid_references_aliases_empty_updates_and_failed_plans_do_not_allocate ... ok
+test model::creation::path::tests::preserve_scope_and_each_independent_direction_protect_the_same_frozen_source ... ok
+test model::creation::tests::declared_preservation_is_enforced_even_with_broad_edit_scope ... ok
+test model::creation::tests::a_filled_path_can_breathe_and_supply_its_current_period_to_another_object ... ok
+test model::creation::tests::group_protocol_accepts_four_finite_operations ... ok
+test model::creation::tests::independent_paint_edits_replay_same_identity_geometry_transform_and_behavior ... ok
+test model::creation::path::tests::source_changes_missing_artifacts_and_failed_order_roll_back_software_allocators ... ok
+test model::creation::tests::invalid_plan_is_atomic_and_does_not_consume_ids ... ok
+test model::creation::tests::invalid_paint_and_omitted_edit_values_fail_without_publishing_or_allocating ... ok
+test model::creation::tests::creation_uses_current_snapshot_ordered_references_and_protected_scope ... ok
+test model::creation::tests::legacy_closed_fill_opts_into_paint_without_changing_geometry_or_default_fill ... ok
+test model::creation::tests::local_curve_controls_can_extend_beyond_the_unit_box_before_software_fits_the_outline ... ok
+test model::creation::tests::freeform_paths_are_generic_bounded_and_editable_through_the_existing_plan ... ok
+test model::creation::tests::paint_creation_distinguishes_omission_null_and_independent_channels ... ok
+test model::creation::tests::paint_edits_preserve_target_scope_atomically ... ok
+test model::creation::tests::path_size_and_relative_placement_use_bezier_extrema_between_samples ... ok
+test model::creation::rhythm::tests::context_reports_exact_shared_source_and_authority_for_both_outcomes ... ok
+test model::creation::tests::malformed_or_oversized_paths_reject_the_whole_batch_without_consuming_ids ... ok
+test model::creation::tests::response_bounds_and_feedback_are_enforced_before_application ... ok
+test model::providers::credentials::tests::default_file_path_is_independent_of_the_launch_directory ... ok
+test model::creation::tests::preserve_logs_unsupported_geometry_separately_from_invalid_references ... ok
+test model::providers::credentials::tests::environment_override_does_not_read_a_credentials_file_or_another_key ... ok
+test model::providers::credentials::tests::file_credentials_select_only_the_frozen_provider_and_reload_changes ... ok
+test model::providers::credentials::tests::missing_invalid_and_oversized_files_report_actionable_errors_without_secrets ... ok
+test model::providers::evidence_tests::creation_log_classifies_deepseek_envelopes_without_recording_service_text ... ok
+test model::creation::tests::authored_curve_example_has_smooth_lobes_symmetry_and_only_intended_cusps ... ok
+test model::creation::tests::creation_schema_and_current_context_expose_independent_local_paint ... ok
+test model::providers::evidence_tests::normal_provider_decoding_has_no_evidence_destination ... ok
+test model::providers::evidence_tests::nested_json_content_cannot_persist_an_escaped_credential ... ok
+test model::providers::evidence_tests::duplicate_fields_and_escaped_inner_fragments_cannot_hide_credentials ... ok
+test model::creation::tests::open_and_legacy_stroked_paths_reject_paint_conversion_without_allocating ... ok
+test model::providers::evidence_tests::opaque_service_bytes_are_withheld_and_existing_evidence_is_never_overwritten ... ok
+test model::providers::evidence_tests::optional_evidence_keeps_service_body_and_usage_before_truncated_content_is_rejected ... ok
+test model::providers::tests::chat_encoding_and_decoder_enforce_the_supported_contract ... ok
+test model::providers::evidence_tests::response_evidence_redacts_known_key_escaped_values_keys_and_authorization ... ok
+test model::providers::tests::service_configuration_does_not_read_credentials_and_rejects_unknown_providers ... ok
+test model::tests::curl_configuration_keeps_body_quotes_and_headers_out_of_argv ... ok
+test model::tests::response_decoder_rejects_refusals_incomplete_and_tool_outputs ... ok
+test model::creation::group::tests::group_context_record_flags_are_channel_specific_and_flat_is_unchanged ... ok
+test model::creation::tests::unnamed_closed_paths_reuse_creation_paint_and_existing_independent_edits ... ok
+test model::creation::tests::two_directions_share_a_snapshot_and_keep_the_protocol_bounded_and_strict ... ok
+test model::creation::path::tests::context_exposes_current_controls_and_history_but_only_prepared_writable_circle_conversion ... ok
+test model::providers::evidence_tests::planning_wire_and_recording_round_trip_through_local_http_only ... ok
+test model::providers::tests::deepseek_posts_exact_creation_disclosure_and_keeps_credentials_out_of_body ... ok
+test model::tests::responses_transport_posts_the_exact_disclosure_to_a_local_fixture ... ok
+test model::providers::evidence_tests::http_failures_preserve_obtainable_body_before_returning_transport_error ... ok
+test model::creation::path::tests::detailed_path_facts_still_obey_the_existing_request_size_limit ... ok
+
+test result: ok. 84 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+

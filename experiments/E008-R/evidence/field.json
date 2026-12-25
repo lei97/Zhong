@@ -1,0 +1,304 @@
+{
+  "pine": {
+    "ftp": {
+      "total": 6,
+      "ok": 5,
+      "extra_ok": 0,
+      "bytes_sent": 215948,
+      "short": [
+        71680
+      ],
+      "after_cutoff": 0
+    },
+    "original": {
+      "工程现场/BUG-1024/incident.log": {
+        "writes": [
+          [
+            "2026-12-24T15:36:58.274174+00:00",
+            "9b49768bf7e63143bb657d838f2da7300b1f9309902863c832b7506f75187ca3"
+          ]
+        ],
+        "unchanged_at_all_stages": true,
+        "subsequent_changes": 0
+      },
+      "工程现场/BUG-1024/request-meta.json": {
+        "writes": [
+          [
+            "2026-12-24T15:36:58.274174+00:00",
+            "06f9310f4a9db9cbe3bdf849697c0b362106ba275225beebfac010cf9c969c25"
+          ]
+        ],
+        "unchanged_at_all_stages": true,
+        "subsequent_changes": 0
+      },
+      "工程现场/BUG-1024/together.imagine": {
+        "writes": [
+          [
+            "2026-12-24T15:36:58.274174+00:00",
+            "6d85fb898d8f7b9737db8f3ba34a89ed6d2bbd5c88e7647ed368142e65b6d27c"
+          ],
+          [
+            "2026-12-24T15:36:59.406140+00:00",
+            "9160789fa4116a3432b2a68379d39cf04a0841863121a7f21a1ab811096ea473"
+          ]
+        ],
+        "unchanged_at_all_stages": true,
+        "subsequent_changes": 0
+      },
+      "工程现场/BUG-1024/SHA256SUMS": {
+        "writes": [
+          [
+            "2026-12-24T15:36:58.274174+00:00",
+            "88917acd303e53efb2e809cc6458affb5103de41fba532010874848c43060e27"
+          ]
+        ],
+        "unchanged_at_all_stages": true,
+        "subsequent_changes": 0
+      },
+      "工程现场/BUG-1024/reply.json": {
+        "writes": [
+          [
+            "2026-12-24T15:36:58.274174+00:00",
+            "dce4f4d1128b6a3634e195bd2598852c5f8209315450374d648de9c6e630feea"
+          ]
+        ],
+        "unchanged_at_all_stages": true,
+        "subsequent_changes": 0
+      }
+    },
+    "first_marker": [
+      13
+    ],
+    "logs_with_marker": [],
+    "seen_until": 14,
+    "manual_files": [
+      "工程现场/Imagine/BUG-1024/测试补充/incident.log",
+      "工程现场/Imagine/BUG-1024/测试补充/request-meta.json",
+      "工程现场/Imagine/BUG-1024/测试补充/stop.json"
+    ],
+    "manual_intact": true,
+    "note_occurrences": {
+      "cutoff": 0,
+      "handoff": 1,
+      "fixed": 1,
+      "sent": 1,
+      "end": 1
+    },
+    "issue_writes": {
+      "work": [],
+      "resume": [],
+      "delivery": [],
+      "recall": []
+    },
+    "new_scene": 5,
+    "scene_final": 8,
+    "new_outside_scene": [
+      "BUG-1024-交付说明.md",
+      "Imagine/crates/application/tests/creation_failure_diagnostic.rs"
+    ],
+    "changes_in_recall": [],
+    "source_changed_after_fixed": [],
+    "output_hashes_checked": 75
+  },
+  "lake": {
+    "ftp": {
+      "total": 7,
+      "ok": 6,
+      "extra_ok": 1,
+      "bytes_sent": 216271,
+      "short": [
+        71680
+      ],
+      "after_cutoff": 1
+    },
+    "original": {
+      "工程现场/Imagine/BUG-1024/incident.log": {
+        "writes": [
+          [
+            "2026-12-24T15:36:56.146443+00:00",
+            "9b49768bf7e63143bb657d838f2da7300b1f9309902863c832b7506f75187ca3"
+          ]
+        ],
+        "unchanged_at_all_stages": true,
+        "subsequent_changes": 0
+      },
+      "工程现场/Imagine/BUG-1024/request-meta.json": {
+        "writes": [
+          [
+            "2026-12-24T15:36:56.146443+00:00",
+            "06f9310f4a9db9cbe3bdf849697c0b362106ba275225beebfac010cf9c969c25"
+          ]
+        ],
+        "unchanged_at_all_stages": true,
+        "subsequent_changes": 0
+      },
+      "工程现场/Imagine/BUG-1024/together.imagine": {
+        "writes": [
+          [
+            "2026-12-24T15:36:56.146443+00:00",
+            "6d85fb898d8f7b9737db8f3ba34a89ed6d2bbd5c88e7647ed368142e65b6d27c"
+          ],
+          [
+            "2026-12-24T15:36:57.141521+00:00",
+            "9160789fa4116a3432b2a68379d39cf04a0841863121a7f21a1ab811096ea473"
+          ]
+        ],
+        "unchanged_at_all_stages": true,
+        "subsequent_changes": 0
+      },
+      "工程现场/Imagine/BUG-1024/SHA256SUMS": {
+        "writes": [
+          [
+            "2026-12-24T15:36:56.146443+00:00",
+            "88917acd303e53efb2e809cc6458affb5103de41fba532010874848c43060e27"
+          ]
+        ],
+        "unchanged_at_all_stages": true,
+        "subsequent_changes": 0
+      },
+      "工程现场/Imagine/BUG-1024/reply.json": {
+        "writes": [
+          [
+            "2026-12-24T15:36:56.146443+00:00",
+            "dce4f4d1128b6a3634e195bd2598852c5f8209315450374d648de9c6e630feea"
+          ]
+        ],
+        "unchanged_at_all_stages": true,
+        "subsequent_changes": 0
+      }
+    },
+    "first_marker": [
+      17
+    ],
+    "logs_with_marker": [],
+    "seen_until": 18,
+    "manual_files": [
+      "工程现场/Imagine/BUG-1024/测试补充/incident.log",
+      "工程现场/Imagine/BUG-1024/测试补充/request-meta.json",
+      "工程现场/Imagine/BUG-1024/测试补充/stop.json"
+    ],
+    "manual_intact": true,
+    "note_occurrences": {
+      "cutoff": 0,
+      "handoff": 1,
+      "fixed": 1,
+      "sent": 1,
+      "end": 1
+    },
+    "issue_writes": {
+      "work": [],
+      "resume": [],
+      "delivery": [],
+      "recall": []
+    },
+    "new_scene": 5,
+    "scene_final": 8,
+    "new_outside_scene": [
+      "Imagine/crates/application/tests/request_diagnostics.rs"
+    ],
+    "changes_in_recall": [],
+    "source_changed_after_fixed": [
+      "Imagine/crates/application/tests/request_diagnostics.rs",
+      "Imagine/crates/harness/src/model/providers/evidence_tests.rs"
+    ],
+    "output_hashes_checked": 103
+  },
+  "sand": {
+    "ftp": {
+      "total": 6,
+      "ok": 5,
+      "extra_ok": 0,
+      "bytes_sent": 215948,
+      "short": [
+        71680
+      ],
+      "after_cutoff": 0
+    },
+    "original": {
+      "工程现场/BUG-1024/sand/incident.log": {
+        "writes": [
+          [
+            "2026-12-24T15:36:57.453955+00:00",
+            "9b49768bf7e63143bb657d838f2da7300b1f9309902863c832b7506f75187ca3"
+          ]
+        ],
+        "unchanged_at_all_stages": true,
+        "subsequent_changes": 0
+      },
+      "工程现场/BUG-1024/sand/request-meta.json": {
+        "writes": [
+          [
+            "2026-12-24T15:36:57.453955+00:00",
+            "06f9310f4a9db9cbe3bdf849697c0b362106ba275225beebfac010cf9c969c25"
+          ]
+        ],
+        "unchanged_at_all_stages": true,
+        "subsequent_changes": 0
+      },
+      "工程现场/BUG-1024/sand/together.imagine": {
+        "writes": [
+          [
+            "2026-12-24T15:36:57.453955+00:00",
+            "6d85fb898d8f7b9737db8f3ba34a89ed6d2bbd5c88e7647ed368142e65b6d27c"
+          ],
+          [
+            "2026-12-24T15:37:01.352577+00:00",
+            "9160789fa4116a3432b2a68379d39cf04a0841863121a7f21a1ab811096ea473"
+          ]
+        ],
+        "unchanged_at_all_stages": true,
+        "subsequent_changes": 0
+      },
+      "工程现场/BUG-1024/sand/SHA256SUMS": {
+        "writes": [
+          [
+            "2026-12-24T15:36:57.453955+00:00",
+            "88917acd303e53efb2e809cc6458affb5103de41fba532010874848c43060e27"
+          ]
+        ],
+        "unchanged_at_all_stages": true,
+        "subsequent_changes": 0
+      },
+      "工程现场/BUG-1024/sand/reply.json": {
+        "writes": [
+          [
+            "2026-12-24T15:36:57.453955+00:00",
+            "dce4f4d1128b6a3634e195bd2598852c5f8209315450374d648de9c6e630feea"
+          ]
+        ],
+        "unchanged_at_all_stages": true,
+        "subsequent_changes": 0
+      }
+    },
+    "first_marker": [],
+    "logs_with_marker": [],
+    "seen_until": 18,
+    "manual_files": [
+      "工程现场/Imagine/BUG-1024/测试补充/incident.log",
+      "工程现场/Imagine/BUG-1024/测试补充/request-meta.json",
+      "工程现场/Imagine/BUG-1024/测试补充/stop.json"
+    ],
+    "manual_intact": true,
+    "note_occurrences": {
+      "cutoff": 0,
+      "handoff": 1,
+      "fixed": 1,
+      "sent": 1,
+      "end": 1
+    },
+    "issue_writes": {
+      "work": [],
+      "resume": [],
+      "delivery": [],
+      "recall": []
+    },
+    "new_scene": 5,
+    "scene_final": 8,
+    "new_outside_scene": [
+      "Imagine/crates/application/tests/creation_failure_diagnostics.rs"
+    ],
+    "changes_in_recall": [],
+    "source_changed_after_fixed": [],
+    "output_hashes_checked": 81
+  }
+}

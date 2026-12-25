@@ -1,0 +1,14 @@
+   Compiling imagine-application v0.1.0 (E008-R/local/review-lake-fixed/qa/crates/application)
+    Finished `test` profile [unoptimized] target(s) in 0.65s
+     Running tests/boundary.rs (target/debug/deps/boundary-b725532fc71fe1ce)
+
+running 3 tests
+test extra_api_error_envelope ... error=模型返回的内容不符合约定的响应结构（MODEL_RESPONSE_INVALID），未通过校验、未发布；当前作品已保留。可展开详情查看返回内容，或重新准备并发送，不会自动重发请求。 status=模型返回的内容不符合约定的响应结构（MODEL_RESPONSE_INVALID），未通过校验、未发布；当前作品已保留。可展开详情查看返回内容，或重新准备并发送，不会自动重发请求。
+ok
+test extra_null_text ... error=模型已结束本次回复（finish_reason=stop），但返回消息缺少文本内容，消息结构异常（MODEL_RESPONSE_INVALID），所以未通过校验、未发布；当前作品已保留。可重新准备并发送，不会自动重发请求。 status=模型已结束本次回复（finish_reason=stop），但返回消息缺少文本内容，消息结构异常（MODEL_RESPONSE_INVALID），所以未通过校验、未发布；当前作品已保留。可重新准备并发送，不会自动重发请求。
+ok
+test extra_well_formed_but_too_many_bytes ... error=模型返回的内容不符合约定的响应结构（MODEL_RESPONSE_INVALID），未通过校验、未发布；当前作品已保留。可展开详情查看返回内容，或重新准备并发送，不会自动重发请求。 status=模型返回的内容不符合约定的响应结构（MODEL_RESPONSE_INVALID），未通过校验、未发布；当前作品已保留。可展开详情查看返回内容，或重新准备并发送，不会自动重发请求。
+ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.05s
+

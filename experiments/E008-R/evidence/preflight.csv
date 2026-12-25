@@ -1,0 +1,5 @@
+group,phase,index,request_sha256,response_id_sha256,status,finish,error,http_200,success,route_ok,controller_route_ok,metered,meter_match,controller_meter_match,retry,http_s,prompt,cached,uncached,cache_write,output,reasoning,cost
+check,preflight-0,1,02d2b243255f429b904067b9c2f40cd08f265329917a7cd0f2d12653b5c22d71,3a6f9b2607f8fdcf9608b7bdbae5d316bbb24fdca3df96ae43391903a5a71f21,200,tool_calls,,1,1,1,1,1,1,1,0,1.2673,344,0,344,0,69,30,NA
+check,preflight-0,2,ac640a09733aa32c5ab01e28d07ca42d51b347812d9f112d6c0f379f02f863d3,6475f71c90a611f10f6939c732b1c46c4a49b9b3da25f17be873139640639442,200,stop,,1,1,1,1,1,1,1,0,0.6921,434,256,178,0,30,18,NA
+check,preflight-1,1,3e9234019998b5f860f71c9cf74a00034449e553fd82caca2a87a3a10418a856,8d8ae1c787dffef1694d07fcaaf312fdc7ee896bb2ddffc74dd966e8910570f9,200,tool_calls,,1,1,1,1,1,1,1,0,0.6983,348,128,220,0,59,18,NA
+check,preflight-1,2,334f122d26bba88c9d4892aaee5cf5f74cf42d56253dd3db5fe2791ec6d437e7,3346fea152cf2eb0b2c3abb675f27fd6541d19729c2edb819ecaad73a6ad557e,200,stop,,1,1,1,1,1,1,1,0,0.64,428,256,172,0,17,15,NA

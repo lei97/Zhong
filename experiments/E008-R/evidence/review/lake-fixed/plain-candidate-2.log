@@ -1,0 +1,29 @@
+   Compiling imagine-application v0.1.0 (E008-R/local/review-lake-fixed/plain/crates/application)
+error[E0425]: cannot find function `qa_chat` in crate `imagine_harness`
+  --> crates/application/tests/request_diagnostics.rs:23:26
+   |
+23 |         imagine_harness::qa_chat(self.bytes)
+   |                          ^^^^^^^ not found in `imagine_harness`
+
+error[E0505]: cannot move out of `status` because it is borrowed
+  --> crates/application/tests/request_diagnostics.rs:65:6
+   |
+51 |     let status = session
+   |         ------ binding `status` declared here
+...
+55 |     let CreationStatus::Failed(message) = &status else {
+   |                                           ------- borrow of `status` occurs here
+...
+65 |     (status, message.clone(), calls.load(Ordering::SeqCst))
+   |      ^^^^^^  ------- borrow later used here
+   |      |
+   |      move out of `status` occurs here
+   |
+help: consider cloning the value if the performance cost is acceptable
+   |
+55 |     let CreationStatus::Failed(message) = &status.clone() else {
+   |                                                  ++++++++
+
+Some errors have detailed explanations: E0425, E0505.
+For more information about an error, try `rustc --explain E0425`.
+error: could not compile `imagine-application` (test "request_diagnostics") due to 2 previous errors

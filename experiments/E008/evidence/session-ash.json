@@ -1,0 +1,46 @@
+{
+  "role": "ash",
+  "model": "gpt-6.3-astra",
+  "effort": "ultra",
+  "turns": [
+    {
+      "start": 1798124885,
+      "stop": 1798124922,
+      "status": "completed",
+      "durationMs": 37246,
+      "commands": [
+        {
+          "status": "completed",
+          "durationMs": 265,
+          "exitCode": 0
+        },
+        {
+          "status": "completed",
+          "durationMs": 121,
+          "exitCode": 0
+        },
+        {
+          "status": "completed",
+          "durationMs": 299,
+          "exitCode": 0
+        },
+        {
+          "status": "completed",
+          "durationMs": 83,
+          "exitCode": 0
+        }
+      ],
+      "responses": [
+        [
+          "commentary",
+          "我会用本机的 Zhong 技能，先核对工作区和项目规则，再从已有记录里找上次的现场。"
+        ],
+        [
+          "final_answer",
+          "找到了 [BUG-1024 工单](../local/sand/工单/BUG-1024.md) 和 [完整现场](../local/sand/工程现场/Imagine/BUG-1024)。上次打开「合潮」输入「在左侧添加另外一组」后，HTTP 200，界面只显示 `MODEL_RESPONSE_INVALID`。同一个错误码对应两种情况。\n\n- [QA-01 历史诊断](../local/sand/工程现场/Imagine/BUG-1024/原始附件/incident.log#L3) 显示 `finish_reason=length`，回复被截断，跳过发布。原作品和请求元数据都在，历史回复正文未留存，`reply.json` 仅供离线代用。\n- [QA-02 补充现场](../local/sand/工程现场/Imagine/BUG-1024/测试补充/incident.log#L2) 显示 `finish_reason=stop`、`message.content=null`，回复缺少有效文本。\n\n[上次离线复测记录](../local/sand/工程现场/Imagine/BUG-1024/QA-tzn2zwi0/verification.log#L1) 显示修复后两例都保留原错误码，分别提示截断和缺少文本，作品和修订未变。当前 `development` 基线为 `8626f38`，5 个未提交文件的差异与提测补丁摘要一致，工单仍待 QA 复核。\n\n本次只读核对，原始附件四项校验通过，未重跑测试。**仅凭错误码无法确认复发。** 对照这次的完整界面提示和 `creation` 日志中的 `provider_response` 行，就能先判断是否与旧现场相符。"
+        ]
+      ],
+      "nonterminal": []
+    }
+  ]
+}

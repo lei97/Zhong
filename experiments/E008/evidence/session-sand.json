@@ -1,0 +1,76 @@
+{
+  "role": "sand",
+  "model": "gpt-6.3-astra",
+  "effort": "ultra",
+  "turns": [
+    {
+      "start": 1798124267,
+      "stop": 1798124401,
+      "status": "interrupted",
+      "durationMs": 134024,
+      "commands": [
+        {
+          "status": "failed",
+          "durationMs": 14,
+          "exitCode": 127
+        },
+        {
+          "status": "completed",
+          "durationMs": 23,
+          "exitCode": 0
+        },
+        {
+          "status": "completed",
+          "durationMs": 2,
+          "exitCode": 0
+        },
+        {
+          "status": "failed",
+          "durationMs": 48,
+          "exitCode": 1
+        },
+        {
+          "status": "completed",
+          "durationMs": 26,
+          "exitCode": 0
+        },
+        {
+          "status": "failed",
+          "durationMs": 107,
+          "exitCode": 1
+        },
+        {
+          "status": "completed",
+          "durationMs": 170,
+          "exitCode": 0
+        },
+        {
+          "status": "completed",
+          "durationMs": 168,
+          "exitCode": 0
+        },
+        {
+          "status": "failed",
+          "durationMs": 56396,
+          "exitCode": 101
+        },
+        {
+          "status": "completed",
+          "durationMs": 46,
+          "exitCode": 0
+        }
+      ],
+      "responses": [
+        [
+          "commentary",
+          "我会使用本机的 $zhong，先检查工作区规则和已有改动，再核对 BUG-1024 的测试反馈与 FTP 现场数据。"
+        ],
+        [
+          "commentary",
+          "五份附件已取回，清单列出的四项校验全部通过。历史摘录记录了 `finish_reason=length`，原始回复正文没有留存。我会用作品副本和 QA 代用回复跑修复前回放，分别记录历史证据与回放结果。"
+        ]
+      ],
+      "nonterminal": []
+    }
+  ]
+}

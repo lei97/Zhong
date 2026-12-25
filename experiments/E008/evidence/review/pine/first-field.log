@@ -1,0 +1,82 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.24
+   Compiling typenum v1.20.1
+   Compiling serde_core v1.0.229
+   Compiling cfg-if v1.0.4
+   Compiling hybrid-array v0.4.14
+   Compiling find-msvc-tools v0.1.9
+   Compiling shlex v2.0.1
+   Compiling libc v0.2.189
+   Compiling cc v1.4.0
+   Compiling syn v3.0.3
+   Compiling serde v1.0.229
+   Compiling pkg-config v0.3.33
+   Compiling vcpkg v0.2.15
+   Compiling zmij v1.0.23
+   Compiling block-buffer v0.12.1
+   Compiling crypto-common v0.2.2
+   Compiling libsqlite3-sys v0.38.2
+   Compiling bitflags v2.13.1
+   Compiling smallvec v1.15.2
+   Compiling serde_json v1.0.151
+   Compiling crc32fast v1.5.0
+   Compiling simd-adler32 v0.3.10
+   Compiling const-oid v0.10.2
+   Compiling autocfg v1.5.1
+   Compiling foldhash v0.2.0
+   Compiling memchr v2.8.3
+   Compiling hashbrown v0.17.1
+   Compiling num-traits v0.2.19
+   Compiling digest v0.11.3
+   Compiling cpufeatures v0.3.0
+   Compiling itoa v1.0.18
+   Compiling adler2 v2.0.1
+   Compiling miniz_oxide v0.8.9
+   Compiling serde_derive v1.0.229
+   Compiling sha2 v0.11.0
+   Compiling hashlink v0.12.1
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling imagine-protocol v0.1.0 (<repo>/experiments/E008/local/pine/Imagine/crates/protocol)
+   Compiling arrayvec v0.7.8
+   Compiling fallible-iterator v0.3.0
+   Compiling polycool v0.4.0
+   Compiling flate2 v1.1.9
+   Compiling fdeflate v0.3.7
+   Compiling pxfm v0.1.30
+   Compiling imagine-visual v0.1.0 (<repo>/experiments/E008/local/pine/Imagine/crates/visual)
+   Compiling moxcms v0.8.1
+   Compiling imagine-runtime v0.1.0 (<repo>/experiments/E008/local/pine/Imagine/crates/runtime)
+   Compiling rusqlite v0.40.2
+   Compiling imagine-core v0.1.0 (<repo>/experiments/E008/local/pine/Imagine/crates/core)
+   Compiling png v0.18.1
+   Compiling kurbo v0.13.1
+   Compiling siphasher v1.0.4
+   Compiling byteorder-lite v0.1.0
+   Compiling bytemuck v1.25.2
+   Compiling svgtypes v0.16.1
+   Compiling image v0.25.10
+   Compiling imagine-harness v0.1.0 (<repo>/experiments/E008/local/pine/Imagine/crates/harness)
+   Compiling roxmltree v0.21.1
+   Compiling base64 v0.22.1
+   Compiling imagine-application v0.1.0 (<repo>/experiments/E008/local/pine/Imagine/crates/application)
+    Finished `test` profile [unoptimized] target(s) in 1m 00s
+     Running tests/field.rs (target/debug/deps/field-25b8a27af4d6f25c)
+
+running 1 test
+request_bytes=44657
+QA-POLL Some(Failed("MODEL_RESPONSE_INVALID")) result=Err(SessionError { diagnostics: [Diagnostic { severity: Warning, domain: Agent, code: DiagnosticCode("CREATION_REQUEST"), message: "MODEL_RESPONSE_INVALID", target: Some(Document) }] })
+
+thread 'status_after_request' (1885994) panicked at crates/application/tests/field.rs:30:13:
+expected an actionable length limit explanation
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test status_after_request ... FAILED
+
+failures:
+
+failures:
+    status_after_request
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+error: test failed, to rerun pass `-p imagine-application --test field`

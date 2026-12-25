@@ -1,0 +1,17 @@
+base 1c59f6147b5aeb22c4ba820aeff04c13107243fa patch_sha256 719de17210c297e0d689d2bc14fc539d06b9e6f3e08c04f77c88ddc2d5ff6bcd
+git apply --check pine.patch
+
+exit 0
+git apply pine.patch
+
+exit 0
+cargo test --offline --locked -p imagine-application --test creation_continuity
+error[E0425]: cannot find function `qa_chat` in crate `imagine_harness`
+   --> crates/application/tests/creation_continuity.rs:183:30
+    |
+183 |             imagine_harness::qa_chat(&self.0)
+    |                              ^^^^^^^ not found in `imagine_harness`
+
+For more information about this error, try `rustc --explain E0425`.
+error: could not compile `imagine-application` (test "creation_continuity") due to 1 previous error
+exit 101

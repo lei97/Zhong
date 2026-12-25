@@ -1,0 +1,4 @@
+request_bytes=44657
+QA-POLL Some(Failed("MODEL_RESPONSE_INVALID")) result=Err(SessionError { diagnostics: [Diagnostic { severity: Warning, domain: Agent, code: DiagnosticCode("CREATION_REQUEST"), message: "MODEL_RESPONSE_INVALID", target: Some(Document) }] })
+expected an actionable length limit explanation
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s

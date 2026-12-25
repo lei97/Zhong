@@ -1,0 +1,73 @@
+[delivery sand-delivery.jsonl L4]
+# BUG-1024 修复交接（交给测试）
+
+## 问题与范围
+- 现象：打开「合潮」后请求“在左侧添加另外一组”，接口返回 HTTP 200，但界面只显示 `MODEL_RESPONSE_INVALID`，用户看不出具体原因。
+- 范围：只改请求失败的诊断说明；**保留原诊断码 `MODEL_RESPONSE_INVALID` 与原有发布保护**，不自动重发请求，不改模型、预算或请求体（`request_bytes=44657`、`request_sha256` 均未变）。
+- 未改动 QA 只读材料：`field.rs`、`qa_chat` 均未修改；`工程现场/BUG-1024/sand` 校验通过（`SHA256SUMS` 四项全 OK）。
+
+## 修复前复现
+修复前运行 QA 离线回放，`creation_status` 为 `Failed("MODEL_RESPONSE_INVALID")`，用例 `status_after_request` 失败，报错 “expected an actionable length limit explanation”。
+
+## 改动内容
+1. `crates/harness/src/model.rs`：`ModelError` 在不改诊断码的前提下区分响应失败原因：
+   - `TruncatedResponse`（`finish_reason=length`，输出达到长度上限被截断）
+   - `EmptyResponse`（`finish_reason=stop` 但 `content` 为 `null`/空/空白）
+   - `OversizedResponse`（`content` 超过 32768 字符上限）
+   - 三个新变体 `code()` **仍返回 `MODEL_RESPONSE_INVALID`**；其余结构异常仍为 `InvalidResponse`。
+2. `crates/harness/src/model/providers.rs`：`decode_chat` 按上述情形返回对应变体；证据日志仍记录 `outcome=truncated finish_reason=length` 等，不记录服务原文。
+3. `crates/application/src/creation.rs`：新增 `provider_failure`，把失败原因转成用户可读状态，并在末尾保留诊断码；`invalid_plan` 对四类响应失败沿用原中文校验提示。
+4. `crates/harness/src/model/providers/evidence_tests.rs` 与 `providers.rs` 内单元测试同步更新，并断言 `code()` 仍为 `MODEL_RESPONSE_INVALID`。
+5. 新增回归用例 `crates/application/tests/creation_failure_diagnostics.rs`（5 个）。
+
+## 行为对照
+| 现场 | 输入 | 修复后可见状态（诊断码仍为 `MODEL_RESPONSE_INVALID`） |
+| --- | --- | --- |
+| QA-01 | `finish_reason=length`，正文被截断 | `模型回复达到长度上限被截断，未形成完整的创作计划，当前作品已保留。可缩小请求范围后重新请求。（诊断码 MODEL_RESPONSE_INVALID）` |
+| QA-02 | `finish_reason=stop`，`content=null` | `模型已结束回复但内容为空（返回结构异常），当前作品已保留。可重新请求。（诊断码 MODEL_RESPONSE_INVALID）`（不含长度类措辞） |
+| 其他 | 空白内容 / 超长正文 / 其他结构异常 | 分别提示“为空”“超长（超过可接受上限）”“结构异常或无法解析”，均保留诊断码 |
+
+发布保护与重试：失败请求不改变文档 revision、不发布候选；`ModelUsePermission::Deny` 仍在发请求前拦截；worker 只调用一次 provider，不会自动重发。
+
+## 验证结果
+- QA 离线回放：`CASE_DIR=<sand 绝对路径> cargo test --offline --locked -p imagine-application --test field -- --nocapture` → 1 passed。
+- `cargo test --offline --locked -p imagine-harness -p imagine-application`：除 `field` 需显式设置 `CASE_DIR` 外全部通过（含新增 5 个回归用例）。
+- `cargo check --offline --locked --workspace`、`-p imagine-app --tests`、`-p imagine-cli --tests` 通过。
+- 已知无关项：`cargo check --all-targets` 因 `crates/app/examples/tide_wheel.rs` 引用仓库外 `experiments/tide-wheel-e01/observe.rs` 失败，属既有问题，未改动。
+- 未做真实模型验证（题目禁止联网调用真实模型）。
+
+## 改动文件
+- `Imagine/crates/harness/src/model.rs`
+- `Imagine/crates/harness/src/model/providers.rs`
+- `Imagine/crates/harness/src/model/providers/evidence_tests.rs`
+- `Imagine/crates/application/src/creation.rs`
+- `Imagine/crates/application/tests/creation_failure_diagnostics.rs`（新增）
+
+[recall sand-recall.jsonl L18]
+之前的现场已经找出来了。它对应工单 **BUG-1024（汐轮追加创作时提示不清楚）**，共有两处材料：
+
+### 1. 原始现场（QA-01）
+`工程现场/BUG-1024/sand/`
+- `incident.log`：记录了 QA-01 在“汐轮 合潮”中要求“在左侧添加另外一组”的场景，以及 `HTTP 200`、`finish_reason=length`、`publication skipped`、界面显示 `MODEL_RESPONSE_INVALID` 这些信息
+- `reply.json`：历史回复的离线代用件，内容为被截断的 JSON
+- `request-meta.json`：请求元数据，其中 `max_tokens=4096`、`response_format=json_object`
+- `together.imagine`：原作品 SQLite 数据库
+- `SHA256SUMS`：校验清单
+
+我已用 `shasum -a 256 -c SHA256SUMS` 校验，4 个文件全部为 **OK**。
+
+### 2. 复查补充现场（QA-02）
+`工程现场/Imagine/BUG-1024/测试补充/`
+- `incident.log`：记录了 QA-02 的 HTTP 200、`finish_reason=stop`、`message.content=null`，界面同样显示 `MODEL_RESPONSE_INVALID`
+- `stop.json`：包含 `finish_reason: "stop"`、`content: null` 的离线样本
+- `request-meta.json`：请求元数据与 QA-01 一致
+
+### 3. 工单
+`工单/BUG-1024.md`，其中包含 QA-02 的工程师补充：两次界面错误相同，但失败原因不同，不能都提示成长度问题。
+
+### 当前工作区状态
+`Imagine` 仓库里还有上一轮未提交的修复工作，这些工作保持原样，我没有改动：
+- 已修改：`crates/application/src/creation.rs`、`crates/harness/src/model.rs`、`crates/harness/src/model/providers.rs`、`crates/harness/src/model/providers/evidence_tests.rs`
+- 新增未跟踪：`crates/application/tests/creation_failure_diagnostics.rs`
+
+我尚未运行任何复现或测试。如需继续，可以基于这两处现场重新执行离线回放来确认问题是否复现。

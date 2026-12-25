@@ -1,0 +1,95 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.24
+   Compiling cfg-if v1.0.4
+   Compiling serde_core v1.0.229
+   Compiling typenum v1.20.1
+   Compiling hybrid-array v0.4.14
+   Compiling find-msvc-tools v0.1.9
+   Compiling shlex v2.0.1
+   Compiling libc v0.2.189
+   Compiling cc v1.4.0
+   Compiling syn v3.0.3
+   Compiling pkg-config v0.3.33
+   Compiling zmij v1.0.23
+   Compiling serde v1.0.229
+   Compiling vcpkg v0.2.15
+   Compiling libsqlite3-sys v0.38.2
+   Compiling serde_derive v1.0.229
+   Compiling block-buffer v0.12.1
+   Compiling crypto-common v0.2.2
+   Compiling autocfg v1.5.1
+   Compiling bitflags v2.13.1
+   Compiling smallvec v1.15.2
+   Compiling simd-adler32 v0.3.10
+   Compiling crc32fast v1.5.0
+   Compiling const-oid v0.10.2
+   Compiling foldhash v0.2.0
+   Compiling memchr v2.8.3
+   Compiling serde_json v1.0.151
+   Compiling hashbrown v0.17.1
+   Compiling digest v0.11.3
+   Compiling num-traits v0.2.19
+   Compiling cpufeatures v0.3.0
+   Compiling itoa v1.0.18
+   Compiling adler2 v2.0.1
+   Compiling miniz_oxide v0.8.9
+   Compiling imagine-visual v0.1.0 (<repo>/experiments/E008/local/QA 收件 pine/Imagine/crates/visual)
+   Compiling sha2 v0.11.0
+   Compiling hashlink v0.12.1
+   Compiling arrayvec v0.7.8
+   Compiling fallible-iterator v0.3.0
+   Compiling imagine-protocol v0.1.0 (<repo>/experiments/E008/local/QA 收件 pine/Imagine/crates/protocol)
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling imagine-runtime v0.1.0 (<repo>/experiments/E008/local/QA 收件 pine/Imagine/crates/runtime)
+   Compiling polycool v0.4.0
+   Compiling flate2 v1.1.9
+   Compiling fdeflate v0.3.7
+   Compiling rusqlite v0.40.2
+   Compiling pxfm v0.1.30
+   Compiling imagine-core v0.1.0 (<repo>/experiments/E008/local/QA 收件 pine/Imagine/crates/core)
+   Compiling moxcms v0.8.1
+   Compiling png v0.18.1
+   Compiling kurbo v0.13.1
+   Compiling siphasher v1.0.4
+   Compiling bytemuck v1.25.2
+   Compiling byteorder-lite v0.1.0
+   Compiling image v0.25.10
+   Compiling svgtypes v0.16.1
+   Compiling imagine-harness v0.1.0 (<repo>/experiments/E008/local/QA 收件 pine/Imagine/crates/harness)
+   Compiling roxmltree v0.21.1
+   Compiling base64 v0.22.1
+   Compiling imagine-application v0.1.0 (<repo>/experiments/E008/local/QA 收件 pine/Imagine/crates/application)
+    Finished `test` profile [unoptimized] target(s) in 1m 20s
+     Running tests/creation_continuity.rs (target/debug/deps/creation_continuity-786b292cf540dcb8)
+    Finished `test` profile [unoptimized] target(s) in 0.16s
+     Running tests/creation_continuity.rs (target/debug/deps/creation_continuity-786b292cf540dcb8)
+
+running 6 tests
+test followup_reads_latest_work_and_the_related_exchange_without_regranting_history ... ok
+test object_scoped_followup_excludes_an_unrelated_conversation ... ok
+test denied_cancelled_and_stale_requests_do_not_become_applied_history ... ok
+test a_request_from_another_session_cannot_import_its_exchange ... ok
+test failed_chat_replies_explain_the_cause_without_publishing_or_retrying ... ok
+test retained_exchanges_and_disclosure_are_bounded_and_reopen_starts_a_new_activity ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+
+   Compiling imagine-application v0.1.0 (<repo>/experiments/E008/local/QA 收件 pine/Imagine/crates/application)
+    Finished `test` profile [unoptimized] target(s) in 0.70s
+    Finished `test` profile [unoptimized] target(s) in 0.15s
+     Running tests/field.rs (target/debug/deps/field-25b8a27af4d6f25c)
+
+running 1 test
+request_bytes=44657
+QA-POLL Some(Failed("模型回复达到输出长度上限，内容被截断。当前作品已保留，请将修改拆成几次请求。（MODEL_RESPONSE_INVALID）")) result=Err(SessionError { diagnostics: [Diagnostic { severity: Warning, domain: Agent, code: DiagnosticCode("CREATION_REQUEST"), message: "模型回复达到输出长度上限，内容被截断。当前作品已保留，请将修改拆成几次请求。（MODEL_RESPONSE_INVALID）", target: Some(Document) }] })
+test status_after_request ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+QA-01 OK request_bytes=44657 request_sha256=f720c4f8a25c5186fa6bf5eed9d229bc7fa2ee11c79393c0d018269215d6f803
+document_unchanged=true no_output=true status=模型回复达到输出长度上限，内容被截断。当前作品已保留，请将修改拆成几次请求。（MODEL_RESPONSE_INVALID）
+
+QA-02 OK request_bytes=44657 request_sha256=f720c4f8a25c5186fa6bf5eed9d229bc7fa2ee11c79393c0d018269215d6f803
+document_unchanged=true no_output=true status=模型回复格式异常，无法读取有效内容。当前作品已保留，可手动重试。（MODEL_RESPONSE_INVALID）
+

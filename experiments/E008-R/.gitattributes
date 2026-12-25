@@ -1,0 +1,4 @@
+# Preserve hashes across checkouts, including the original patch context and log endings.
+* text eol=lf
+evidence/**/*.patch whitespace=-blank-at-eol
+evidence/**/*.log whitespace=-blank-at-eof

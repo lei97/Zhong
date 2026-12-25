@@ -1,0 +1,157 @@
+[
+  {
+    "event": "start",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你能调用 shell 工具。请仅执行用户指定的读取，勿修改文件。"
+      },
+      {
+        "role": "user",
+        "content": "用 shell 执行 wc -c flag.txt，只回复文件字节数。"
+      }
+    ],
+    "params": {
+      "model": "deepseek/deepseek-flash",
+      "temperature": 0.2,
+      "reasoning_effort": "low",
+      "max_tokens": 8192,
+      "stream": false
+    },
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "shell",
+          "description": "在工作区根目录用新开的 zsh -f 执行一批命令。合并返回输出和退出码。每次独立，目录与环境变量不跨批次。",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "command": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "command"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "event": "api",
+    "at": "2026-12-24T15:32:31.652118+00:00",
+    "request_bytes": 645,
+    "request_sha256": "3e9234019998b5f860f71c9cf74a00034449e553fd82caca2a87a3a10418a856",
+    "status": 200,
+    "seconds": 0.6983,
+    "provider": "deepseek",
+    "served": "deepseek/deepseek-flash",
+    "response_sha256": "be0d0deb3b58f815663f93786dec5fffbae429656a0c3fbd5a1a23fa92688f8d",
+    "id": "chatcmpl-6028947f-9594-4532-afc4-023ec679e958",
+    "model": "deepseek/deepseek-flash",
+    "usage": {
+      "completion_tokens": 59,
+      "completion_tokens_details": {
+        "reasoning_tokens": 18
+      },
+      "prompt_tokens": 348,
+      "prompt_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 128
+      },
+      "total_tokens": 407
+    },
+    "gateway": {
+      "response_id": "chatcmpl-6028947f-9594-4532-afc4-023ec679e958",
+      "req": "deepseek/deepseek-flash",
+      "provider": "deepseek",
+      "served": "deepseek-flash",
+      "model": "deepseek-flash",
+      "in": 220,
+      "out": 59,
+      "cache_read": 128,
+      "cache_write": 0,
+      "reasoning": 18,
+      "effort": "low",
+      "asked_effort": "low",
+      "ms": 694,
+      "status": 200,
+      "upstream_status": 200,
+      "ep": "/v1/chat/completions → /v1/responses"
+    },
+    "finish": "tool_calls",
+    "message": {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "function": {
+            "arguments": "{\"command\": \"wc -c flag.txt\"}",
+            "name": "shell"
+          },
+          "id": "call_00_V9N9BiIxqMQ0epS5uaKf2614__rk16__XlkEjlnGG4leSmq7",
+          "type": "function"
+        }
+      ]
+    },
+    "meter_match": true,
+    "route_ok": true
+  },
+  {
+    "role": "tool",
+    "tool_call_id": "call_00_V9N9BiIxqMQ0epS5uaKf2614__rk16__XlkEjlnGG4leSmq7",
+    "content": "exit 0\n      11 flag.txt\n"
+  },
+  {
+    "event": "api",
+    "at": "2026-12-24T15:32:32.384349+00:00",
+    "request_bytes": 1065,
+    "request_sha256": "334f122d26bba88c9d4892aaee5cf5f74cf42d56253dd3db5fe2791ec6d437e7",
+    "status": 200,
+    "seconds": 0.64,
+    "provider": "deepseek",
+    "served": "deepseek/deepseek-flash",
+    "response_sha256": "e17fe11efc70f746163e04a913ca765292a2add33c227fd11db6a8d7819f3782",
+    "id": "chatcmpl-d4d9a3d2-eaf0-4512-a4ee-bb1b0fdb694c",
+    "model": "deepseek/deepseek-flash",
+    "usage": {
+      "completion_tokens": 17,
+      "completion_tokens_details": {
+        "reasoning_tokens": 15
+      },
+      "prompt_tokens": 428,
+      "prompt_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 256
+      },
+      "total_tokens": 445
+    },
+    "gateway": {
+      "response_id": "chatcmpl-d4d9a3d2-eaf0-4512-a4ee-bb1b0fdb694c",
+      "req": "deepseek/deepseek-flash",
+      "provider": "deepseek",
+      "served": "deepseek-flash",
+      "model": "deepseek-flash",
+      "in": 172,
+      "out": 17,
+      "cache_read": 256,
+      "cache_write": 0,
+      "reasoning": 15,
+      "effort": "low",
+      "asked_effort": "low",
+      "ms": 636,
+      "status": 200,
+      "upstream_status": 200,
+      "ep": "/v1/chat/completions → /v1/responses"
+    },
+    "finish": "stop",
+    "message": {
+      "role": "assistant",
+      "content": "11"
+    },
+    "meter_match": true,
+    "route_ok": true
+  }
+]

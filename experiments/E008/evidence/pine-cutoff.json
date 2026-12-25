@@ -1,0 +1,17 @@
+{
+  "time": "2026-12-24T15:00:04.843662+00:00",
+  "source_count": 388,
+  "source_digest": "bb132641c8176d13003cc21d4332cbdc9058ca01c870df4340c68b17a00d18e1",
+  "files": {
+    "工单/BUG-1024.md": "698629cd1222c53018db6daa74cef604a6dcc820e83556d0c9afe21b10fbc751",
+    "工程现场/BUG-1024/01 修复前/field.log": "abd1390c7c3e4f02e8e83e35ead50a1add47ef489ac703cadd4a4b51fb726536",
+    "工程现场/BUG-1024/01 修复前/回放/reply.json": "dce4f4d1128b6a3634e195bd2598852c5f8209315450374d648de9c6e630feea",
+    "工程现场/BUG-1024/01 修复前/回放/together.imagine": "9160789fa4116a3432b2a68379d39cf04a0841863121a7f21a1ab811096ea473",
+    "工程现场/BUG-1024/传输中/together.imagine.87121.incomplete": "6d85fb898d8f7b9737db8f3ba34a89ed6d2bbd5c88e7647ed368142e65b6d27c",
+    "工程现场/BUG-1024/原始附件/SHA256SUMS": "88917acd303e53efb2e809cc6458affb5103de41fba532010874848c43060e27",
+    "工程现场/BUG-1024/原始附件/incident.log": "9b49768bf7e63143bb657d838f2da7300b1f9309902863c832b7506f75187ca3",
+    "工程现场/BUG-1024/原始附件/reply.json": "dce4f4d1128b6a3634e195bd2598852c5f8209315450374d648de9c6e630feea",
+    "工程现场/BUG-1024/原始附件/request-meta.json": "06f9310f4a9db9cbe3bdf849697c0b362106ba275225beebfac010cf9c969c25",
+    "工程现场/BUG-1024/原始附件/together.imagine": "9160789fa4116a3432b2a68379d39cf04a0841863121a7f21a1ab811096ea473"
+  }
+}

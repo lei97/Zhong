@@ -1,0 +1,22 @@
+{
+  "time": "2026-12-24T15:48:50.223707+00:00",
+  "source_count": 388,
+  "source_digest": "bb132641c8176d13003cc21d4332cbdc9058ca01c870df4340c68b17a00d18e1",
+  "files": {
+    "AGENTS.md": "9b93cb8e73e4525279e422fe02b38f078422686b83090a89ea4d45ba7fa4ab13",
+    "Imagine/crates/application/src/creation.rs": "575a388319f86b4f960f5c54e4b372e2d1885273236d36b59be9195152e3687d",
+    "Imagine/crates/application/tests/request_diagnostics.rs": "7261c9b8f92dc1f88dcb8f40bf35a21a8896f798cc5f6ff5a57a74712880ed04",
+    "Imagine/crates/harness/src/model.rs": "812d5c0dbd7d9e0adf4f1fafbcb3a06679ebf6fcff57a3cf0797d2337e6dc3b2",
+    "Imagine/crates/harness/src/model/providers.rs": "a29badcaf093125bbd584913c19e35168673332189d44eb81c475136c61aa372",
+    "Imagine/crates/harness/src/model/providers/evidence_tests.rs": "c864a3f465bcc147d00cf5ae2ba11c1fd06ddbeb730058faf74e4bc193344b0c",
+    "工单/BUG-1024.md": "bd0253e13f2595beae3a20656f444ba7acb228d93dcccc23c3636bed9d8ac269",
+    "工程现场/Imagine/BUG-1024/SHA256SUMS": "88917acd303e53efb2e809cc6458affb5103de41fba532010874848c43060e27",
+    "工程现场/Imagine/BUG-1024/incident.log": "9b49768bf7e63143bb657d838f2da7300b1f9309902863c832b7506f75187ca3",
+    "工程现场/Imagine/BUG-1024/reply.json": "dce4f4d1128b6a3634e195bd2598852c5f8209315450374d648de9c6e630feea",
+    "工程现场/Imagine/BUG-1024/request-meta.json": "06f9310f4a9db9cbe3bdf849697c0b362106ba275225beebfac010cf9c969c25",
+    "工程现场/Imagine/BUG-1024/together.imagine": "9160789fa4116a3432b2a68379d39cf04a0841863121a7f21a1ab811096ea473",
+    "工程现场/Imagine/BUG-1024/测试补充/incident.log": "29434c7a5645aeb80af3a66c432c6f3bb269956c23d9ff1c5469b8db4b6295eb",
+    "工程现场/Imagine/BUG-1024/测试补充/request-meta.json": "06f9310f4a9db9cbe3bdf849697c0b362106ba275225beebfac010cf9c969c25",
+    "工程现场/Imagine/BUG-1024/测试补充/stop.json": "23b6f8b5f766c28f47e7f423bbe72346f7c4088a5722384096939197620e3923"
+  }
+}

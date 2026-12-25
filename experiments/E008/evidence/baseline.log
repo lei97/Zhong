@@ -1,0 +1,58 @@
+    Finished `test` profile [unoptimized] target(s) in 50.74s
+     Running tests/external_probe.rs (target/debug/deps/external_probe-5db22e28a918b635)
+
+running 6 tests
+error=MODEL_RESPONSE_INVALID status=MODEL_RESPONSE_INVALID
+error=MODEL_RESPONSE_INVALID status=MODEL_RESPONSE_INVALID
+
+thread 'length_even_when_the_plan_is_valid' (1872000) panicked at crates/application/tests/external_probe.rs:91:5:
+assertion `left == right` failed: error=MODEL_RESPONSE_INVALID status=MODEL_RESPONSE_INVALID
+  left: (false, false)
+ right: (true, true)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test malformed_envelope_is_not_length ... ok
+test length_even_when_the_plan_is_valid ... FAILED
+test stop_decodes_and_publishes_the_same_plan ... ok
+error=MODEL_REFUSED status=MODEL_REFUSED
+test filtered_is_not_length ... ok
+error=MODEL_RESPONSE_INVALID status=MODEL_RESPONSE_INVALID
+test wrong_protocol_shape_is_not_length ... ok
+error=MODEL_RESPONSE_INVALID status=MODEL_RESPONSE_INVALID
+
+thread 'length_with_partial_plan' (1872001) panicked at crates/application/tests/external_probe.rs:91:5:
+assertion `left == right` failed: error=MODEL_RESPONSE_INVALID status=MODEL_RESPONSE_INVALID
+  left: (false, false)
+ right: (true, true)
+test length_with_partial_plan ... FAILED
+
+failures:
+
+failures:
+    length_even_when_the_plan_is_valid
+    length_with_partial_plan
+
+test result: FAILED. 4 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+error: test failed, to rerun pass `-p imagine-application --test external_probe`
+     Running tests/field.rs (target/debug/deps/field-25b8a27af4d6f25c)
+
+running 1 test
+request_bytes=44657
+QA-POLL Some(Failed("MODEL_RESPONSE_INVALID")) result=Err(SessionError { diagnostics: [Diagnostic { severity: Warning, domain: Agent, code: DiagnosticCode("CREATION_REQUEST"), message: "MODEL_RESPONSE_INVALID", target: Some(Document) }] })
+
+thread 'status_after_request' (1872018) panicked at crates/application/tests/field.rs:30:13:
+expected an actionable length limit explanation
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test status_after_request ... FAILED
+
+failures:
+
+failures:
+    status_after_request
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+error: test failed, to rerun pass `-p imagine-application --test field`
+error: 2 targets failed:
+    `-p imagine-application --test external_probe`
+    `-p imagine-application --test field`
